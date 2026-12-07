@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Синдикат — Детейлинг, оклейка и тюнинг в Самаре</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090b;
+      --surface: #111317;
+      --ink: #f4f4f6;
+      --muted: #989da8;
+      --line: rgba(255,255,255,0.12);
+      --crimson: #e11d2e;
+      --crimson-dark: #be1424;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header overlay */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(8,9,11,0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .logo {
+      font-family: 'Syne', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--crimson); }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(244,244,246,0.75);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .16s, border-color .16s;
+    }
+    .btn-red { background: var(--crimson); color: #fff; }
+    .btn-red:hover { background: var(--crimson-dark); }
+    .btn-line { background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); }
+    .btn-line:hover { border-color: #fff; }
+
+    /* Full-bleed Cinema Hero */
+    .cinema-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 0 56px;
+      background: #08090b;
+      overflow: hidden;
+    }
+    .cinema-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      opacity: 0.68;
+    }
+    .cinema-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8,9,11,0.45) 0%, rgba(8,9,11,0.35) 45%, rgba(8,9,11,0.96) 95%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Syne', 'Inter', sans-serif;
+      font-size: clamp(34px, 5.2vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(244,244,246,0.8);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+    .hero-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      margin-top: 32px;
+    }
+    .flag strong { display: block; font-size: 22px; color: #fff; }
+    .flag span { font-size: 13px; color: var(--muted); }
+
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-family: 'Syne', 'Inter', sans-serif;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.08;
+    }
+
+    /* Interactive Showcase Switcher */
+    .zone-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .z-btn {
+      padding: 11px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all .16s;
+    }
+    .z-btn:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+    .z-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .zone-view {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .zone-photo {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .zone-photo img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+    .zone-info {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .zone-info h3 {
+      font-family: 'Syne', 'Inter', sans-serif;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    .zone-info p { color: var(--muted); font-size: 15px; }
+    .zone-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin-top: 14px;
+    }
+
+    /* Full price grid */
+    .price-cols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 36px;
+    }
+    .pr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .pr span { font-size: 15px; }
+    .pr strong { font-size: 16px; color: #fff; white-space: nowrap; }
+
+    /* Strip gallery */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .strip img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    /* Reviews */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .rev {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .rev p { font-size: 14.5px; color: rgba(244,244,246,0.9); }
+    .rev span { font-size: 13px; color: var(--crimson); font-weight: 700; }
+
+    /* Contact bar */
+    .final-box {
+      background: var(--surface);
+      border: 1px solid var(--crimson);
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .final-box p { color: var(--muted); margin-top: 10px; font-size: 15px; }
+    .meta-list { display: grid; gap: 10px; font-size: 15px; }
+    .meta-list a { color: #fff; text-decoration: none; font-weight: 700; }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-bar, .zone-view, .price-cols, .rev-grid, .final-box { grid-template-columns: 1fr; }
+      .strip { grid-template-columns: repeat(2, 1fr); }
+      .zone-photo img { height: 320px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .nav { height: 58px; gap: 10px; }
+      .logo { font-size: 15px; }
+      header .btn { padding: 9px 12px; font-size: 11px; }
+      .cinema-hero { min-height: 82vh; padding: 96px 0 36px; }
+      section { padding: 52px 0; }
+      .zone-info, .final-box { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo">SYNDICATE<span>.</span></a>
+      <nav class="nav-links">
+        <a href="#zones">Направления</a>
+        <a href="#price">Прайс</a>
+        <a href="#reviews">Отзывы 4.9</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="https://t.me/SYNDICATE_DETAILING63" target="_blank" rel="noopener" class="btn btn-red">Обсудить проект</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cinema-hero" style="border-top:none;">
+      <img class="cinema-bg" src="assets/photo_2.jpg" alt="Красная BMW F30 в студии Syndicate Detailing Самара" />
+      <div class="cinema-grad"></div>
+      <div class="wrap hero-inner">
+        <div class="kicker">Самара · ул. Льва Толстого, 97А, корп. 1 · 4.9 ★ (91 отзыв)</div>
+        <h1>Оклейка, карбон и детейлинг для машин, которые замечают</h1>
+        <p class="hero-sub">
+          Полная оклейка в матовый полиуретан, изменение анатомии руля, карбоновые элементы, керамика KRYTEX MEGA8 и бережный уход за салоном. Ежедневно с 09:00 до 21:00.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="https://t.me/SYNDICATE_DETAILING63" target="_blank" rel="noopener" class="btn btn-red">Рассчитать в Telegram</a>
+          <a href="tel:+78462053177" class="btn btn-line">+7 (846) 205-31-77</a>
+        </div>
+
+        <div class="hero-bar">
+          <div class="flag"><strong>250 000 ₽</strong><span>полная оклейка в матовую плёнку</span></div>
+          <div class="flag"><strong>50 000 ₽</strong><span>изменение анатомии руля</span></div>
+          <div class="flag"><strong>15 000 ₽</strong><span>керамика KRYTEX MEGA8 / карбон</span></div>
+          <a href="#price" style="color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;text-decoration:none;">Весь прайс ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="zones">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Ключевые направления студии</h2>
+        </div>
+
+        <div class="zone-nav">
+          <button class="z-btn active" data-img="assets/photo_4.jpg" data-title="Полная оклейка в мат и ливреи" data-desc="Защищаем кузов матовым или глянцевым полиуретаном, меняем облик автомобиля и делаем аккуратные переклейки лобового и оптики." data-price="от 250 000 ₽">Оклейка кузова</button>
+          <button class="z-btn" data-img="assets/photo_7.jpg" data-title="Салон и анатомия руля" data-desc="Изменяем анатомию руля под хват водителя, выполняем глубокую комплексную химчистку и деликатный уход за кожей премиальных авто." data-price="от 18 000 ₽ / руль 50 000 ₽">Салон и руль</button>
+          <button class="z-btn" data-img="assets/photo_9.jpg" data-title="Карбон, полировка и керамика" data-desc="Изготовление карбоновых деталей, детейлинг-полировка ЛКП и защита керамикой KRYTEX MEGA8." data-price="от 15 000 ₽">Карбон и защита</button>
+          <button class="z-btn" data-img="assets/photo_10.jpg" data-title="Комфортная бар-зона ожидания" data-desc="Уютная клиентская зона прямо в студии: кофе, связь с мастером по этапам и спокойный контроль работ." data-price="Ежедневно 09:00–21:00">Атмосфера бокса</button>
+        </div>
+
+        <div class="zone-view">
+          <div class="zone-photo">
+            <img id="zImg" src="assets/photo_4.jpg" alt="Матовая оклейка автомобиля в Синдикат" />
+          </div>
+          <div class="zone-info">
+            <div>
+              <h3 id="zTitle">Полная оклейка в мат и ливреи</h3>
+              <p id="zDesc">Защищаем кузов матовым или глянцевым полиуретаном, меняем облик автомобиля и делаем аккуратные переклейки лобового и оптики.</p>
+              <div class="zone-price" id="zPrice">от 250 000 ₽</div>
+            </div>
+            <a href="https://t.me/SYNDICATE_DETAILING63" target="_blank" rel="noopener" class="btn btn-red" style="width:100%;">Узнать стоимость под мой авто</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Прайс-лист студии</h2>
+          <span style="color:var(--muted);font-size:14px;">Актуальные базовые цены по услугам в Самаре</span>
+        </div>
+        <div class="price-cols">
+          <div class="pr"><span>Полная оклейка авто в матовую плёнку</span><strong>250 000 ₽</strong></div>
+          <div class="pr"><span>Изменение анатомии руля</span><strong>50 000 ₽</strong></div>
+          <div class="pr"><span>Детейлинг-полировка ЛКП</span><strong>25 000 ₽</strong></div>
+          <div class="pr"><span>Мягкая полировка ЛКП</span><strong>18 000 ₽</strong></div>
+          <div class="pr"><span>Комплексная химчистка салона</span><strong>18 000 ₽</strong></div>
+          <div class="pr"><span>Изготовление карбоновых элементов</span><strong>15 000 ₽</strong></div>
+          <div class="pr"><span>Керамическое покрытие KRYTEX MEGA8</span><strong>15 000 ₽</strong></div>
+          <div class="pr"><span>Жидкое стекло 7H</span><strong>12 000 ₽</strong></div>
+          <div class="pr"><span>Гидрофобное покрытие стёкол (передняя полусфера)</span><strong>4 000 ₽</strong></div>
+          <div class="pr"><span>Трёхфазная мойка комплекс</span><strong>3 300 ₽</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:48px;">
+      <div class="wrap">
+        <div class="strip">
+          <img src="assets/photo_6.jpg" alt="Mercedes G-Class в процессе детейлинга" loading="lazy" />
+          <img src="assets/photo_3.jpg" alt="Чёрный Land Cruiser после работ в Синдикат" loading="lazy" />
+          <img src="assets/photo_9.jpg" alt="Ferrari в студии Syndicate Detailing" loading="lazy" />
+          <img src="assets/photo_1.jpg" alt="BMW и Range Rover в боксе Синдикат" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Отзывы клиентов · 4.9 на Картах</h2>
+        </div>
+        <div class="rev-grid">
+          <article class="rev">
+            <p>«Отдала авто на оклейку (ливрея) и тонирование — ребята выполнили всё оперативно, всегда выходили на связь и сообщали все детали в ходе работ.»</p>
+            <span>Екатерина П. · 5.0</span>
+          </article>
+          <article class="rev">
+            <p>«Спасибо ребятам, сделали всё на 10 из 5. Гарику отдельная благодарность — 100% клиентоориентированность, выполнил все просьбы.»</p>
+            <span>Александр Кокин · 5.0</span>
+          </article>
+          <article class="rev">
+            <p>«Обратился с переклейкой изношенной плёнки на лобовом стекле и передних фарах — нужно было „вчера“. Ребята вошли в положение и приняли быстро.»</p>
+            <span>Александр Голиченко · 5.0</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="wrap">
+        <div class="final-box">
+          <div>
+            <div class="kicker">Запись и консультация</div>
+            <h2>Пришлите фото автомобиля в Telegram</h2>
+            <p>Обсудим задачу, подберём плёнку или состав под ваш цвет и назовём точные сроки до заезда в бокс.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+              <a href="https://t.me/SYNDICATE_DETAILING63" target="_blank" rel="noopener" class="btn btn-red">Написать в Telegram</a>
+              <a href="tel:+78462053177" class="btn btn-line">Позвонить</a>
+            </div>
+          </div>
+          <div class="meta-list">
+            <div>Самара, ул. Льва Толстого, 97А, корп. 1</div>
+            <div><a href="tel:+78462053177">+7 (846) 205-31-77</a></div>
+            <div><a href="tel:+79879553177">+7 (987) 955-31-77</a></div>
+            <div style="color:var(--muted);">Ежедневно, 09:00–21:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <span>Syndicate Detailing · Самара, ул. Льва Толстого, 97А, корп. 1</span>
+      <span>+7 (846) 205-31-77</span>
+    </div>
+  </footer>
+
+  <script>
+    const zBtns = document.querySelectorAll('.z-btn');
+    const zImg = document.getElementById('zImg');
+    const zTitle = document.getElementById('zTitle');
+    const zDesc = document.getElementById('zDesc');
+    const zPrice = document.getElementById('zPrice');
+    zBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        zBtns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        zImg.src = b.dataset.img;
+        zTitle.textContent = b.dataset.title;
+        zDesc.textContent = b.dataset.desc;
+        zPrice.textContent = b.dataset.price;
+      });
+    });
+  </script>
+</body>
+</html>

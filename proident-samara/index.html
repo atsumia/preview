@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROident — Стоматология в Самаре · Ново-Садовая, 25</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ice: #eaf1fd;
+      --ink: #0f1c33;
+      --muted: #54647e;
+      --line: #dbe4f0;
+      --blue: #1148b8;
+      --blue-dark: #0c3791;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248,250,252,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      color: var(--blue);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--ink); font-weight: 700; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .phone {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-soft { background: var(--ice); color: var(--blue); }
+    .btn-soft:hover { background: #dce8fc; }
+
+    /* Hero */
+    .hero { padding: 54px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--ice);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(32px, 4.1vw, 50px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 26px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .trust-row {
+      display: flex;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .trust-row strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .trust-row span { font-size: 13px; color: var(--muted); }
+    .hero-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 24px 50px rgba(17,72,184,0.08);
+    }
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    section { padding: 60px 0; }
+    .sec-head { margin-bottom: 28px; max-width: 660px; }
+    h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .sec-sub { color: var(--muted); font-size: 15px; }
+
+    /* Interactive symptom / direction matcher */
+    .matcher {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .dir-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .dir-btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .dir-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .dir-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .dir-panel { display: none; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+    .dir-panel.active { display: grid; }
+    .plist { display: grid; gap: 12px; }
+    .pitem {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .pitem h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .pitem p { font-size: 13px; color: var(--muted); }
+    .pitem .cost {
+      font-family: 'Manrope', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .side-note {
+      background: var(--ice);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .side-note h3 { font-family: 'Manrope', sans-serif; font-size: 18px; color: var(--ink); }
+    .side-note p { font-size: 14px; color: var(--muted); }
+
+    /* Clinic & Sterilization */
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .c-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .c-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .c-card .body { padding: 18px 20px; }
+    .c-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .c-card p { font-size: 14px; color: var(--muted); }
+
+    /* Doctors / Reviews */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .rev {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .rev p { font-size: 15px; color: var(--ink); }
+    .rev-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .rev-foot strong { color: var(--blue); }
+
+    /* Visit box */
+    .visit {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 24px;
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .visit h2 { color: #fff; }
+    .visit p { color: rgba(255,255,255,0.82); margin-top: 10px; font-size: 15px; }
+    .visit-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+      font-size: 15px;
+    }
+    .visit-card a { color: #fff; text-decoration: none; font-weight: 700; }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .dir-panel.active, .clinic-grid, .rev-grid, .visit { grid-template-columns: 1fr; }
+      .nav-links, .phone { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .nav { height: 58px; gap: 10px; }
+      .logo { font-size: 17px; }
+      header .btn { padding: 9px 13px; font-size: 13px; }
+      .hero { padding: 34px 0 40px; }
+      section { padding: 44px 0; }
+      .matcher, .visit { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo">PRO<span>ident</span></a>
+      <nav class="nav-links">
+        <a href="#services">Цены и направления</a>
+        <a href="#clinic">Оборудование</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-right">
+        <a href="tel:+79940307965" class="phone">+7 (994) 030-79-65</a>
+        <a href="https://t.me/yanzaitsevm" target="_blank" rel="noopener" class="btn btn-blue">Записаться в Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="pill">Самара · Ново-Садовая, 25 · Рейтинг 5.0 (161 отзыв)</div>
+          <h1>Стоматология с лечением под микроскопом и честным планом</h1>
+          <p class="lead">
+            Объясняем каждый шаг до начала лечения и не навязываем лишних процедур. Терапия, эстетическая реставрация, имплантация и протезирование в спокойной обстановке.
+          </p>
+          <div class="hero-actions">
+            <a href="https://t.me/yanzaitsevm" target="_blank" rel="noopener" class="btn btn-blue">Записаться на консультацию (1 000 ₽)</a>
+            <a href="#services" class="btn btn-soft">Посмотреть прайс</a>
+          </div>
+          <div class="trust-row">
+            <div><strong>5.0 ★</strong><span>161 отзыв на Картах</span></div>
+            <div><strong>1 000 ₽</strong><span>первичный осмотр и план</span></div>
+            <div><strong>Пн–Сб</strong><span>09:00–20:00, сб до 15:00</span></div>
+          </div>
+        </div>
+        <div class="hero-frame">
+          <img src="assets/photo_8.jpg" alt="Кабинет стоматологии PROident с дентальным микроскопом" />
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Выберите задачу — покажем стоимость и подход</h2>
+          <p class="sec-sub">Открытый прайс по основным направлениям клиники на Ново-Садовой.</p>
+        </div>
+
+        <div class="matcher">
+          <div class="dir-tabs">
+            <button class="dir-btn active" data-dir="caries">Лечение и кариес</button>
+            <button class="dir-btn" data-dir="restore">Восстановление зуба</button>
+            <button class="dir-btn" data-dir="implant">Имплантация и протезирование</button>
+          </div>
+
+          <div class="dir-panel active" id="dir-caries">
+            <div class="plist">
+              <div class="pitem">
+                <div><h3>Консультация стоматолога первичная</h3><p>Осмотр, диагностика и понятный план лечения без спешки</p></div>
+                <div class="cost">1 000 ₽</div>
+              </div>
+              <div class="pitem">
+                <div><h3>Лечение зубов</h3><p>Бережная терапия под увеличением с сохранением живых тканей</p></div>
+                <div class="cost">от 3 000 ₽</div>
+              </div>
+              <div class="pitem">
+                <div><h3>Лечение кариеса</h3><p>Аккуратное препарирование и современная светоотверждаемая пломба</p></div>
+                <div class="cost">от 4 500 ₽</div>
+              </div>
+              <div class="pitem">
+                <div><h3>Пломбирование с лечебной / изолирующей прокладкой</h3><p>Реминерализация и защита пульпы при глубоком процессе</p></div>
+                <div class="cost">450–700 ₽</div>
+              </div>
+            </div>
+            <div class="side-note">
+              <h3>Боитесь стоматологов?</h3>
+              <p>Пациенты в отзывах отдельно отмечают спокойную атмосферу, аккуратную анестезию и честность врачей — сначала объясняем, что действительно нужно лечить, а что можно просто наблюдать.</p>
+              <a href="https://t.me/yanzaitsevm" target="_blank" rel="noopener" class="btn btn-blue">Подобрать удобное время</a>
+            </div>
+          </div>
+
+          <div class="dir-panel" id="dir-restore">
+            <div class="plist">
+              <div class="pitem">
+                <div><h3>Эстетическая реставрация передних зубов</h3><p>Точное моделирование формы и подбор оттенка под природную эмаль</p></div>
+                <div class="cost">от 4 500 ₽</div>
+              </div>
+              <div class="pitem">
+                <div><h3>Восстановление однокорневого зуба (штифт + композит)</h3><p>Прочное восстановление анатомии после эндодонтического лечения</p></div>
+                <div class="cost">5 500 ₽</div>
+              </div>
+              <div class="pitem">
+                <div><h3>Восстановление многокорневого зуба (штифт + композит)</h3><p>Надёжное восстановление жевательной функции</p></div>
+                <div class="cost">6 300 ₽</div>
+              </div>
+            </div>
+            <div class="side-note">
+              <h3>Работа под микроскопом</h3>
+              <p>Оптика позволяет видеть мельчайшие границы пломбы и каналы — реставрации служат дольше и не дают повторного кариеса под краем.</p>
+              <a href="https://t.me/yanzaitsevm" target="_blank" rel="noopener" class="btn btn-blue">Записаться на осмотр</a>
+            </div>
+          </div>
+
+          <div class="dir-panel" id="dir-implant">
+            <div class="plist">
+              <div class="pitem">
+                <div><h3>Консультация имплантолога и ортопеда</h3><p>Разбор снимка, варианты восстановления и фиксированный расчёт по этапам</p></div>
+                <div class="cost">1 000 ₽</div>
+              </div>
+              <div class="pitem">
+                <div><h3>Удаление зубов и установка имплантов</h3><p>Ведут хирурги-имплантологи Кузнецов Станислав Александрович и Гюнель Агасатовна</p></div>
+                <div class="cost">по плану</div>
+              </div>
+              <div class="pitem">
+                <div><h3>Протезирование и восстановление улыбки</h3><p>Комплексные ортопедические работы с сопровождением на всех этапах</p></div>
+                <div class="cost">по плану</div>
+              </div>
+            </div>
+            <div class="side-note">
+              <h3>Прозрачный расчёт до старта</h3>
+              <p>Вы заранее знаете точную последовательность этапов и итоговый бюджет, без внезапных счетов в кресле.</p>
+              <a href="https://t.me/yanzaitsevm" target="_blank" rel="noopener" class="btn btn-blue">Задать вопрос в Telegram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="clinic" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Оборудование и стерильность</h2>
+          <p class="sec-sub">Собственная стерилизационная, автоклав и современные кабинеты с дентальными микроскопами.</p>
+        </div>
+        <div class="clinic-grid">
+          <article class="c-card">
+            <img src="assets/photo_1.jpg" alt="Стоматологическое кресло и микроскоп PROident" loading="lazy" />
+            <div class="body">
+              <h3>Дентальные микроскопы</h3>
+              <p>Точная диагностика и лечение сложных каналов без удаления лишних тканей.</p>
+            </div>
+          </article>
+          <article class="c-card">
+            <img src="assets/photo_10.jpg" alt="Автоклав и стерилизационная PROident" loading="lazy" />
+            <div class="body">
+              <h3>Многоступенчатая стерилизация</h3>
+              <p>Автоклавирование инструментов и хранение в УФ-камере перед каждым приёмом.</p>
+            </div>
+          </article>
+          <article class="c-card">
+            <img src="assets/photo_6.jpg" alt="Ресепшен клиники PROident в Самаре" loading="lazy" />
+            <div class="body">
+              <h3>Спокойный приём по времени</h3>
+              <p>Чистая, светлая клиника в центре Самары без суеты и очередей.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Отзывы пациентов с Яндекс Карт</h2>
+        </div>
+        <div class="rev-grid">
+          <article class="rev">
+            <p>«Отлично, когда находишь для себя клинику, в которой просто честно лечат, не разводят на деньги и при этом работают опытные врачи. Не навязывают ничего лишнего. Им можно доверять.»</p>
+            <div class="rev-foot"><span>Настя К.</span><strong>Яндекс Карты · 5.0</strong></div>
+          </article>
+          <article class="rev">
+            <p>«Устанавливала импланты и удаляла зубы у Гюнель Агасатовны. Мастер своего дела. Профессионал с очень лёгкой аурой, что немаловажно, когда жутко боишься боли и стоматологов.»</p>
+            <div class="rev-foot"><span>Дарья Ягофарова</span><strong>Яндекс Карты · 5.0</strong></div>
+          </article>
+          <article class="rev">
+            <p>«Попала к врачу-имплантологу Кузнецову Станиславу Александровичу уже от безысходности — везде называли колоссальные суммы без гарантий. Здесь получила понятное и надёжное решение.»</p>
+            <div class="rev-foot"><span>Натали Першина</span><strong>Яндекс Карты · 5.0</strong></div>
+          </article>
+          <article class="rev">
+            <p>«Компетентные врачи, отличный сервис от первого звонка и на протяжении 6 месяцев. Делала протезирование обеих челюстей у Павла Андреевича — прекрасно всё: врачи, материалы, цены.»</p>
+            <div class="rev-foot"><span>Irina G.</span><strong>Яндекс Карты · 5.0</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="visit">
+          <div>
+            <h2>Запишитесь на первичный осмотр</h2>
+            <p>Напишите в Telegram или позвоните — подберём удобное окно к нужному специалисту без долгого ожидания.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+              <a href="https://t.me/yanzaitsevm" target="_blank" rel="noopener" class="btn" style="background:#fff;color:var(--blue);">Написать в Telegram</a>
+              <a href="tel:+79940307965" class="btn" style="border-color:rgba(255,255,255,0.4);color:#fff;">Позвонить</a>
+            </div>
+          </div>
+          <div class="visit-card">
+            <div>Адрес: Самара, Ново-Садовая улица, 25</div>
+            <div>Мобильный: <a href="tel:+79940307965">+7 (994) 030-79-65</a></div>
+            <div>Городской: <a href="tel:+78462335457">+7 (846) 233-54-57</a></div>
+            <div>Часы работы: пн–пт 09:00–20:00 · сб 09:00–15:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <span>Стоматология PROident · Самара, Ново-Садовая, 25</span>
+      <span>+7 (994) 030-79-65</span>
+    </div>
+  </footer>
+
+  <script>
+    const dBtns = document.querySelectorAll('.dir-btn');
+    const dPanels = document.querySelectorAll('.dir-panel');
+    dBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        dBtns.forEach((x) => x.classList.remove('active'));
+        dPanels.forEach((p) => p.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('dir-' + b.dataset.dir).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кухни в Дом — Кухни и корпусная мебель на заказ в Казани</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --warm: #f1eae0;
+      --ink: #1e2621;
+      --muted: #5c655f;
+      --line: #e2d9cd;
+      --sage: #2d4739;
+      --sage-dark: #21362b;
+      --walnut: #9a6b46;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--sage);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--sage); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-sage { background: var(--sage); color: #fff; }
+    .btn-sage:hover { background: var(--sage-dark); }
+    .btn-warm { background: var(--warm); color: var(--ink); border-color: var(--line); }
+    .btn-warm:hover { border-color: var(--sage); }
+
+    /* Hero */
+    .hero { padding: 48px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--walnut);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(32px, 4.1vw, 50px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 26px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-stats strong { display: block; font-size: 20px; color: var(--sage); }
+    .hero-stats span { font-size: 13px; color: var(--muted); }
+
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .mosaic img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    section { padding: 60px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.14;
+    }
+    .sec-sub { color: var(--muted); font-size: 15px; max-width: 480px; }
+
+    /* Interactive Brief Builder */
+    .brief-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .q-group { margin-bottom: 22px; }
+    .q-group:last-child { margin-bottom: 0; }
+    .q-label { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .opt:hover { border-color: var(--sage); }
+    .opt.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+    .brief-out {
+      background: var(--warm);
+      border-radius: 16px;
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .brief-out h3 { font-size: 18px; color: var(--sage); }
+    .brief-out p { font-size: 14px; color: var(--muted); }
+    .summary-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Real rooms gallery */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .room-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .room-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .room-cap { padding: 16px 18px; }
+    .room-cap strong { display: block; font-size: 15px; margin-bottom: 3px; }
+    .room-cap span { font-size: 13px; color: var(--muted); }
+
+    /* Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .step b {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--walnut);
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+    .step h3 { font-size: 16px; margin-bottom: 6px; }
+    .step p { font-size: 13.5px; color: var(--muted); }
+
+    /* Reviews */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .rev {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .rev p { font-size: 14.5px; }
+    .rev span { font-size: 13px; color: var(--walnut); font-weight: 600; }
+
+    /* Showroom banner */
+    .showroom {
+      background: var(--sage);
+      color: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+    .sr-text {
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .sr-text h2 { color: #fff; }
+    .sr-text p { color: rgba(255,255,255,0.82); font-size: 15px; }
+    .sr-meta { font-size: 14px; color: rgba(255,255,255,0.92); display: grid; gap: 6px; }
+    .sr-meta a { color: #fff; font-weight: 700; text-decoration: none; }
+    .sr-img img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; display: block; }
+
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .brief-box, .rooms-grid, .steps, .rev-grid, .showroom { grid-template-columns: 1fr; }
+      .mosaic img { height: 300px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .nav { height: 58px; gap: 10px; }
+      .brand { font-size: 15px; }
+      header .btn { padding: 9px 13px; font-size: 13px; }
+      .brief-box, .sr-text { padding: 24px 18px; }
+      .hero-stats { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">Кухни в Дом</a>
+      <nav class="nav-links">
+        <a href="#brief">Расчёт проекта</a>
+        <a href="#projects">Установленные объекты</a>
+        <a href="#steps">Этапы</a>
+        <a href="#showroom">Шоурум</a>
+      </nav>
+      <a href="https://t.me/kuhni_vdom" target="_blank" rel="noopener" class="btn btn-sage">Рассчитать в Telegram</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Казань · ул. Чистопольская, 88 · Рейтинг 5.0 (45 отзывов)</div>
+          <h1>Кухни и шкафы точно под размеры вашей квартиры</h1>
+          <p class="lead">
+            Проектируем кухни, прихожие, гостиные и мебель в санузел с вниманием к каждому миллиметру, розетке и стыку. Сопровождаем от замера и 3D-проекта до аккуратной сборки.
+          </p>
+          <div class="hero-btns">
+            <a href="#brief" class="btn btn-sage">Подобрать планировку и расчёт</a>
+            <a href="tel:+79061239191" class="btn btn-warm">+7 (906) 123-91-91</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>5.0 ★</strong><span>45 отзывов на Картах</span></div>
+            <div><strong>Под ключ</strong><span>кухня + прихожая + шкафы</span></div>
+            <div><strong>Ежедневно</strong><span>10:00–19:00 на Чистопольской</span></div>
+          </div>
+        </div>
+        <div class="mosaic">
+          <img src="assets/photo_7.jpg" alt="Тёмная современная кухня с барной стойкой от Кухни в Дом" />
+          <img src="assets/photo_3.jpg" alt="Светлая кухня-столовая в квартире Казани" />
+        </div>
+      </div>
+    </section>
+
+    <section id="brief" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Быстрый бриф на расчёт</h2>
+          <p class="sec-sub">Отметьте форму и задачи — соберём готовое сообщение для менеджера Рамиля и дизайнера Артура.</p>
+        </div>
+
+        <div class="brief-box">
+          <div>
+            <div class="q-group">
+              <div class="q-label">1. Планировка кухни</div>
+              <div class="opt-row" data-key="shape">
+                <button class="opt active" data-val="Угловая кухня">Угловая</button>
+                <button class="opt" data-val="Прямая кухня">Прямая</button>
+                <button class="opt" data-val="П-образная кухня">П-образная</button>
+                <button class="opt" data-val="Кухня с островом / барной стойкой">С островом</button>
+              </div>
+            </div>
+            <div class="q-group">
+              <div class="q-label">2. Нужна ли ещё корпусная мебель в квартиру?</div>
+              <div class="opt-row" data-key="extra">
+                <button class="opt active" data-val="только кухня">Только кухня</button>
+                <button class="opt" data-val="кухня + шкаф в прихожую">Кухня + прихожая</button>
+                <button class="opt" data-val="мебель в санузел / гостиную">Санузел / гостиная</button>
+                <button class="opt" data-val="комплексная меблировка квартиры">Вся квартира</button>
+              </div>
+            </div>
+            <div class="q-group">
+              <div class="q-label">3. На какой стадии ремонт?</div>
+              <div class="opt-row" data-key="stage">
+                <button class="opt active" data-val="планирую ремонт, нужна схема розеток">Планируем ремонт</button>
+                <button class="opt" data-val="ремонт готов, нужен замер">Ремонт готов, нужен замер</button>
+                <button class="opt" data-val="есть свой эскиз / размеры">Уже есть размеры</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="brief-out">
+            <h3>Ваш запрос готов</h3>
+            <div class="summary-pill" id="briefPreview">Угловая кухня · только кухня · планируем ремонт</div>
+            <p>Пришлите этот бриф в Telegram (можно сразу прикрепить план квартиры или фото стен) — рассчитаем варианты по материалам и бюджету.</p>
+            <a id="briefTg" href="https://t.me/kuhni_vdom" target="_blank" rel="noopener" class="btn btn-sage" style="width:100%;">Отправить на расчёт в Telegram</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Реальные квартиры наших клиентов</h2>
+          <p class="sec-sub">Живые фотографии после монтажа — без 3D-рендеров и чужих каталогов.</p>
+        </div>
+        <div class="rooms-grid">
+          <article class="room-card">
+            <img src="assets/photo_1.jpg" alt="Угловая кухня с интегрированной техникой" loading="lazy" />
+            <div class="room-cap"><strong>Угловая кухня до потолка</strong><span>Встроенная техника и антресоли без щелей</span></div>
+          </article>
+          <article class="room-card">
+            <img src="assets/photo_4.jpg" alt="Хозяйки на фоне новой светлой кухни" loading="lazy" />
+            <div class="room-cap"><strong>Светлая кухня с мраморным фартуком</strong><span>Сдача готового проекта заказчикам</span></div>
+          </article>
+          <article class="room-card">
+            <img src="assets/photo_9.jpg" alt="Готовая белая кухня с чёрной техникой" loading="lazy" />
+            <div class="room-cap"><strong>Глянцевая кухня с пеналом</strong><span>Максимальное хранение при компактной площади</span></div>
+          </article>
+          <article class="room-card">
+            <img src="assets/photo_5.jpg" alt="Встроенный шкаф в прихожую с зеркалом" loading="lazy" />
+            <div class="room-cap"><strong>Прихожая на заказ</strong><span>Зеркальные фасады и открытая секция для обуви</span></div>
+          </article>
+          <article class="room-card">
+            <img src="assets/photo_8.jpg" alt="Встроенная мебель для ванной и санузла" loading="lazy" />
+            <div class="room-cap"><strong>Мебель в санузел</strong><span>Скрытый шкаф над инсталляцией и полки под заказ</span></div>
+          </article>
+          <article class="room-card">
+            <img src="assets/photo_10.jpg" alt="Белая матовая кухня без ручек" loading="lazy" />
+            <div class="room-cap"><strong>Минималистичная угловая кухня</strong><span>Скрытая подсветка рабочей зоны и вытяжка</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Как проходит работа</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><b>ШАГ 01</b><h3>Замер и разбор задач</h3><p>Учитываем геометрию стен, трубы, вентканал и вашу бытовую технику до запуска в работу.</p></div>
+          <div class="step"><b>ШАГ 02</b><h3>Проект с дизайнером</h3><p>Подбираем фасады, фурнитуру и планировку в шоуруме на Чистопольской под ваш бюджет.</p></div>
+          <div class="step"><b>ШАГ 03</b><h3>Производство</h3><p>Изготавливаем комплект строго по утверждённым чертежам с контролем каждого узла.</p></div>
+          <div class="step"><b>ШАГ 04</b><h3>Аккуратная сборка</h3><p>Свои сборщики выставляют фасады по зазорам и сдают готовую кухню лично вам.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Отзывы заказчиков из Казани</h2>
+        </div>
+        <div class="rev-grid">
+          <article class="rev">
+            <p>«Выбрали компанию „Кухни в дом“, опираясь на отзывы людей, и не ошиблись. Над нашим проектом работал дизайнер Артур — очень грамотно проработал детали. Отзывчивая команда.»</p>
+            <span>Айсылу Шигабиева · Яндекс Карты 5.0</span>
+          </article>
+          <article class="rev">
+            <p>«Обратились для заказа корпусной мебели для коридора и гостиной. Особенно хочется отметить менеджера Рамиля — очень ответственный и внимательный, учёл всё до мелочей.»</p>
+            <span>Зухра С. · Яндекс Карты 5.0</span>
+          </article>
+          <article class="rev">
+            <p>«Мы очень долго выбирали, боялись ошибиться с размерами и материалами. Но Рамиль оказался настоящим профессионалом и помог собрать именно ту кухню, которую хотели.»</p>
+            <span>Рушан Х. · Яндекс Карты 5.0</span>
+          </article>
+          <article class="rev">
+            <p>«Сделали у них кухню год назад — радует глаз каждый день. Качество отличное, каждая деталь продумана до мелочей.»</p>
+            <span>Алсу Монахова · Яндекс Карты 5.0</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="showroom" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="showroom">
+          <div class="sr-text">
+            <h2>Приходите посмотреть образцы в шоурум</h2>
+            <p>Потрогайте фасады, столешницы и фурнитуру вживую — поможем подобрать материалы под вашу квартиру и посчитаем несколько вариантов по бюджету.</p>
+            <div class="sr-meta">
+              <div>Адрес: Казань, Чистопольская улица, 88</div>
+              <div>Режим работы: ежедневно, 10:00–19:00</div>
+              <div>Телефон: <a href="tel:+79061239191">+7 (906) 123-91-91</a></div>
+            </div>
+            <div style="margin-top:8px;">
+              <a href="https://t.me/kuhni_vdom" target="_blank" rel="noopener" class="btn" style="background:#fff;color:var(--sage);">Написать в Telegram</a>
+            </div>
+          </div>
+          <div class="sr-img">
+            <img src="assets/photo_2.jpg" alt="Вход в шоурум Кухни в Дом на Чистопольской 88" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <span>Кухни в Дом · Казань, Чистопольская ул., 88</span>
+      <span>+7 (906) 123-91-91</span>
+    </div>
+  </footer>
+
+  <script>
+    const state = {
+      shape: 'Угловая кухня',
+      extra: 'только кухня',
+      stage: 'планирую ремонт, нужна схема розеток',
+    };
+    const preview = document.getElementById('briefPreview');
+    const tgLink = document.getElementById('briefTg');
+
+    function syncBrief() {
+      const summary = `${state.shape} · ${state.extra} · ${state.stage}`;
+      preview.textContent = summary;
+      const msg = `Здравствуйте! Хочу рассчитать проект в Кухни в Дом: ${summary}.`;
+      tgLink.href = `https://t.me/kuhni_vdom?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll('.opt-row').forEach((row) => {
+      const key = row.dataset.key;
+      row.querySelectorAll('.opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          row.querySelectorAll('.opt').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[key] = btn.dataset.val;
+          syncBrief();
+        });
+      });
+    });
+    syncBrief();
+  </script>
+</body>
+</html>

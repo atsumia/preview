@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АМС Детейлинг — Самара · Полировка, керамика, кузов с 2006 года</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #f3f4f6;
+      --ink: #121417;
+      --muted: #555b66;
+      --line: #dcdfe5;
+      --red: #c81e1e;
+      --red-dark: #a61616;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .logo b { color: var(--red); }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .phone-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .btn:hover { background: #262a31; }
+    .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); border-color: var(--red-dark); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* Top spec strip */
+    .spec-strip {
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .spec-strip .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 9px;
+      padding-bottom: 9px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero */
+    .hero {
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    .hero-left {
+      padding: 56px 40px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      border-right: 1px solid var(--line);
+    }
+    .kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(32px, 4.1vw, 52px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .hero-photo {
+      position: relative;
+      background: #141619;
+      min-height: 440px;
+      overflow: hidden;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Metrics row */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .metric {
+      padding: 24px 28px;
+      border-right: 1px solid var(--line);
+    }
+    .metric:last-child { border-right: none; }
+    .metric .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .metric .lbl { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .sec-note { font-size: 15px; color: var(--muted); max-width: 460px; }
+
+    /* Interactive calculator */
+    .calc-wrap {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .service-list {
+      border-right: 1px solid var(--line);
+    }
+    .svc-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background .14s;
+      user-select: none;
+    }
+    .svc-row:last-child { border-bottom: none; }
+    .svc-row:hover { background: var(--paper); }
+    .svc-row.selected { background: #fef2f2; }
+    .chk {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid #9aa1ad;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: #fff;
+    }
+    .svc-row.selected .chk {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .svc-name { font-weight: 600; font-size: 15px; }
+    .svc-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .svc-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .calc-summary {
+      padding: 32px 28px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .sum-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .sum-total {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .sum-items {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .sum-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Gallery & before/after */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .work-card {
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .work-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .work-cap {
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .work-cap span { color: var(--muted); font-size: 12px; }
+
+    /* Master block */
+    .master-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .master-img img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .master-text {
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .master-text p { color: var(--muted); font-size: 15px; }
+    .spec-ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .rev {
+      border: 1px solid var(--line);
+      padding: 24px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .rev p { font-size: 14px; color: var(--ink); }
+    .rev-author { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* Contacts */
+    .contacts-box {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .contacts-box p { color: rgba(255,255,255,0.72); font-size: 15px; margin-top: 10px; }
+    .c-meta { display: grid; gap: 10px; font-size: 15px; }
+    .c-meta a { color: #fff; text-decoration: none; font-weight: 600; }
+
+    footer {
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .calc-wrap, .master-split, .contacts-box { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 1px solid var(--line); padding: 36px 24px; }
+      .hero-photo { min-height: 290px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(2) { border-right: none; }
+      .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .service-list { border-right: none; border-bottom: 1px solid var(--line); }
+      .gallery-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .nav-links, .phone-link { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      .nav { height: 58px; gap: 10px; }
+      .logo { font-size: 16px; }
+      header .btn { padding: 9px 13px; font-size: 13px; }
+      section { padding: 48px 0; }
+      .svc-row { padding: 14px 16px; gap: 12px; }
+      .master-text, .contacts-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo"><b>AMS</b> DETAILING</a>
+      <nav class="nav-links">
+        <a href="#calc">Смета и цены</a>
+        <a href="#works">Работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Бокс в Самаре</a>
+      </nav>
+      <div class="nav-right">
+        <a href="tel:+79023717344" class="phone-link">+7 (902) 371-73-44</a>
+        <a href="https://t.me/tsivv" target="_blank" rel="noopener" class="btn btn-red">Написать в Telegram</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="spec-strip mono">
+    <div class="wrap">
+      <span>РАБОТАЕМ С 2006 ГОДА · САМАРА, ПР. МАСЛЕННИКОВА, 4</span>
+      <span>РЕЙТИНГ 5.0 (54 ОТЗЫВА) · ПН–ПТ 09:00–18:30 · СБ 10:00–16:00</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div>
+              <div class="kicker mono">01 / Детейлинг полного цикла</div>
+              <h1>Возвращаем кузову и салону заводской вид без лишних работ</h1>
+              <p class="lead">
+                Восстановительная полировка, керамическая защита, удаление вмятин без покраски, локальный кузовной ремонт и химчистка. Работаем по предварительной оценке без скрытых доплат.
+              </p>
+              <div class="hero-actions">
+                <a href="#calc" class="btn btn-red">Собрать смету по ценам</a>
+                <a href="tel:+79023717344" class="btn btn-outline">Позвонить в бокс</a>
+              </div>
+            </div>
+            <div class="mono" style="font-size:12px;color:var(--muted);">
+              Принимаем легковые авто, кроссоверы и водную технику · Прямая связь с мастером Виктором
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="assets/photo_10.jpg" alt="Восстановительная полировка кузова в АМС Детейлинг" />
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="num">с 2006</div>
+            <div class="lbl">опыт мастеров в полировке и защите кузова</div>
+          </div>
+          <div class="metric">
+            <div class="num">5.0 ★</div>
+            <div class="lbl">54 оценки на Яндекс Картах</div>
+          </div>
+          <div class="metric">
+            <div class="num">от 4 000 ₽</div>
+            <div class="lbl">удаление притёртостей и царапин</div>
+          </div>
+          <div class="metric">
+            <div class="num">1 бокс</div>
+            <div class="lbl">полный цикл от вмятин до керамики</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="calc">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker mono">02 / Калькулятор работ</div>
+            <h2>Отметьте нужные услуги — получите ориентир цены</h2>
+          </div>
+          <p class="sec-note">Реальные базовые расценки студии. Точную стоимость на вашу модель подтвердим по фото в Telegram за 10 минут.</p>
+        </div>
+
+        <div class="calc-wrap">
+          <div class="service-list" id="serviceList">
+            <div class="svc-row selected" data-name="Восстановительная полировка кузова" data-price="16000">
+              <div class="chk">✓</div>
+              <div>
+                <div class="svc-name">Восстановительная полировка кузова</div>
+                <div class="svc-desc">Убираем паутинку, заматованность и следы моек, возвращаем глубину цвета</div>
+              </div>
+              <div class="svc-price">от 16 000 ₽</div>
+            </div>
+            <div class="svc-row selected" data-name="Защитное керамическое покрытие" data-price="10000">
+              <div class="chk">✓</div>
+              <div>
+                <div class="svc-name">Нанесение защитного керамического покрытия</div>
+                <div class="svc-desc">Гидрофобный эффект, защита от реагентов и ультрафиолета</div>
+              </div>
+              <div class="svc-price">от 10 000 ₽</div>
+            </div>
+            <div class="svc-row" data-name="Полный детейлинг автомобиля" data-price="20000">
+              <div class="chk"></div>
+              <div>
+                <div class="svc-name">Детейлинг автомобиля под ключ</div>
+                <div class="svc-desc">Комплексное обновление кузова, оптики, стёкол и салона</div>
+              </div>
+              <div class="svc-price">от 20 000 ₽</div>
+            </div>
+            <div class="svc-row" data-name="Предпродажная подготовка" data-price="18000">
+              <div class="chk"></div>
+              <div>
+                <div class="svc-name">Предпродажная подготовка автомобиля</div>
+                <div class="svc-desc">Приводим машину в аккуратное состояние, чтобы продать быстрее и дороже</div>
+              </div>
+              <div class="svc-price">от 18 000 ₽</div>
+            </div>
+            <div class="svc-row" data-name="Химчистка салона" data-price="11000">
+              <div class="chk"></div>
+              <div>
+                <div class="svc-name">Комплексная химчистка салона</div>
+                <div class="svc-desc">Сиденья, потолок, пол, багажник, пластик и деликатная чистка кожи</div>
+              </div>
+              <div class="svc-price">от 11 000 ₽</div>
+            </div>
+            <div class="svc-row" data-name="Удаление вмятин без покраски" data-price="8000">
+              <div class="chk"></div>
+              <div>
+                <div class="svc-name">Удаление вмятин без покраски (PDR)</div>
+                <div class="svc-desc">Сохраняем заводской окрас элемента, без шпаклёвки и подбора цвета</div>
+              </div>
+              <div class="svc-price">от 8 000 ₽</div>
+            </div>
+            <div class="svc-row" data-name="Полировка лобового стекла" data-price="7000">
+              <div class="chk"></div>
+              <div>
+                <div class="svc-name">Полировка лобового стекла</div>
+                <div class="svc-desc">Убираем затёртости от дворников и блики встречных фар ночью</div>
+              </div>
+              <div class="svc-price">от 7 000 ₽</div>
+            </div>
+            <div class="svc-row" data-name="Удаление притёртостей и царапин" data-price="4000">
+              <div class="chk"></div>
+              <div>
+                <div class="svc-name">Полировка и удаление притёртостей с кузова</div>
+                <div class="svc-desc">Локальное устранение следов парковочных притёртостей и царапин</div>
+              </div>
+              <div class="svc-price">от 4 000 ₽</div>
+            </div>
+          </div>
+
+          <aside class="calc-summary">
+            <div>
+              <div class="sum-label mono">Предварительный расчёт</div>
+              <div class="sum-total" id="sumTotal">от 26 000 ₽</div>
+              <ul class="sum-items" id="sumItems"></ul>
+              <p class="sum-hint">Пришлите 2–3 фото кузова или повреждений в Telegram — уточним точную цену и свободное окно.</p>
+            </div>
+            <div style="display:grid;gap:10px;">
+              <a id="tgCalcBtn" href="https://t.me/tsivv" target="_blank" rel="noopener" class="btn btn-red" style="width:100%;">Отправить расчёт в Telegram</a>
+              <a href="tel:+79023717344" class="btn btn-outline" style="width:100%;">+7 (902) 371-73-44</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker mono">03 / Реальные машины из бокса</div>
+            <h2>Работы до и после</h2>
+          </div>
+          <p class="sec-note">Без ретуши и стоковых фото — только автомобили наших клиентов на проспекте Масленникова, 4.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="work-card">
+            <img src="assets/photo_7.jpg" alt="Синий Audi после полировки и керамики" loading="lazy" />
+            <figcaption class="work-cap"><strong>Audi A5</strong><span>Полировка + керамика</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <img src="assets/photo_8.jpg" alt="Красный Mini после детейлинга" loading="lazy" />
+            <figcaption class="work-cap"><strong>MINI Countryman</strong><span>Детейлинг кузова</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <img src="assets/photo_4.jpg" alt="Удаление притёртости бампера до и после" loading="lazy" />
+            <figcaption class="work-cap"><strong>Локальное восстановление</strong><span>До / после притёртости</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:16px;">
+      <div class="wrap">
+        <div class="master-split">
+          <div class="master-img">
+            <img src="assets/photo_5.jpg" alt="Мастер за полировкой автомобиля в АМС Детейлинг" loading="lazy" />
+          </div>
+          <div class="master-text">
+            <div class="kicker mono">04 / Подход</div>
+            <h2>Смотрим толщину лака и не навязываем лишнего</h2>
+            <p>
+              Если царапину можно убрать локальной полировкой за 4 000 ₽ — так и скажем, а не будем продавать полный комплекс или перекрас элемента.
+            </p>
+            <ul class="spec-ul">
+              <li>— Работаем с 2006 года, принимаем сложные случаи после мелких ДТП</li>
+              <li>— Дополнительно: бронирование плёнкой, тонировка, антидождь, полировка катеров</li>
+              <li>— Можно прислать фото в Telegram до визита, чтобы сразу понимать бюджет</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker mono">05 / Отзывы с Яндекс Карт</div>
+            <h2>5.0 на основе 54 оценок</h2>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="rev">
+            <p>«Хочу выразить огромную благодарность AMS Detailing и лично Виктору. Привезла свою Mazda на полный детейлинг и осталась в полном восторге от качества и отношения.»</p>
+            <div class="rev-author">Наталья Филиппова · Яндекс Карты</div>
+          </article>
+          <article class="rev">
+            <p>«Первый раз обратилась к ребятам за услугой полировки и покрытия керамикой машины по рекомендациям. Сказать что я в восторге — это ничего не сказать.»</p>
+            <div class="rev-author">Дарья Наумова · Яндекс Карты</div>
+          </article>
+          <article class="rev">
+            <p>«Виктор очень хороший мастер и человек, помог быстро устранить все повреждения после ДТП сразу же на следующий день. Всё сделали аккуратно и чётко.»</p>
+            <div class="rev-author">Angie · Яндекс Карты</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="contacts-box">
+          <div>
+            <div class="kicker mono" style="color:#f87171;">06 / Запись и оценка по фото</div>
+            <h2>Приезжайте на проспект Масленникова, 4</h2>
+            <p>Напишите в Telegram или позвоните — договоримся об осмотре и назовём точную стоимость и сроки работ.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+              <a href="https://t.me/tsivv" target="_blank" rel="noopener" class="btn btn-red">Написать в Telegram</a>
+              <a href="tel:+79023717344" class="btn" style="background:#fff;color:#121417;border-color:#fff;">Позвонить</a>
+            </div>
+          </div>
+          <div class="c-meta mono">
+            <div>Адрес: Самара, проспект Масленникова, 4</div>
+            <div>Телефон 1: <a href="tel:+79023717344">+7 (902) 371-73-44</a></div>
+            <div>Телефон 2: <a href="tel:+79023717355">+7 (902) 371-73-55</a></div>
+            <div>График: пн–пт 09:00–18:30 · сб 10:00–16:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <span>AMS Detailing · Самара, пр. Масленникова, 4</span>
+      <span class="mono">+7 (902) 371-73-44</span>
+    </div>
+  </footer>
+
+  <script>
+    const rows = document.querySelectorAll('.svc-row');
+    const sumTotal = document.getElementById('sumTotal');
+    const sumItems = document.getElementById('sumItems');
+    const tgBtn = document.getElementById('tgCalcBtn');
+
+    function updateCalc() {
+      let total = 0;
+      const chosen = [];
+      rows.forEach((row) => {
+        const active = row.classList.contains('selected');
+        row.querySelector('.chk').textContent = active ? '✓' : '';
+        if (active) {
+          total += Number(row.dataset.price || 0);
+          chosen.push(row.dataset.name);
+        }
+      });
+      sumTotal.textContent = total ? `от ${total.toLocaleString('ru-RU')} ₽` : 'Выберите услуги';
+      sumItems.innerHTML = chosen.length
+        ? chosen.map((n) => `<li>— ${n}</li>`).join('')
+        : '<li style="color:var(--muted);">Ничего не выбрано</li>';
+      const msg = chosen.length
+        ? `Здравствуйте! Интересует расчёт в АМС Детейлинг: ${chosen.join(', ')} (ориентир от ${total.toLocaleString('ru-RU')} ₽).`
+        : 'Здравствуйте! Подскажите по стоимости детейлинга в АМС.';
+      tgBtn.href = `https://t.me/tsivv?text=${encodeURIComponent(msg)}`;
+    }
+
+    rows.forEach((r) => r.addEventListener('click', () => {
+      r.classList.toggle('selected');
+      updateCalc();
+    }));
+    updateCalc();
+  </script>
+</body>
+</html>
