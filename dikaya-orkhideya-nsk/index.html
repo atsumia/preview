@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Дикая Орхидея — салон авторских букетов и доставка в Новосибирске</title>
+<meta name="description" content="Салон цветов Дикая Орхидея в Новосибирске на пр. Карла Маркса, 10. Крупные корзины роз, пионы Коралл Шарм, Мисти Баблз, ирисы и эустомы с точной доставкой." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0D1210;
+    --surface:#141C19;
+    --surface-2:#1B2521;
+    --ink:#F4ECE1;
+    --muted:#A7A299;
+    --ruby:#D92B52;
+    --gold:#C9A96E;
+    --line:rgba(244,236,225,.12);
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'Manrope', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(13,18,16,.92);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .hdr-in{
+    max-width:1300px;margin:0 auto;padding:13px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+  .brand-mark{width:24px;height:24px;flex-shrink:0}
+  .brand-title{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.04em}
+  nav{display:flex;gap:26px;font-size:13px;font-weight:500;color:var(--muted)}
+  nav a:hover{color:var(--gold)}
+  .hdr-right{display:flex;align-items:center;gap:16px;white-space:nowrap;flex-shrink:0}
+  .hdr-tel{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .btn-ruby{
+    background:var(--ruby);color:#fff;padding:10px 20px;border-radius:2px;
+    font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+    white-space:nowrap;transition:background .2s,transform .18s;
+  }
+  .btn-ruby:hover{background:#B82043;transform:translateY(-1px)}
+  .btn-gold{
+    border:1px solid rgba(201,169,110,.55);color:var(--gold);padding:10px 20px;border-radius:2px;
+    font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+    white-space:nowrap;transition:all .2s;
+  }
+  .btn-gold:hover{background:var(--gold);color:#0D1210}
+
+  .wrap{max-width:1300px;margin:0 auto;padding:0 28px}
+
+  /* Theatrical Dark Greenhouse Hero: Symmetric Wings around Central Portrait */
+  .hero{
+    padding:34px 0 64px;border-bottom:1px solid var(--line);
+    background:radial-gradient(620px 420px at 50% 34%, rgba(217,43,82,.14), transparent 72%);
+  }
+  .hero-stage{
+    display:grid;grid-template-columns:1fr 410px 1fr;gap:32px;align-items:center;
+  }
+  .wing-left{display:flex;flex-direction:column;gap:20px}
+  .eyebrow{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;
+  }
+  h1{
+    font-family:var(--serif);font-size:clamp(38px,4.1vw,58px);
+    font-weight:600;line-height:1.02;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--ruby);font-weight:500}
+  .wing-copy{font-size:15px;color:var(--muted);line-height:1.65}
+
+  .center-frame{
+    position:relative;border-radius:210px 210px 6px 6px;overflow:hidden;
+    aspect-ratio:3/4;border:1px solid rgba(201,169,110,.32);background:var(--surface);
+  }
+  .center-frame img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+
+  .wing-right{display:flex;flex-direction:column;gap:22px;padding-left:8px}
+  .fact-stack{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:18px}
+  .fact-item{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .fact-item span{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .fact-item strong{font-family:var(--serif);font-size:22px;color:var(--ink)}
+  .wing-quote{
+    font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;color:#E6D8C3;
+  }
+  .wing-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Filterable Collection */
+  .sec{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(32px,3.5vw,48px);font-weight:600;line-height:1.05}
+  .sec-head p{max-width:420px;color:var(--muted);font-size:14.5px}
+
+  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  .flt-btn{
+    padding:9px 16px;border:1px solid var(--line);border-radius:2px;
+    font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+    transition:all .18s;
+  }
+  .flt-btn:hover{border-color:var(--gold);color:var(--ink)}
+  .flt-btn.active{background:var(--ruby);border-color:var(--ruby);color:#fff}
+
+  .col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .col-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;
+    transition:transform .25s,border-color .25s;
+  }
+  .col-card:hover{transform:translateY(-3px);border-color:rgba(201,169,110,.5)}
+  .col-card.hidden{display:none}
+  .col-img{aspect-ratio:4/4.2;overflow:hidden;background:var(--surface-2)}
+  .col-img img{width:100%;height:100%;object-fit:cover}
+  .col-meta{padding:18px 20px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+  .col-meta h3{font-family:var(--serif);font-size:22px;line-height:1.15}
+  .col-meta span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+  .col-meta b{font-family:var(--serif);font-size:22px;color:var(--gold);white-space:nowrap}
+
+  /* Real Price Catalog */
+  .price-wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+  .price-rows{border-top:1px solid var(--line)}
+  .srv-row{
+    display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;
+    padding:16px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .18s;
+  }
+  .srv-row:hover{background:var(--surface)}
+  .srv-row.selected{background:rgba(217,43,82,.14);border-bottom-color:rgba(217,43,82,.45)}
+  .srv-name{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+  .srv-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .srv-val{font-family:var(--serif);font-size:23px;color:var(--gold);white-space:nowrap}
+  .srv-mark{
+    width:28px;height:28px;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;
+  }
+  .srv-row.selected .srv-mark{background:var(--ruby);border-color:var(--ruby);color:#fff}
+
+  .cart-panel{
+    position:sticky;top:84px;background:var(--surface);border:1px solid rgba(201,169,110,.3);
+    padding:26px;border-radius:4px;
+  }
+  .cart-panel h3{font-family:var(--serif);font-size:28px;margin-bottom:8px}
+  .cart-list{font-size:13.5px;color:var(--muted);min-height:52px;margin-bottom:16px}
+  .cart-sum{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px;
+  }
+  .cart-sum strong{font-family:var(--serif);font-size:32px;color:var(--gold)}
+
+  /* Animated Testimonials (Aceternity-inspired) */
+  .testi-stage{
+    display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:center;
+    background:var(--surface);border:1px solid var(--line);padding:38px;border-radius:4px;
+  }
+  .testi-stack{position:relative;height:360px}
+  .testi-photo{
+    position:absolute;inset:0;border-radius:6px;overflow:hidden;border:1px solid rgba(201,169,110,.3);
+    transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .35s;
+  }
+  .testi-photo img{width:100%;height:100%;object-fit:cover}
+  .testi-photo.back-1{transform:rotate(-5deg) scale(.94);opacity:.5;z-index:1}
+  .testi-photo.back-2{transform:rotate(4deg) scale(.91);opacity:.32;z-index:0}
+  .testi-photo.front{transform:rotate(0deg) scale(1);opacity:1;z-index:3}
+  .testi-body blockquote{
+    font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.35;color:var(--ink);
+    margin-bottom:20px;
+  }
+  .testi-author{font-size:14px;font-weight:600;color:var(--gold)}
+  .testi-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .testi-nav{display:flex;gap:10px;margin-top:24px}
+  .t-arr{
+    width:42px;height:42px;border:1px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;font-size:16px;transition:all .2s;
+  }
+  .t-arr:hover{border-color:var(--gold);background:var(--surface-2)}
+
+  footer{padding:52px 0 38px;background:#090C0B}
+  .ftr-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
+  .ftr-row h4{font-family:var(--serif);font-size:24px;color:var(--gold);margin-bottom:8px}
+  .ftr-row p{font-size:14px;color:var(--muted)}
+
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(6,9,8,.78);backdrop-filter:blur(5px);
+    display:none;place-items:center;z-index:100;padding:18px;
+  }
+  .modal-bg.open{display:grid}
+  .modal{
+    background:var(--surface);border:1px solid rgba(201,169,110,.35);
+    max-width:470px;width:100%;padding:30px;border-radius:4px;position:relative;
+  }
+  .modal h3{font-family:var(--serif);font-size:30px;margin-bottom:6px}
+  .modal p{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .modal input,.modal textarea{
+    width:100%;padding:11px 13px;background:var(--bg);border:1px solid var(--line);
+    color:var(--ink);font:inherit;font-size:14px;margin-bottom:12px;border-radius:2px;
+  }
+  .modal-close{position:absolute;top:14px;right:18px;font-size:24px;color:var(--muted)}
+
+  @media(max-width:1060px){
+    .hero-stage{grid-template-columns:1fr 340px}
+    .wing-right{grid-column:1/-1;padding-left:0}
+    .col-grid{grid-template-columns:repeat(2,1fr)}
+    .price-wrap,.testi-stage{grid-template-columns:1fr}
+    .testi-stack{height:280px}
+  }
+  @media(max-width:820px){
+    .hdr-in{padding:11px 16px}
+    nav,.hdr-tel{display:none}
+    .brand-title{font-size:19px}
+    .btn-ruby{padding:8px 13px;font-size:11.5px}
+    .wrap{padding:0 16px}
+    .hero-stage{grid-template-columns:1fr;gap:22px}
+    .center-frame{max-width:340px;margin:0 auto;width:100%}
+    .col-grid,.ftr-row{grid-template-columns:1fr}
+    .srv-row{grid-template-columns:1fr auto}
+    .srv-mark{display:none}
+    .testi-stage{padding:22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-in">
+    <a class="brand" href="#">
+      <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 4c2.4 3.4 2.4 6.6 0 10-2.4-3.4-2.4-6.6 0-10Z" fill="#D92B52"/>
+        <path d="M5 13c3.8-1 6.8.2 9 3.2-3.5 1.4-6.8.2-9-3.2ZM23 13c-3.8-1-6.8.2-9 3.2 3.5 1.4 6.8.2 9-3.2Z" stroke="#C9A96E" stroke-width="1.4"/>
+        <circle cx="14" cy="15.5" r="2.2" fill="#F4ECE1"/>
+      </svg>
+      <span class="brand-title">Дикая Орхидея</span>
+    </a>
+    <nav>
+      <a href="#gallery">Коллекция</a>
+      <a href="#prices">Прайс-лист</a>
+      <a href="#reviews">Отзывы 5.0</a>
+      <a href="#contacts">пр. Карла Маркса, 10</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="hdr-tel" href="tel:+79133896878">+7 (913) 389-68-78</a>
+      <button class="btn-ruby" data-open-booking>Заказать букет</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-stage">
+      <div class="wing-left">
+        <span class="eyebrow">Новосибирск · пр. Карла Маркса, 10</span>
+        <h1>Авторская флористика <em>высокого</em> жеста</h1>
+        <p class="wing-copy">Большие корзины роз, пионовидные Мисти Баблз, пионы Коралл Шарм, кружевные эустомы и ирисы с бережной доставкой по Новосибирску. Собираем точно под ваш запрос с 2021 года.</p>
+        <div class="wing-ctas">
+          <button class="btn-ruby" data-open-booking>Заказать в Telegram</button>
+          <a class="btn-gold" href="#prices">Смотреть прайс</a>
+        </div>
+      </div>
+
+      <figure class="center-frame">
+        <img src="assets/photo_7.jpg" alt="Большая корзина красных роз Дикая Орхидея" />
+      </figure>
+
+      <div class="wing-right">
+        <p class="wing-quote">«Покупаю здесь букеты с 2021 года — лучше оформления и чуткого исполнения запросов просто не найти.»</p>
+        <div class="fact-stack">
+          <div class="fact-item"><span>Рейтинг на Картах</span><strong>5.0 ★ · 54 отзыва</strong></div>
+          <div class="fact-item"><span>Режим работы</span><strong>09:00 – 21:00</strong></div>
+          <div class="fact-item"><span>Прайс коллекции</span><strong>3 250 – 11 600 ₽</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Живая витрина салона</span>
+        <h2>Характер букетов</h2>
+      </div>
+      <p>Выберите настроение композиции — от драматичных корзин алых роз до невесомых пионов и белых альстромерий.</p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="flt-btn active" data-do-filter="all">Все работы</button>
+      <button class="flt-btn" data-do-filter="dramatic">Алая классика и розы</button>
+      <button class="flt-btn" data-do-filter="soft">Пионы и нежность</button>
+      <button class="flt-btn" data-do-filter="seasonal">Сезонные и витрина</button>
+    </div>
+
+    <div class="col-grid" id="do-col-grid">
+      <article class="col-card" data-cat="dramatic">
+        <div class="col-img"><img src="assets/photo_3.jpg" alt="Пурпурные пионовидные розы Мисти Баблз" /></div>
+        <div class="col-meta"><div><h3>Розы Мисти Баблз</h3><span>13 кустовых роз в матовой упаковке</span></div><b>8 400 ₽</b></div>
+      </article>
+      <article class="col-card" data-cat="dramatic">
+        <div class="col-img"><img src="assets/photo_7.jpg" alt="Большая корзина алых роз" /></div>
+        <div class="col-meta"><div><h3>Большая корзина роз</h3><span>Плетёная корзина, атласные ленты</span></div><b>от 11 600 ₽</b></div>
+      </article>
+      <article class="col-card" data-cat="soft">
+        <div class="col-img"><img src="assets/photo_8.jpg" alt="Летняя корзина с пионами" /></div>
+        <div class="col-meta"><div><h3>Корзина с пионами</h3><span>Сортовые пионы, ромашки, эустома</span></div><b>8 450 ₽</b></div>
+      </article>
+      <article class="col-card" data-cat="seasonal">
+        <div class="col-img"><img src="assets/photo_6.jpg" alt="Тюльпаны жёлто-белые" /></div>
+        <div class="col-meta"><div><h3>Солнечные тюльпаны</h3><span>Контрастная сборка в пудровой кальке</span></div><b>5 450 ₽</b></div>
+      </article>
+      <article class="col-card" data-cat="soft">
+        <div class="col-img"><img src="assets/photo_4.jpg" alt="Белые альстромерии" /></div>
+        <div class="col-meta"><div><h3>Белоснежная стойкость</h3><span>Свежий срез эустом и альстромерий</span></div><b>5 500 ₽</b></div>
+      </article>
+      <article class="col-card" data-cat="seasonal">
+        <div class="col-img"><img src="assets/photo_5.jpg" alt="Холодильная витрина салона" /></div>
+        <div class="col-meta"><div><h3>Витрина на Карла Маркса</h3><span>Холодильная камера и готовые корзины</span></div><b>от 3 250 ₽</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Актуальные позиции</span>
+        <h2>Каталог и цены</h2>
+      </div>
+      <p>Отметьте понравившиеся букеты — соберём заказ и отправим флористу в Telegram.</p>
+    </div>
+
+    <div class="price-wrap">
+      <div class="price-rows">
+        <div class="srv-row" data-service-row data-title="Букет Эустома Кружево" data-price="11600">
+          <div><div class="srv-name">Букет Эустома «Кружево»</div><div class="srv-sub">Воздушная премиальная сборка эустом</div></div>
+          <div class="srv-val">11 600 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Букет из 13 роз Мисти Баблз" data-price="8400">
+          <div><div class="srv-name">13 роз Мисти Баблз</div><div class="srv-sub">Пионовидный кустовой сорт в матовой упаковке</div></div>
+          <div class="srv-val">8 400 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Букет из ромашек и ирисов" data-price="8450">
+          <div><div class="srv-name">Букет из ромашек и ирисов</div><div class="srv-sub">Яркий контраст и свежесть полевой флористики</div></div>
+          <div class="srv-val">8 450 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="7 лилий с берграссом под ленту" data-price="7400">
+          <div><div class="srv-name">7 лилий с берграссом</div><div class="srv-sub">Лаконичная сборка под атласную ленту</div></div>
+          <div class="srv-val">7 400 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Букет Магия чувств (Розы, Ирис)" data-price="6800">
+          <div><div class="srv-name">Букет «Магия чувств»</div><div class="srv-sub">Выразительное сочетание роз и фиолетовых ирисов</div></div>
+          <div class="srv-val">6 800 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Страстный Коралл Шарм из 7 пионов" data-price="6000">
+          <div><div class="srv-name">«Страстный Коралл Шарм»</div><div class="srv-sub">7 крупных коралловых пионов</div></div>
+          <div class="srv-val">6 000 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="9 белоснежных эустом" data-price="5500">
+          <div><div class="srv-name">9 белоснежных эустом</div><div class="srv-sub">Лёгкий нежный букет с высокой стойкостью</div></div>
+          <div class="srv-val">5 500 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="7 хризантем с эвкалиптом" data-price="3920">
+          <div><div class="srv-name">7 хризантем с эвкалиптом</div><div class="srv-sub">Стойкий и объёмный букет на 2+ недели в вазе</div></div>
+          <div class="srv-val">3 920 ₽</div><div class="srv-mark">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="9 белых роз 60 см" data-price="3250">
+          <div><div class="srv-name">9 белых роз 60 см</div><div class="srv-sub">Безупречная классика с доставкой по Новосибирску</div></div>
+          <div class="srv-val">3 250 ₽</div><div class="srv-mark">+</div>
+        </div>
+      </div>
+
+      <aside class="cart-panel">
+        <h3>Сборка заказа</h3>
+        <div class="cart-list" id="do-sum-items">Отметьте позиции из каталога слева — сразу посчитаем стоимость и оформим доставку.</div>
+        <div class="cart-sum"><span>Ориентир</span><strong id="do-sum-total">0 ₽</strong></div>
+        <button class="btn-ruby" style="width:100%" data-open-booking>Оформить в Telegram</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Постоянные гости · 5.0 на Яндекс Картах</span>
+        <h2>Истории заказов</h2>
+      </div>
+      <p>Листайте реальные отзывы клиентов, которые заказывают в Дикой Орхидее годами.</p>
+    </div>
+
+    <div class="testi-stage">
+      <div class="testi-stack" id="do-photo-stack">
+        <div class="testi-photo front"><img src="assets/photo_3.jpg" alt="" /></div>
+        <div class="testi-photo back-1"><img src="assets/photo_8.jpg" alt="" /></div>
+        <div class="testi-photo back-2"><img src="assets/photo_7.jpg" alt="" /></div>
+      </div>
+      <div class="testi-body">
+        <blockquote id="do-rev-quote">«Покупаю здесь букеты с 2021 года, лучше оформления и выполнения всех запросов вы просто не найдёте. Всегда чутко и интуитивно попадают в настроение.»</blockquote>
+        <div class="testi-author" id="do-rev-author">Николай Романович</div>
+        <div class="testi-sub" id="do-rev-sub">Постоянный клиент · ★★★★★</div>
+        <div class="testi-nav">
+          <button class="t-arr" id="do-rev-prev" aria-label="Предыдущий отзыв">←</button>
+          <button class="t-arr" id="do-rev-next" aria-label="Следующий отзыв">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="ftr-row">
+      <div><h4>Дикая Орхидея</h4><p>Студия цветов и доставка в Новосибирске. Стойкий срез, большие корзины и фото букета перед отправкой.</p></div>
+      <div><h4>Салон</h4><p>Новосибирск, проспект Карла Маркса, 10<br>Ежедневно, 09:00–21:00</p></div>
+      <div><h4>Контакты</h4><p><a href="tel:+79133896878">+7 (913) 389-68-78</a><br><a href="https://t.me/Orchis_Wild" target="_blank" rel="noopener">Написать в Telegram</a></p></div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="booking-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+    <h3>Заказ в Дикой Орхидее</h3>
+    <p>Согласуем свежую поставку и время точной доставки по Новосибирску.</p>
+    <input id="bk-when" type="text" placeholder="Дата, время и район доставки" />
+    <textarea id="bk-msg" rows="3"></textarea>
+    <button class="btn-ruby" id="bk-send" style="width:100%">Отправить в Telegram</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Filter
+  document.querySelectorAll("[data-do-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-do-filter]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.doFilter;
+      document.querySelectorAll("#do-col-grid .col-card").forEach(card => {
+        card.classList.toggle("hidden", f !== "all" && card.dataset.cat !== f);
+      });
+    });
+  });
+
+  // Cart
+  const chosen = new Map();
+  const listEl = document.getElementById("do-sum-items");
+  const totalEl = document.getElementById("do-sum-total");
+  function renderCart() {
+    if (!chosen.size) {
+      listEl.textContent = "Отметьте позиции из каталога слева — сразу посчитаем стоимость и оформим доставку.";
+      totalEl.textContent = "0 ₽";
+      return;
+    }
+    let s = 0; const names = [];
+    chosen.forEach((p, k) => { s += p; names.push(k); });
+    listEl.textContent = names.join(" · ");
+    totalEl.textContent = s.toLocaleString("ru-RU") + " ₽";
+  }
+  document.querySelectorAll("[data-service-row]").forEach(row => {
+    row.addEventListener("click", () => {
+      const t = row.dataset.title, p = Number(row.dataset.price);
+      if (chosen.has(t)) {
+        chosen.delete(t); row.classList.remove("selected"); row.querySelector(".srv-mark").textContent = "+";
+      } else {
+        chosen.set(t, p); row.classList.add("selected"); row.querySelector(".srv-mark").textContent = "✓";
+      }
+      renderCart();
+    });
+  });
+
+  // Animated Testimonials
+  const revs = [
+    { q: "«Покупаю здесь букеты с 2021 года, лучше оформления и выполнения всех запросов вы просто не найдёте. Всегда чутко и интуитивно попадают в настроение.»", a: "Николай Романович", s: "Постоянный клиент с 2021 года · ★★★★★" },
+    { q: "«Всё началось в 2022 с 55 шикарных фиолетовых ирисов — с их невероятной свежести и точной внимательной доставки. С тех пор за цветами только сюда.»", a: "Vladislav Parlament", s: "Заказывает с 2022 года · ★★★★★" },
+    { q: "«Искала именно букет хризантем — хотелось что-то стойкое и объёмное. Нашла отличный выбор и внимательных флористов.»", a: "Ольга", s: "Яндекс Карты · ★★★★★" }
+  ];
+  let rIdx = 0;
+  const photos = [...document.querySelectorAll("#do-photo-stack .testi-photo")];
+  function showRev(idx) {
+    rIdx = (idx + revs.length) % revs.length;
+    document.getElementById("do-rev-quote").textContent = revs[rIdx].q;
+    document.getElementById("do-rev-author").textContent = revs[rIdx].a;
+    document.getElementById("do-rev-sub").textContent = revs[rIdx].s;
+    photos.forEach((el, i) => {
+      el.classList.remove("front", "back-1", "back-2");
+      const rel = (i - rIdx + photos.length) % photos.length;
+      el.classList.add(rel === 0 ? "front" : rel === 1 ? "back-1" : "back-2");
+    });
+  }
+  document.getElementById("do-rev-next").addEventListener("click", () => showRev(rIdx + 1));
+  document.getElementById("do-rev-prev").addEventListener("click", () => showRev(rIdx - 1));
+
+  // Modal
+  const modal = document.getElementById("booking-modal");
+  document.querySelectorAll("[data-open-booking]").forEach(b => {
+    b.addEventListener("click", () => {
+      const items = chosen.size ? [...chosen.keys()].join(", ") : "авторский букет";
+      document.getElementById("bk-msg").value = `Здравствуйте! Хочу заказать в Дикой Орхидее: ${items}. Подскажите по наличию и доставке?`;
+      modal.classList.add("open");
+    });
+  });
+  document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+  document.getElementById("bk-send").addEventListener("click", () => {
+    const w = document.getElementById("bk-when").value.trim();
+    const txt = (w ? w + ". " : "") + document.getElementById("bk-msg").value.trim();
+    window.open("https://t.me/Orchis_Wild?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>

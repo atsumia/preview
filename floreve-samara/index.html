@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Floreve — авторская флористика и доставка цветов в Самаре</title>
+<meta name="description" content="Цветочный бутик Floreve в Самаре на Спортивной, 10. Авторские букеты, свадебная флористика, открытка и подкормка к каждому заказу, доставка по городу." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F7F4EE;
+    --surface:#FFFDF9;
+    --ink:#161517;
+    --muted:#67625D;
+    --crimson:#C8282B;
+    --crimson-dark:#A21E21;
+    --line:#E4DDD2;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,244,238,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .hdr-in{
+    max-width:1320px;margin:0 auto;padding:13px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+  .brand-tulip{width:22px;height:22px;flex-shrink:0}
+  .brand-word{
+    font-family:var(--serif);font-size:26px;font-weight:700;
+    letter-spacing:.12em;line-height:1;text-transform:uppercase;
+  }
+  nav{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:500;color:var(--muted)}
+  nav a:hover{color:var(--crimson)}
+  .hdr-right{display:flex;align-items:center;gap:16px;white-space:nowrap;flex-shrink:0}
+  .hdr-phone{font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}
+  .btn-main{
+    background:var(--ink);color:#fff;padding:10px 20px;border-radius:2px;
+    font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+    white-space:nowrap;transition:background .2s,transform .18s;
+  }
+  .btn-main:hover{background:var(--crimson);transform:translateY(-1px)}
+  .btn-ghost{
+    border:1px solid var(--ink);color:var(--ink);padding:10px 20px;border-radius:2px;
+    font-size:12.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;
+    white-space:nowrap;transition:all .2s;
+  }
+  .btn-ghost:hover{background:var(--ink);color:#fff}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+  /* 3-Column Editorial Triptych Hero */
+  .hero{padding:22px 0 46px;border-bottom:1px solid var(--line)}
+  .hero-grid{
+    display:grid;grid-template-columns:.95fr 1.28fr .78fr;gap:20px;align-items:stretch;
+  }
+  .hero-left{
+    position:relative;overflow:hidden;border-radius:2px;background:#EAE3D7;
+    height:610px;
+  }
+  .hero-left img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+  .hero-center{
+    background:var(--surface);border:1px solid var(--line);border-radius:2px;
+    padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  }
+  .kicker{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson);
+    font-weight:600;display:flex;align-items:center;gap:10px;
+  }
+  .kicker::after{content:'';height:1px;flex:1;background:var(--line)}
+  h1{
+    font-family:var(--serif);font-size:clamp(38px,3.9vw,54px);
+    font-weight:600;line-height:.96;letter-spacing:-.01em;margin-top:12px;
+  }
+  h1 em{font-style:italic;color:var(--crimson);font-weight:500}
+  .hero-sub{margin-top:12px;color:var(--muted);font-size:14.5px;line-height:1.58}
+
+  /* Inline Bouquet Concierge in Hero */
+  .concierge{
+    border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:12px;
+  }
+  .conc-lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pill-row{display:flex;flex-wrap:wrap;gap:7px}
+  .fl-pill{
+    padding:7px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);
+    font-size:12.5px;font-weight:500;color:var(--ink);transition:all .18s;
+  }
+  .fl-pill:hover{border-color:var(--ink)}
+  .fl-pill.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .conc-out{
+    background:var(--bg);border-left:2px solid var(--crimson);padding:11px 13px;
+    font-size:13px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .conc-out strong{font-family:var(--serif);font-size:20px;font-weight:700;white-space:nowrap}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .hero-right{display:grid;grid-template-rows:297px 297px;gap:16px}
+  .hero-subshot{position:relative;overflow:hidden;border-radius:2px;background:#EAE3D7;height:100%}
+  .hero-subshot img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+
+  .hero-strip{
+    margin-top:24px;padding-top:18px;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+    font-size:13px;color:var(--muted);
+  }
+  .hero-strip b{display:block;color:var(--ink);font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.1;margin-bottom:2px}
+
+  /* Focus Cards Section (Aceternity-inspired) */
+  .sec{padding:76px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(34px,3.6vw,52px);font-weight:600;line-height:1.02}
+  .sec-head p{max-width:420px;color:var(--muted);font-size:14.5px}
+
+  .focus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .focus-card{
+    position:relative;overflow:hidden;border-radius:2px;background:#E8E1D5;
+    aspect-ratio:4/5;cursor:pointer;
+    transition:filter .32s ease,transform .32s ease,opacity .32s ease;
+  }
+  .focus-grid.has-focus .focus-card:not(.is-focused){filter:blur(2.5px) saturate(.75);opacity:.62;transform:scale(.985)}
+  .focus-card.is-focused{transform:translateY(-4px);box-shadow:0 22px 44px rgba(22,21,23,.14)}
+  .focus-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .focus-card.is-focused img{transform:scale(1.04)}
+  .focus-cap{
+    position:absolute;inset:auto 0 0 0;padding:22px 20px 18px;
+    background:linear-gradient(to top,rgba(22,21,23,.88) 0%,rgba(22,21,23,.38) 65%,transparent 100%);
+    color:#fff;display:flex;justify-content:space-between;align-items:end;gap:12px;
+  }
+  .focus-cap h3{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.05}
+  .focus-cap span{font-size:12px;opacity:.85;display:block;margin-top:3px}
+  .focus-price{font-family:var(--serif);font-size:22px;font-weight:600;white-space:nowrap}
+
+  /* Catalog / Price List */
+  .price-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+  .price-list{border-top:1px solid var(--ink)}
+  .srv-row{
+    display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;
+    padding:18px 14px;border-bottom:1px solid var(--line);cursor:pointer;
+    transition:background .18s;
+  }
+  .srv-row:hover{background:var(--surface)}
+  .srv-row.selected{background:#F3E6E4;border-bottom-color:#DEC5C2}
+  .srv-title{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1}
+  .srv-desc{font-size:13px;color:var(--muted);margin-top:3px}
+  .srv-price{font-family:var(--serif);font-size:24px;font-weight:700;white-space:nowrap}
+  .srv-check{
+    width:28px;height:28px;border:1px solid var(--ink);border-radius:2px;
+    display:grid;place-items:center;font-size:14px;font-weight:600;
+  }
+  .srv-row.selected .srv-check{background:var(--crimson);border-color:var(--crimson);color:#fff}
+
+  .summary-card{
+    position:sticky;top:86px;background:var(--surface);border:1px solid var(--line);
+    padding:26px;border-radius:2px;
+  }
+  .summary-card h3{font-family:var(--serif);font-size:28px;font-weight:600;margin-bottom:10px}
+  .sum-items{font-size:13.5px;color:var(--muted);min-height:54px;margin-bottom:16px}
+  .sum-line{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-bottom:16px;
+  }
+  .sum-line strong{font-family:var(--serif);font-size:32px;color:var(--crimson)}
+  .perk-list{list-style:none;font-size:13px;color:var(--muted);margin-bottom:20px;display:grid;gap:6px}
+
+  /* Reviews */
+  .rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .rev-card{
+    background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:2px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  }
+  .rev-stars{color:var(--crimson);letter-spacing:2px;font-size:13px}
+  .rev-text{font-size:14px;color:var(--ink);line-height:1.6}
+  .rev-author{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600}
+
+  /* Footer */
+  footer{padding:56px 0 42px;background:var(--ink);color:#EFECE6}
+  .ftr-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;align-items:start}
+  .ftr-grid h4{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:10px}
+  .ftr-grid p{font-size:14px;color:#B8B2A9;line-height:1.7}
+  .ftr-btm{
+    margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#9B958C;
+  }
+
+  /* Modal */
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(22,21,23,.65);backdrop-filter:blur(4px);
+    display:none;place-items:center;z-index:100;padding:20px;
+  }
+  .modal-bg.open{display:grid}
+  .modal{
+    background:var(--surface);max-width:480px;width:100%;padding:30px;border-radius:2px;
+    border:1px solid var(--line);position:relative;
+  }
+  .modal h3{font-family:var(--serif);font-size:32px;line-height:1.05;margin-bottom:8px}
+  .modal p{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .modal textarea,.modal input{
+    width:100%;padding:11px 13px;border:1px solid var(--line);background:var(--bg);
+    font:inherit;font-size:14px;margin-bottom:12px;border-radius:2px;
+  }
+  .modal-close{position:absolute;top:14px;right:16px;font-size:24px;color:var(--muted)}
+
+  @media(max-width:1024px){
+    .hero-grid{grid-template-columns:1fr 1fr}
+    .hero-right{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+    .focus-grid{grid-template-columns:repeat(2,1fr)}
+    .price-layout{grid-template-columns:1fr}
+    .rev-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:820px){
+    .hdr-in{padding:11px 16px}
+    nav,.hdr-phone{display:none}
+    .brand-word{font-size:21px;letter-spacing:.1em}
+    .btn-main{padding:8px 13px;font-size:11.5px}
+    .wrap{padding:0 16px}
+    .hero-grid{grid-template-columns:1fr;gap:16px}
+    .hero-left{height:360px}
+    .hero-center{padding:24px 20px}
+    .hero-right{grid-template-columns:1fr 1fr;grid-template-rows:190px;gap:12px}
+    .hero-subshot{height:100%}
+    .hero-strip{grid-template-columns:repeat(2,1fr)}
+    .focus-grid,.rev-grid,.ftr-grid{grid-template-columns:1fr}
+    .srv-row{grid-template-columns:1fr auto;gap:10px}
+    .srv-check{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-in">
+    <a class="brand" href="#">
+      <svg class="brand-tulip" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 24V13M14 13C9.5 13 6 9.8 6 5.2c2.8.5 5 2 6.5 4.2L14 4l1.5 5.4c1.5-2.2 3.7-3.7 6.5-4.2 0 4.6-3.5 7.8-8 7.8Z" fill="#C8282B"/>
+        <path d="M14 24c-2.5-2.2-5-2.5-7-2" stroke="#161517" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-word">FLOREVE</span>
+    </a>
+    <nav>
+      <a href="#gallery">Витрина</a>
+      <a href="#prices">Форматы и цены</a>
+      <a href="#reviews">Отзывы 4.9</a>
+      <a href="#contacts">Самара, Спортивная 10</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="hdr-phone" href="tel:+79272606257">+7 (927) 260-62-57</a>
+      <button class="btn-main" data-open-booking>Заказать букет</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <figure class="hero-left">
+        <img src="assets/photo_8.jpg" alt="Авторский букет Floreve в Самаре" />
+      </figure>
+
+      <div class="hero-center">
+        <div>
+          <div class="kicker">Самара · Спортивная, 10 · 08:30–21:00</div>
+          <h1>Букеты, которые <em>запоминают</em> с первого взгляда</h1>
+          <p class="hero-sub">Собираем свежие авторские композиции под характер получателя — от воздушных гортензий и пионовидных роз до свадебных букетов. Открытка и конверт с подкормкой в подарок к каждому заказу.</p>
+        </div>
+
+        <div class="concierge">
+          <div class="conc-lbl">Быстрый подбор по поводу</div>
+          <div class="pill-row">
+            <button class="fl-pill active" data-fl-mood="0">Свидание</button>
+            <button class="fl-pill" data-fl-mood="1">День рождения</button>
+            <button class="fl-pill" data-fl-mood="2">Без повода</button>
+            <button class="fl-pill" data-fl-mood="3">Свадебный</button>
+          </div>
+          <div class="conc-out">
+            <span id="fl-mood-desc">Пионовидные розы и кремовый микс в фирменной упаковке Floreve — фото перед отправкой</span>
+            <strong id="fl-mood-price">от 4 500 ₽</strong>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-main" data-open-booking>Собрать в Telegram</button>
+            <a class="btn-ghost" href="#prices">Смотреть форматы</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <figure class="hero-subshot"><img src="assets/photo_2.jpg" alt="Коралловые пионовидные розы Floreve" /></figure>
+        <figure class="hero-subshot"><img src="assets/photo_6.jpg" alt="Объемный букет белых роз Floreve" /></figure>
+      </div>
+    </div>
+
+    <div class="hero-strip">
+      <div><b>4.9 ★</b>91 отзыв на Яндекс Картах</div>
+      <div><b>08:30–21:00</b>работаем каждый день без выходных</div>
+      <div><b>Фото до доставки</b>согласуем букет в Telegram перед выездом</div>
+      <div><b>Подкормка + открытка</b>бережная упаковка для долгой свежести</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Реальные работы бутика</div>
+        <h2>Витрина свежих сборок</h2>
+      </div>
+      <p>Нажмите или наведите на любой букет — покажем состав и можно сразу отправить его флористу как ориентир.</p>
+    </div>
+
+    <div class="focus-grid" id="fl-focus-grid">
+      <article class="focus-card" data-fl-card="0" data-name="Персиково-кремовый гранд-букет">
+        <img src="assets/photo_8.jpg" alt="Персиково-кремовый букет" />
+        <div class="focus-cap"><div><h3>Персиковый гранд</h3><span>Кустовые розы, эвкалипт, матовая лента</span></div><div class="focus-price">6 500 ₽</div></div>
+      </article>
+      <article class="focus-card" data-fl-card="1" data-name="Коралловые пионовидные розы">
+        <img src="assets/photo_2.jpg" alt="Коралловые пионовидные розы" />
+        <div class="focus-cap"><div><h3>Коралловые розы</h3><span>Пионовидные розы, пудровая калька</span></div><div class="focus-price">4 800 ₽</div></div>
+      </article>
+      <article class="focus-card" data-fl-card="2" data-name="Белоснежное облако из роз">
+        <img src="assets/photo_6.jpg" alt="Белые розы" />
+        <div class="focus-cap"><div><h3>Белоснежная классика</h3><span>Плотная охапка белых роз с атласом</span></div><div class="focus-price">7 200 ₽</div></div>
+      </article>
+      <article class="focus-card" data-fl-card="3" data-name="Гортензия и персиковый эвкалипт">
+        <img src="assets/photo_7.jpg" alt="Букет с гортензией" />
+        <div class="focus-cap"><div><h3>Воздушная гортензия</h3><span>Крупная гортензия, диантусы, эвкалипт</span></div><div class="focus-price">4 500 ₽</div></div>
+      </article>
+      <article class="focus-card" data-fl-card="4" data-name="Малиновые пионы в фирменной сумке">
+        <img src="assets/photo_1.jpg" alt="Малиновые пионы в сумке" />
+        <div class="focus-cap"><div><h3>Пионы в сумке-переноске</h3><span>Удобно дарить в ресторане, аквапак внутри</span></div><div class="focus-price">5 400 ₽</div></div>
+      </article>
+      <article class="focus-card" data-fl-card="5" data-name="Небесная гортензия">
+        <img src="assets/photo_4.jpg" alt="Голубая гортензия" />
+        <div class="focus-cap"><div><h3>Небесная гортензия</h3><span>Сезонная голубая и сиреневая гортензия</span></div><div class="focus-price">3 900 ₽</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Открытые ориентиры</div>
+        <h2>Выберите формат заказа</h2>
+      </div>
+      <p>Отметьте нужные позиции — мы соберём готовое сообщение для флориста в Telegram.</p>
+    </div>
+
+    <div class="price-layout">
+      <div class="price-list">
+        <div class="srv-row" data-service-row data-title="Комплимент-букет (размер S)" data-price="2500">
+          <div><div class="srv-title">Комплимент-букет · размер S</div><div class="srv-desc">Сезонные цветы, легкая упаковка и конверт с подкормкой</div></div>
+          <div class="srv-price">2 500 ₽</div>
+          <div class="srv-check">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Авторский букет с гортензией (размер M)" data-price="4500">
+          <div><div class="srv-title">Авторский букет · размер M</div><div class="srv-desc">Гортензия, пионовидные розы, диантусы и свежий эвкалипт</div></div>
+          <div class="srv-price">4 500 ₽</div>
+          <div class="srv-check">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Букет в фирменной сумке-переноске" data-price="5400">
+          <div><div class="srv-title">Композиция в сумке Floreve</div><div class="srv-desc">Собирается на воде — не нужна ваза в первые часы после вручения</div></div>
+          <div class="srv-price">5 400 ₽</div>
+          <div class="srv-check">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Гранд-букет из пионовидных роз (размер L)" data-price="7200">
+          <div><div class="srv-title">Гранд-букет · размер L</div><div class="srv-desc">Объёмная охапка для важного повода, атласные ленты и открытка</div></div>
+          <div class="srv-price">7 200 ₽</div>
+          <div class="srv-check">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Свадебный букет невесты + бутоньерка" data-price="6500">
+          <div><div class="srv-title">Свадебная флористика</div><div class="srv-desc">Индивидуальный подбор под платье, бутоньерка для жениха</div></div>
+          <div class="srv-price">от 6 500 ₽</div>
+          <div class="srv-check">+</div>
+        </div>
+        <div class="srv-row" data-service-row data-title="Подарочный сертификат Floreve" data-price="3000">
+          <div><div class="srv-title">Подарочный сертификат</div><div class="srv-desc">Красивый конверт на любой номинал, самовывоз или курьер</div></div>
+          <div class="srv-price">от 3 000 ₽</div>
+          <div class="srv-check">+</div>
+        </div>
+      </div>
+
+      <aside class="summary-card">
+        <h3>Ваш букет</h3>
+        <div class="sum-items" id="sum-items">Нажмите на один или несколько форматов слева — рассчитаем ориентир и передадим флористу.</div>
+        <div class="sum-line"><span>Ориентир заказа</span><strong id="sum-total">0 ₽</strong></div>
+        <ul class="perk-list">
+          <li>✓ Фото готового букета перед отправкой</li>
+          <li>✓ Открытка и конверт с подкормкой в подарок</li>
+          <li>✓ Самовывоз на Спортивной, 10 или доставка по Самаре</li>
+        </ul>
+        <button class="btn-main" style="width:100%" data-open-booking>Оформить в Telegram</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kicker">Яндекс Карты · 4.9 из 5</div>
+        <h2>Что пишут покупатели</h2>
+      </div>
+      <p>91 подтверждённый отзыв от клиентов из Самары.</p>
+    </div>
+    <div class="rev-grid">
+      <article class="rev-card">
+        <div>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text" style="margin-top:10px">«Приятная и милая флорист помогла собрать прекрасный букет для моей дамы сердца. Понравились демократичные цены, помощь с подбором сочетаний и подарочек в виде конвертика с удобрением.»</p>
+        </div>
+        <div class="rev-author">Саша Дурнов</div>
+      </article>
+      <article class="rev-card">
+        <div>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text" style="margin-top:10px">«Всегда беру цветы здесь. Благодаря этому магазину я встретил свою любовь — флорист сразу понял, что понравится девушке, благодаря внимательному подходу.»</p>
+        </div>
+        <div class="rev-author">Fort N.</div>
+      </article>
+      <article class="rev-card">
+        <div>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text" style="margin-top:10px">«Уже не первый раз покупаю здесь цветы, флористы очень милые и делают классный декор. В целом место супер, минусов нет.»</p>
+        </div>
+        <div class="rev-author">Сёгун Райден</div>
+      </article>
+      <article class="rev-card">
+        <div>
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text" style="margin-top:10px">«Хороший выбор композиций, чувствуется, что флористы любят свою работу! Спасибо за такой прекрасный подход к клиентам.»</p>
+        </div>
+        <div class="rev-author">Александр Прокофьев</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <h4>FLOREVE</h4>
+        <p>Цветочный бутик и доставка букетов в Самаре.<br>Оплата картой, наличными или переводом. Парковка у входа.</p>
+      </div>
+      <div>
+        <h4>Адрес и режим</h4>
+        <p>Самара, Спортивная улица, 10<br>Ежедневно с 08:30 до 21:00</p>
+      </div>
+      <div>
+        <h4>Связь с флористом</h4>
+        <p>Телефон: <a href="tel:+79272606257">+7 (927) 260-62-57</a><br>Telegram: <a href="https://t.me/Floreve_samara" target="_blank" rel="noopener">Написать в Telegram</a></p>
+      </div>
+    </div>
+    <div class="ftr-btm">
+      <span>© Floreve, Самара</span>
+      <span>Свежая поставка цветов · Доставка и самовывоз</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="booking-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+    <h3>Заказ букета в Floreve</h3>
+    <p>Флорист пришлёт фото свежих цветов с витрины и согласует доставку по Самаре.</p>
+    <input id="bk-name" type="text" placeholder="Ваше имя и время доставки (например, сегодня к 18:00)" />
+    <textarea id="bk-msg" rows="3" placeholder="Пожелания по оттенкам или текст для открытки"></textarea>
+    <button class="btn-main" id="bk-send" style="width:100%">Отправить в Telegram</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const moods = [
+    { desc: "Пионовидные розы и кремовый микс в фирменной упаковке Floreve — фото перед отправкой", price: "от 4 500 ₽" },
+    { desc: "Объёмный гранд-букет с гортензией или 25+ роз с открыткой и бережной доставкой", price: "от 6 500 ₽" },
+    { desc: "Воздушный сезонный комплимент — свежие оттенки и конверт с подкормкой в подарок", price: "от 2 500 ₽" },
+    { desc: "Индивидуальный букет невесты + бутоньерка под стиль платья и палитру зала", price: "от 6 500 ₽" }
+  ];
+  let activeMood = "Свидание";
+  document.querySelectorAll("[data-fl-mood]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-fl-mood]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const m = moods[Number(btn.dataset.flMood)];
+      activeMood = btn.textContent.trim();
+      document.getElementById("fl-mood-desc").textContent = m.desc;
+      document.getElementById("fl-mood-price").textContent = m.price;
+    });
+  });
+
+  // Focus Cards
+  const grid = document.getElementById("fl-focus-grid");
+  const cards = [...grid.querySelectorAll("[data-fl-card]")];
+  cards.forEach(c => {
+    c.addEventListener("mouseenter", () => {
+      grid.classList.add("has-focus");
+      cards.forEach(x => x.classList.toggle("is-focused", x === c));
+    });
+    c.addEventListener("click", () => {
+      const already = c.classList.contains("is-focused") && grid.classList.contains("has-focus");
+      if (already) {
+        grid.classList.remove("has-focus");
+        c.classList.remove("is-focused");
+      } else {
+        grid.classList.add("has-focus");
+        cards.forEach(x => x.classList.toggle("is-focused", x === c));
+      }
+    });
+  });
+  grid.addEventListener("mouseleave", () => {
+    grid.classList.remove("has-focus");
+    cards.forEach(x => x.classList.remove("is-focused"));
+  });
+
+  // Price selector
+  const selected = new Map();
+  const sumItems = document.getElementById("sum-items");
+  const sumTotal = document.getElementById("sum-total");
+  function renderSum() {
+    if (!selected.size) {
+      sumItems.textContent = "Нажмите на один или несколько форматов слева — рассчитаем ориентир и передадим флористу.";
+      sumTotal.textContent = "0 ₽";
+      return;
+    }
+    let total = 0;
+    const names = [];
+    selected.forEach((price, title) => { total += price; names.push(title); });
+    sumItems.textContent = names.join(" · ");
+    sumTotal.textContent = total.toLocaleString("ru-RU") + " ₽";
+  }
+  document.querySelectorAll("[data-service-row]").forEach(row => {
+    row.addEventListener("click", () => {
+      const t = row.dataset.title;
+      const p = Number(row.dataset.price);
+      if (selected.has(t)) {
+        selected.delete(t);
+        row.classList.remove("selected");
+        row.querySelector(".srv-check").textContent = "+";
+      } else {
+        selected.set(t, p);
+        row.classList.add("selected");
+        row.querySelector(".srv-check").textContent = "✓";
+      }
+      renderSum();
+    });
+  });
+
+  // Modal
+  const modal = document.getElementById("booking-modal");
+  document.querySelectorAll("[data-open-booking]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chosen = selected.size ? [...selected.keys()].join(", ") : `Повод: ${activeMood}`;
+      document.getElementById("bk-msg").value = `Здравствуйте! Хочу заказать букет в Floreve (${chosen}). Подскажите, что сейчас есть в свежей поставке?`;
+      modal.classList.add("open");
+    });
+  });
+  document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+  document.getElementById("bk-send").addEventListener("click", () => {
+    const nm = document.getElementById("bk-name").value.trim();
+    const txt = (nm ? nm + ". " : "") + document.getElementById("bk-msg").value.trim();
+    window.open("https://t.me/Floreve_samara?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
