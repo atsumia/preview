@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Кузов-нн — кузовной ремонт VAG и легковых авто в Нижнем Новгороде</title>
+<meta name="description" content="Кузовной ремонт, стапель, ремонт бамперов, полировка фар и замена автостёкол в Нижнем Новгороде, Республиканская ул., 24. Прямой контакт мастера Андрея." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#EFECE4;
+    --card:#F8F6F0;
+    --navy:#12305B;
+    --navy-deep:#0B1E3B;
+    --orange:#E87A14;
+    --orange-hover:#CF6809;
+    --ink:#17212E;
+    --muted:#5B6573;
+    --line:#D7D1C4;
+    --display:'Space Grotesk', system-ui, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* Instrumental Cobalt Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--navy);color:#F7F5EF;
+    border-bottom:3px solid var(--orange);
+  }
+  .hdr-in{
+    max-width:1280px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;white-space:nowrap;flex-shrink:0}
+  .brand-shield{
+    background:var(--orange);color:#fff;font-family:var(--mono);font-weight:700;
+    font-size:12px;padding:5px 8px;border-radius:3px;letter-spacing:.04em;
+  }
+  .brand-name{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .hdr-nav{display:flex;gap:24px;font-size:13px;color:rgba(247,245,239,.8)}
+  .hdr-nav a:hover{color:#fff}
+  .hdr-act{display:flex;align-items:center;gap:14px;white-space:nowrap;flex-shrink:0}
+  .hdr-tel{font-family:var(--mono);font-size:13px;color:#fff;white-space:nowrap}
+  .btn-or{
+    background:var(--orange);color:#fff;padding:9px 18px;border-radius:4px;
+    font-size:13px;font-weight:700;white-space:nowrap;transition:background .18s;
+  }
+  .btn-or:hover{background:var(--orange-hover)}
+  .btn-navy{
+    background:var(--navy);color:#fff;padding:11px 20px;border-radius:4px;
+    font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .18s;
+  }
+  .btn-navy:hover{background:var(--navy-deep)}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  /* Reversed 62/38 Hero: Photo Left, Tactile Control Panel Right (Knobs/Braun inspired) */
+  .hero{padding:32px 0 64px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:24px;align-items:stretch}
+  .hero-visual{
+    display:grid;grid-template-rows:1fr auto;gap:14px;
+  }
+  .main-photo{
+    border-radius:10px;overflow:hidden;border:1px solid var(--line);
+    background:#DCD6C8;aspect-ratio:16/10;
+  }
+  .main-photo img{width:100%;height:100%;object-fit:cover}
+  .sub-strip{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  }
+  .meter-card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+  }
+  .meter-card small{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;display:block}
+  .meter-card strong{font-family:var(--display);font-size:24px;color:var(--navy);display:block;margin-top:4px;line-height:1}
+
+  /* Tactile Panel (Braun / Knobs aesthetic) */
+  .hero-console{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+    box-shadow:inset 0 1px 0 #fff, 0 10px 26px rgba(18,48,91,.06);
+  }
+  .console-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .console-top strong{color:var(--orange)}
+  .hero-console h1{
+    font-family:var(--display);font-size:clamp(32px,3.4vw,46px);
+    line-height:1.05;font-weight:700;letter-spacing:-.02em;color:var(--navy-deep);
+  }
+  .hero-console p{font-size:14.5px;color:var(--muted)}
+
+  .dial-label{
+    font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--muted);
+    margin-bottom:8px;display:flex;justify-content:space-between;
+  }
+  .zone-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .zone-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:11px 13px;border-radius:6px;border:1.5px solid var(--line);
+    background:var(--bg);font-size:13px;font-weight:600;text-align:left;
+    transition:all .16s;
+  }
+  .zone-btn:hover{border-color:var(--navy)}
+  .zone-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .zone-knob{
+    width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;
+    position:relative;
+  }
+  .zone-btn.active .zone-knob{border-color:var(--orange);background:var(--orange)}
+
+  .readout{
+    background:#E5E0D3;border:1px solid #CFC8B8;border-radius:6px;padding:14px 16px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .readout small{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--muted);display:block}
+  .readout strong{font-family:var(--mono);font-size:20px;color:var(--navy-deep)}
+  .console-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .console-cta button,.console-cta a{flex:1;text-align:center}
+
+  /* Layout Grid Gallery (Aceternity inspired) */
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+  .sec-tag{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .sec-h2{font-family:var(--display);font-size:clamp(28px,3.4vw,44px);line-height:1.06;color:var(--navy-deep)}
+  .sec-sub{max-width:390px;font-size:14px;color:var(--muted)}
+
+  .mosaic{
+    display:grid;grid-template-columns:repeat(12,1fr);gap:14px;
+  }
+  .m-tile{
+    position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);display:flex;flex-direction:column;
+  }
+  .m-span-7{grid-column:span 7}
+  .m-span-5{grid-column:span 5}
+  .m-span-4{grid-column:span 4}
+  .m-photo{aspect-ratio:16/10;overflow:hidden}
+  .m-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .m-tile:hover .m-photo img{transform:scale(1.03)}
+  .m-body{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .m-body strong{font-size:14.5px;color:var(--navy-deep)}
+  .m-body span{font-family:var(--mono);font-size:11px;color:var(--orange);font-weight:700}
+
+  /* Services Table */
+  .prices-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:start}
+  .srv-list{display:grid;gap:10px}
+  .srv-row{
+    background:var(--card);border:1.5px solid var(--line);border-radius:8px;
+    padding:18px 20px;display:grid;grid-template-columns:1fr auto 26px;align-items:center;gap:16px;
+    cursor:pointer;transition:all .16s;
+  }
+  .srv-row:hover{border-color:var(--navy)}
+  .srv-row.selected{border-color:var(--orange);background:#FFF6EC}
+  .srv-name{font-weight:700;font-size:15.5px;color:var(--navy-deep)}
+  .srv-desc{font-size:13px;color:var(--muted);margin-top:2px}
+  .srv-price{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--navy);white-space:nowrap}
+  .srv-dot{
+    width:22px;height:22px;border-radius:50%;border:2px solid var(--line);
+    display:grid;place-items:center;font-size:12px;color:transparent;font-weight:700;
+  }
+  .srv-row.selected .srv-dot{background:var(--orange);border-color:var(--orange);color:#fff}
+
+  .master-card{
+    background:var(--navy);color:#F7F5EF;border-radius:10px;padding:26px;
+    position:sticky;top:84px;
+  }
+  .master-card small{font-family:var(--mono);font-size:11px;color:var(--orange);letter-spacing:.1em;text-transform:uppercase}
+  .master-card h3{font-family:var(--display);font-size:26px;margin:8px 0 10px;line-height:1.1}
+  .master-card p{font-size:13.5px;color:rgba(247,245,239,.78);margin-bottom:16px}
+  .master-picked{
+    border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15);
+    padding:12px 0;margin-bottom:16px;font-size:13px;
+  }
+  .master-card .btn-or{width:100%;text-align:center;padding:13px}
+
+  /* Reviews */
+  .rev-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .rev-card{
+    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .rev-card p{font-size:13.5px;color:var(--ink)}
+  .rev-card footer{background:none;padding:10px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .rev-card footer b{color:var(--navy)}
+
+  /* Footer */
+  .site-foot{background:var(--navy-deep);color:#E8E4DA;padding:48px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-grid h4{font-family:var(--mono);font-size:11px;color:var(--orange);text-transform:uppercase;margin-bottom:10px}
+  .foot-grid p,.foot-grid a{display:block;font-size:14px;color:rgba(232,228,218,.8);margin-bottom:6px}
+  .foot-bot{padding-top:18px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:rgba(232,228,218,.55);flex-wrap:wrap;gap:10px}
+
+  /* Modal */
+  .modal-bg{
+    position:fixed;inset:0;z-index:100;background:rgba(11,30,59,.62);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{background:var(--card);border:2px solid var(--navy);border-radius:10px;max-width:470px;width:100%;padding:26px;position:relative}
+  .modal-x{position:absolute;top:14px;right:16px;font-size:24px;color:var(--muted)}
+  .modal h3{font-family:var(--display);font-size:26px;color:var(--navy-deep);margin-bottom:6px}
+  .modal p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .modal-msg{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;font-family:var(--mono);font-size:12.5px;white-space:pre-line;margin-bottom:16px}
+  .modal-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-acts a,.modal-acts button{flex:1;text-align:center}
+
+  @media (max-width:980px){
+    .hdr-nav,.hdr-tel{display:none}
+    .hero-grid,.prices-grid,.rev-row,.foot-grid{grid-template-columns:1fr}
+    .m-span-7,.m-span-5,.m-span-4{grid-column:span 12}
+    .master-card{position:static}
+  }
+  @media (max-width:600px){
+    .hdr-in{padding:10px 14px;gap:8px}
+    .brand-name{font-size:17px}
+    .brand-shield{font-size:10px;padding:4px 6px}
+    .btn-or{padding:8px 12px;font-size:12px}
+    .wrap{padding:0 14px}
+    .sub-strip{grid-template-columns:1fr}
+    .zone-grid{grid-template-columns:1fr}
+    .hero-console{padding:20px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <span class="brand-shield">52 · VAG</span>
+      <span class="brand-name">Кузов-нн</span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#gallery">Работы</a>
+      <a href="#prices">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Бокс на Республиканской</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="hdr-tel" href="tel:+78312785494">+7 (831) 278-54-94</a>
+      <button class="btn-or" data-open-booking>Оценка по фото</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-visual">
+          <div class="main-photo">
+            <img id="kn-hero-img" src="assets/photo_2.jpg" alt="Кузовной ремонт в Кузов-нн, Нижний Новгород" />
+          </div>
+          <div class="sub-strip">
+            <div class="meter-card"><small>Адрес бокса</small><strong>Республиканская, 24</strong></div>
+            <div class="meter-card"><small>Рейтинг на Картах</small><strong>4.5 · 75 отзывов</strong></div>
+            <div class="meter-card"><small>График</small><strong>Пн–Пт 09:00–18:00</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-console">
+          <div class="console-top">
+            <span>НИЖНИЙ НОВГОРОД · КУЗОВНОЙ ЦЕХ</span>
+            <strong>VAG &amp; ЛЕГКОВЫЕ</strong>
+          </div>
+          <div>
+            <h1>Ровный кузов, точный цвет и честная смета до ремонта</h1>
+            <p style="margin-top:10px">
+              Стапель, локальный ремонт бамперов и крыльев, полировка фар и кузова, керамика и замена автостёкол. Оцениваем повреждения по фото за 15 минут.
+            </p>
+          </div>
+
+          <div>
+            <div class="dial-label">
+              <span>Выберите повреждённую зону</span>
+              <span id="kn-zone-time">Срок: 1–2 дня</span>
+            </div>
+            <div class="zone-grid">
+              <button class="zone-btn active" data-kn-zone="0"><span>Бампер / пластик</span><span class="zone-knob"></span></button>
+              <button class="zone-btn" data-kn-zone="1"><span>Крыло, сколы, вмятина</span><span class="zone-knob"></span></button>
+              <button class="zone-btn" data-kn-zone="2"><span>Стапель после ДТП</span><span class="zone-knob"></span></button>
+              <button class="zone-btn" data-kn-zone="3"><span>Стёкла и фары</span><span class="zone-knob"></span></button>
+            </div>
+          </div>
+
+          <div class="readout">
+            <div>
+              <small id="kn-zone-label">Ремонт бампера и окраска</small>
+              <strong id="kn-zone-price">от 500 ₽</strong>
+            </div>
+            <button class="btn-or" data-open-booking>Оценить в Telegram</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">Реальные работы цеха</div>
+          <h2 class="sec-h2">От лёгкой полировки фар до сложной геометрии на стапеле</h2>
+        </div>
+        <p class="sec-sub">Показываем процесс в открытую: стапель, окраска, сборка и выдача готовых машин.</p>
+      </div>
+      <div class="mosaic">
+        <article class="m-tile m-span-7">
+          <div class="m-photo"><img src="assets/photo_6.jpg" alt="Восстановление кузова на стапеле" /></div>
+          <div class="m-body"><strong>Восстановление геометрии на стапеле</strong><span>СТАПЕЛЬ</span></div>
+        </article>
+        <article class="m-tile m-span-5">
+          <div class="m-photo"><img src="assets/photo_5.jpg" alt="Красный Opel после кузовного ремонта" /></div>
+          <div class="m-body"><strong>Окраска и полировка кузова</strong><span>ГОТОВЫЙ АВТО</span></div>
+        </article>
+        <article class="m-tile m-span-4">
+          <div class="m-photo"><img src="assets/photo_2.jpg" alt="Белая Toyota Camry после выдачи" /></div>
+          <div class="m-body"><strong>Toyota Camry · Зазоры и лак</strong><span>ВЫДАЧА</span></div>
+        </article>
+        <article class="m-tile m-span-4">
+          <div class="m-photo"><img src="assets/photo_10.jpg" alt="Повреждения передней части до ремонта" /></div>
+          <div class="m-body"><strong>Приём авто после ДТП</strong><span>ДО РЕМОНТА</span></div>
+        </article>
+        <article class="m-tile m-span-4">
+          <div class="m-photo"><img src="assets/photo_8.jpg" alt="Территория автотехцентра на Республиканской 24" /></div>
+          <div class="m-body"><strong>Бокс на Республиканской, 24</strong><span>ПАРКОВКА</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">Прайс-лист Кузов-нн</div>
+          <h2 class="sec-h2">Отметьте нужные работы для мастера</h2>
+        </div>
+        <p class="sec-sub">Выберите пункты — соберём короткое сообщение напрямую Андрею Рыкову в Telegram.</p>
+      </div>
+      <div class="prices-grid">
+        <div class="srv-list">
+          <div class="srv-row" data-service-row data-title="Ремонт бампера" data-price="500">
+            <div><div class="srv-name">Ремонт бампера</div><div class="srv-desc">Пайка трещин, восстановление креплений, подготовка и покраска</div></div>
+            <div class="srv-price">от 500 ₽</div>
+            <div class="srv-dot">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Кузовной ремонт и удаление сколов" data-price="900">
+            <div><div class="srv-name">Кузовной ремонт</div><div class="srv-desc">Рихтовка, стапель, удаление вмятин, сколов и локальная окраска</div></div>
+            <div class="srv-price">от 900 ₽</div>
+            <div class="srv-dot">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Замена автостёкол" data-price="1880">
+            <div><div class="srv-name">Замена автостёкол</div><div class="srv-desc">Аккуратная вклейка лобового, боковых и задних стёкол с герметизацией</div></div>
+            <div class="srv-price">от 1 880 ₽</div>
+            <div class="srv-dot">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Полировка фар и кузова + керамика" data-price="2500">
+            <div><div class="srv-name">Полировка фар, кузова и защитная керамика</div><div class="srv-desc">Возвращаем яркий свет фар и глубокий блеск лака</div></div>
+            <div class="srv-price">от 2 500 ₽</div>
+            <div class="srv-dot">✓</div>
+          </div>
+        </div>
+
+        <aside class="master-card">
+          <small>Прямой контакт без колл-центра</small>
+          <h3>Отвечает Андрей Рыков</h3>
+          <p>Пришлите 2–3 фото повреждений в Telegram — подскажем, что реально нужно менять, а что можно аккуратно восстановить без лишних трат.</p>
+          <div class="master-picked" id="kn-picked">Выбрано: оценка по фото (базовый осмотр)</div>
+          <button class="btn-or" data-open-booking>Написать Андрею в Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">Отзывы автовладельцев</div>
+          <h2 class="sec-h2">Что пишут после выдачи машины</h2>
+        </div>
+      </div>
+      <div class="rev-row">
+        <article class="rev-card">
+          <p>«Отдавал на полировку, керамику, удаление мелких сколов и вмятинки на крыле. Сделали качественно, быстро и по приемлемой цене.»</p>
+          <footer><b>Дмитрий Гуреев</b><span>★★★★★</span></footer>
+        </article>
+        <article class="rev-card">
+          <p>«Отдавала фары на полировку — как новые теперь! Светить стали в 2 раза лучше и сама машина посвежела. Спасибо мастеру Денису, всё чётко.»</p>
+          <footer><b>Клиент с Карт</b><span>★★★★★</span></footer>
+        </article>
+        <article class="rev-card">
+          <p>«Прекрасные клиентоориентированные профессионалы. Всё знают, всё понимают, работу выполняют хорошо и в срок. По кузовному ремонту только сюда.»</p>
+          <footer><b>Алексей Загибенин</b><span>★★★★★</span></footer>
+        </article>
+        <article class="rev-card">
+          <p>«Лучший кузовной ремонт Нижнего Новгорода. Всем советую заехать пообщаться: всё расскажут, посоветуют что лучше сделать и предложат нормальные цены.»</p>
+          <footer><b>Кирилл М.</b><span>★★★★★</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Кузов-нн · Нижний Новгород</h4>
+        <p>Кузовной ремонт автомобилей группы VAG и других легковых марок. Честная оценка, аккуратная работа с зазорами и собственный бокс.</p>
+      </div>
+      <div>
+        <h4>Где находимся</h4>
+        <p>Нижний Новгород, Республиканская ул., 24</p>
+        <p>Пн–Пт: 09:00–18:00</p>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="tel:+78312785494">+7 (831) 278-54-94</a>
+        <a href="tel:+79527655505">+7 (952) 765-55-05</a>
+        <a href="https://t.me/andreykuzov" target="_blank" rel="noopener">Telegram · Андрей Рыков</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>КУЗОВ-НН · РЕГИОН 52</span>
+      <span>РЕСПУБЛИКАНСКАЯ, 24</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="booking-modal" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-x" data-close-booking aria-label="Закрыть">&times;</button>
+    <h3>Оценка ремонта в Telegram</h3>
+    <p>Отправьте текст Андрею и прикрепите пару фото машины — вернёмся с ориентиром цены и сроков.</p>
+    <div class="modal-msg" id="modal-msg"></div>
+    <div class="modal-acts">
+      <a class="btn-or" id="modal-tg" href="https://t.me/andreykuzov" target="_blank" rel="noopener">Открыть Telegram</a>
+      <button class="btn-navy" id="modal-copy">Скопировать</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const ZONES = [
+    { label: 'Ремонт бампера и пластика', price: 'от 500 ₽', time: 'Срок: 1–2 дня', img: 'assets/photo_2.jpg' },
+    { label: 'Крыло, сколы, вмятина и окраска', price: 'от 900 ₽', time: 'Срок: 1–3 дня', img: 'assets/photo_5.jpg' },
+    { label: 'Стапельные работы после ДТП', price: 'по фото и осмотру', time: 'Срок: от 3 дней', img: 'assets/photo_6.jpg' },
+    { label: 'Замена стекла / полировка фар', price: 'от 1 880 ₽', time: 'Срок: за 1 день', img: 'assets/photo_7.jpg' },
+  ];
+  let curZone = ZONES[0];
+  const zoneBtns = [...document.querySelectorAll('[data-kn-zone]')];
+  const heroImg = document.getElementById('kn-hero-img');
+  const zLabel = document.getElementById('kn-zone-label');
+  const zPrice = document.getElementById('kn-zone-price');
+  const zTime = document.getElementById('kn-zone-time');
+
+  zoneBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.knZone);
+      zoneBtns.forEach(b => b.classList.toggle('active', b === btn));
+      curZone = ZONES[idx];
+      heroImg.src = curZone.img;
+      zLabel.textContent = curZone.label;
+      zPrice.textContent = curZone.price;
+      zTime.textContent = curZone.time;
+    });
+  });
+
+  const picked = new Set();
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const pickedEl = document.getElementById('kn-picked');
+  rows.forEach(r => {
+    r.addEventListener('click', () => {
+      const t = r.dataset.title;
+      if (picked.has(t)) { picked.delete(t); r.classList.remove('selected'); }
+      else { picked.add(t); r.classList.add('selected'); }
+      pickedEl.textContent = picked.size
+        ? 'Выбрано: ' + [...picked].join(', ')
+        : 'Выбрано: оценка по фото (базовый осмотр)';
+    });
+  });
+
+  const modal = document.getElementById('booking-modal');
+  const msgEl = document.getElementById('modal-msg');
+  const tgEl = document.getElementById('modal-tg');
+  function buildMsg() {
+    const list = picked.size ? [...picked].join(', ') : curZone.label;
+    return `Здравствуйте, Андрей! Хочу оценить работу в Кузов-нн:\n— ${list}\nСейчас пришлю фото повреждений.`;
+  }
+  document.querySelectorAll('[data-open-booking]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const txt = buildMsg();
+      msgEl.textContent = txt;
+      tgEl.href = 'https://t.me/andreykuzov?text=' + encodeURIComponent(txt);
+      modal.classList.add('open');
+    });
+  });
+  document.querySelectorAll('[data-close-booking]').forEach(btn => btn.addEventListener('click', () => modal.classList.remove('open')));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('modal-copy').addEventListener('click', e => {
+    navigator.clipboard?.writeText(msgEl.textContent);
+    e.target.textContent = 'Скопировано';
+    setTimeout(() => { e.target.textContent = 'Скопировать'; }, 1500);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Улыбка — стоматология в Екатеринбурге на ул. Чапаева, 17</title>
+<meta name="description" content="Семейная стоматология Улыбка в Ленинском районе Екатеринбурга (Чапаева, 17). Лечение кариеса, профгигиена, виниры и циркониевые коронки с открытым прайсом." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F4FBF9;
+    --white:#FFFFFF;
+    --mint:#17A39E;
+    --mint-dark:#0F7C78;
+    --mint-soft:#E2F6F4;
+    --sun:#F2BE22;
+    --sun-soft:#FEF7DC;
+    --orange:#F27405;
+    --ink:#132B2C;
+    --muted:#516B6C;
+    --line:#D7EAE8;
+    --display:'Nunito', system-ui, sans-serif;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .hdr-in{
+    max-width:1260px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+  .brand-svg{width:30px;height:30px;flex-shrink:0}
+  .brand-name{font-family:var(--display);font-size:22px;font-weight:900;color:var(--ink);line-height:1}
+  .brand-city{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+  nav{display:flex;gap:24px;font-size:13.5px;font-weight:600;color:var(--muted)}
+  nav a:hover{color:var(--mint-dark)}
+  .hdr-act{display:flex;align-items:center;gap:14px;white-space:nowrap;flex-shrink:0}
+  .hdr-tel{font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .btn-mint{
+    background:var(--mint);color:#fff;padding:10px 20px;border-radius:14px;
+    font-size:13.5px;font-weight:700;white-space:nowrap;transition:background .18s,transform .16s;
+  }
+  .btn-mint:hover{background:var(--mint-dark);transform:translateY(-1px)}
+  .btn-soft{
+    background:var(--white);color:var(--ink);border:1.5px solid var(--line);
+    padding:10px 18px;border-radius:14px;font-size:13.5px;font-weight:700;white-space:nowrap;
+  }
+  .btn-soft:hover{border-color:var(--mint)}
+
+  .wrap{max-width:1260px;margin:0 auto;padding:0 24px}
+
+  /* Rounded Friendly Capsule Hero with 3-Room Color Switcher */
+  .hero{padding:26px 0 60px}
+  .hero-capsule{
+    background:var(--white);border:1px solid var(--line);border-radius:28px;
+    padding:36px;box-shadow:0 20px 44px rgba(19,43,44,.06);
+    display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;
+  }
+  .pill-meta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--mint-soft);color:var(--mint-dark);
+    padding:6px 14px;border-radius:12px;font-size:12.5px;font-weight:700;margin-bottom:18px;
+  }
+  .hero-capsule h1{
+    font-family:var(--display);font-size:clamp(34px,4vw,52px);
+    line-height:1.06;font-weight:900;color:var(--ink);letter-spacing:-.02em;
+  }
+  .hero-capsule h1 span{color:var(--mint)}
+  .hero-p{margin:16px 0 24px;font-size:15.5px;color:var(--muted);max-width:520px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .h-stat{
+    background:var(--bg);border-radius:16px;padding:14px;border:1px solid var(--line);
+  }
+  .h-stat strong{font-family:var(--display);font-size:24px;color:var(--ink);display:block;line-height:1}
+  .h-stat span{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+
+  .room-stage{display:flex;flex-direction:column;gap:12px}
+  .room-frame{
+    border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--mint-soft);
+    border:3px solid var(--mint-soft);transition:border-color .25s;
+  }
+  .room-frame img{width:100%;height:100%;object-fit:cover}
+  .room-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .room-btn{
+    padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);
+    background:var(--bg);text-align:left;transition:all .18s;
+  }
+  .room-btn strong{display:block;font-size:12.5px;font-weight:800}
+  .room-btn span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .room-btn[data-ul-room="0"].active{background:var(--mint-soft);border-color:var(--mint)}
+  .room-btn[data-ul-room="1"].active{background:var(--sun-soft);border-color:var(--sun)}
+  .room-btn[data-ul-room="2"].active{background:#FFF0E1;border-color:var(--orange)}
+
+  /* Interactive Visit Scenarios */
+  section{padding:64px 0}
+  .sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+  .sec-kicker{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--mint-dark);margin-bottom:6px}
+  .sec-h2{font-family:var(--display);font-size:clamp(28px,3.4vw,42px);line-height:1.08;font-weight:900}
+  .sec-sub{max-width:400px;font-size:14px;color:var(--muted)}
+
+  .task-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .task-tab{
+    padding:11px 18px;border-radius:14px;background:var(--white);border:1.5px solid var(--line);
+    font-size:13.5px;font-weight:700;color:var(--muted);transition:all .18s;
+  }
+  .task-tab:hover{border-color:var(--mint);color:var(--ink)}
+  .task-tab.active{background:var(--mint);border-color:var(--mint);color:#fff}
+
+  .task-card{
+    background:var(--white);border:1px solid var(--line);border-radius:24px;
+    padding:30px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+  }
+  .task-card h3{font-family:var(--display);font-size:28px;line-height:1.15;margin-bottom:10px}
+  .task-card p{color:var(--muted);margin-bottom:18px}
+  .task-price-line{
+    display:inline-flex;align-items:baseline;gap:10px;
+    background:var(--sun-soft);padding:10px 16px;border-radius:14px;margin-bottom:18px;
+  }
+  .task-price-line strong{font-family:var(--display);font-size:24px;color:var(--ink)}
+  .task-price-line span{font-size:12.5px;color:#7A5B04;font-weight:600}
+  .task-img{border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:var(--mint-soft)}
+  .task-img img{width:100%;height:100%;object-fit:cover}
+
+  /* Open Price List */
+  .prices-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:24px;align-items:start}
+  .srv-list{display:grid;gap:10px}
+  .srv-row{
+    background:var(--white);border:1.5px solid var(--line);border-radius:16px;
+    padding:16px 20px;display:grid;grid-template-columns:1fr auto 26px;align-items:center;gap:14px;
+    cursor:pointer;transition:all .16s;
+  }
+  .srv-row:hover{border-color:var(--mint)}
+  .srv-row.selected{border-color:var(--mint);background:var(--mint-soft)}
+  .srv-name{font-weight:700;font-size:15px}
+  .srv-desc{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .srv-price{font-family:var(--display);font-size:20px;font-weight:800;color:var(--mint-dark);white-space:nowrap}
+  .srv-check{
+    width:24px;height:24px;border-radius:50%;border:2px solid var(--line);
+    display:grid;place-items:center;font-size:12px;color:transparent;font-weight:800;
+  }
+  .srv-row.selected .srv-check{background:var(--mint);border-color:var(--mint);color:#fff}
+
+  .plan-box{
+    position:sticky;top:86px;background:var(--white);border:1.5px solid var(--line);
+    border-radius:22px;padding:24px;box-shadow:0 12px 30px rgba(19,43,44,.05);
+  }
+  .plan-box h3{font-family:var(--display);font-size:24px;margin-bottom:6px}
+  .plan-box .sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .plan-list{display:grid;gap:8px;margin-bottom:16px;min-height:46px}
+  .plan-item{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .plan-total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:2px solid var(--mint-soft);margin-bottom:16px}
+  .plan-total strong{font-family:var(--display);font-size:28px;color:var(--mint-dark)}
+  .plan-box .btn-mint{width:100%;text-align:center;padding:13px}
+
+  /* Reviews */
+  .rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .rev-card{
+    background:var(--white);border:1px solid var(--line);border-radius:20px;
+    padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+  }
+  .rev-card p{font-size:13.5px;color:var(--ink)}
+  .rev-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+  .rev-foot b{color:var(--ink)}
+  .rev-foot span{color:var(--orange)}
+
+  /* Footer */
+  footer{background:var(--ink);color:#EAF6F5;padding:48px 0 32px;border-radius:28px 28px 0 0}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-grid h4{font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#74DCD7;margin-bottom:10px}
+  .foot-grid p,.foot-grid a{display:block;font-size:14px;color:#C4DFDD;margin-bottom:6px}
+  .foot-bot{padding-top:18px;display:flex;justify-content:space-between;font-size:12px;color:#89AFAC;flex-wrap:wrap;gap:10px}
+
+  /* Modal */
+  .modal-bg{
+    position:fixed;inset:0;z-index:100;background:rgba(19,43,44,.55);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{background:var(--white);border-radius:24px;max-width:470px;width:100%;padding:28px;border:1.5px solid var(--line);position:relative}
+  .modal-x{position:absolute;top:14px;right:18px;font-size:24px;color:var(--muted)}
+  .modal h3{font-family:var(--display);font-size:26px;margin-bottom:6px}
+  .modal p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .modal-msg{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;white-space:pre-line;margin-bottom:16px}
+  .modal-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-acts a,.modal-acts button{flex:1;text-align:center}
+
+  @media (max-width:980px){
+    nav,.hdr-tel{display:none}
+    .hero-capsule,.task-card,.prices-grid,.rev-grid,.foot-grid{grid-template-columns:1fr}
+    .plan-box{position:static}
+  }
+  @media (max-width:600px){
+    .hdr-in{padding:10px 14px;gap:8px}
+    .brand-name{font-size:19px}
+    .brand-city{display:none}
+    .brand-svg{width:24px;height:24px}
+    .btn-mint{padding:8px 13px;font-size:12px}
+    .wrap{padding:0 14px}
+    .hero-capsule{padding:20px;border-radius:22px}
+    .hero-stats,.room-pills{grid-template-columns:1fr}
+    .task-card{padding:20px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <svg class="brand-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="10" fill="#E2F6F4"/>
+        <path d="M9 17c1.8 4.2 5 6 7 6s5.2-1.8 7-6" stroke="#17A39E" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="12.5" cy="12" r="1.6" fill="#F27405"/>
+        <circle cx="19.5" cy="12" r="1.6" fill="#F27405"/>
+      </svg>
+      <span>
+        <span class="brand-name">Улыбка</span>
+        <span class="brand-city">Стоматология · Екатеринбург</span>
+      </span>
+    </a>
+    <nav>
+      <a href="#scenarios">Направления</a>
+      <a href="#prices">Честный прайс</a>
+      <a href="#reviews">Отзывы 4.8</a>
+      <a href="#contacts">Чапаева, 17</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="hdr-tel" href="tel:+79012498635">+7 (901) 249-86-35</a>
+      <button class="btn-mint" data-open-booking>Записаться</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-capsule">
+        <div>
+          <div class="pill-meta">Екатеринбург · Чапаева, 17 · Работаем без выходных</div>
+          <h1>Лечим зубы <span>бережно</span> и называем цену до начала приёма</h1>
+          <p class="hero-p">
+            Семейная стоматология в Ленинском районе: лечение кариеса без боли, двухчасовая профгигиена, виниры и коронки из циркония. Врачи подробно объясняют каждый шаг и не добавляют скрытых позиций в чек.
+          </p>
+          <div class="hero-btns">
+            <button class="btn-mint" data-open-booking>Записаться в Telegram</button>
+            <a class="btn-soft" href="#prices">Смотреть прайс (от 500 ₽)</a>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat"><strong>4.8 ★</strong><span>46 отзывов пациентов</span></div>
+            <div class="h-stat"><strong>500 ₽</strong><span>первичный приём врача</span></div>
+            <div class="h-stat"><strong>7 дней</strong><span>принимаем и в выходные</span></div>
+          </div>
+        </div>
+
+        <div class="room-stage">
+          <div class="room-frame" id="ul-room-frame">
+            <img id="ul-room-img" src="assets/photo_8.jpg" alt="Бирюзовый кабинет стоматологии Улыбка" />
+          </div>
+          <div class="room-pills">
+            <button class="room-btn active" data-ul-room="0"><strong>Кабинет 1</strong><span>Терапия и гигиена</span></button>
+            <button class="room-btn" data-ul-room="1"><strong>Кабинет 2</strong><span>Ортопедия и виниры</span></button>
+            <button class="room-btn" data-ul-room="2"><strong>Приёмная</strong><span>Чапаева, 17</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenarios">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Подбор визита</div>
+          <h2 class="sec-h2">С чем вы идёте к стоматологу?</h2>
+        </div>
+        <p class="sec-sub">Выберите задачу — сразу покажем, как проходит приём и сколько стоит услуга в нашей клинике.</p>
+      </div>
+
+      <div class="task-tabs">
+        <button class="task-tab active" data-ul-task="0">Лечение кариеса</button>
+        <button class="task-tab" data-ul-task="1">Профессиональная гигиена</button>
+        <button class="task-tab" data-ul-task="2">Коронки и виниры</button>
+        <button class="task-tab" data-ul-task="3">Осмотр и снимок</button>
+      </div>
+
+      <div class="task-card">
+        <div>
+          <h3 id="ul-t-title">Лечение кариеса и реставрация без боли</h3>
+          <p id="ul-t-desc">Работаем с современной анестезией, аккуратно лечим даже сложные зубы мудрости и жевательные зубы. Перед началом лечения врач делает снимок и фиксирует точную стоимость.</p>
+          <div class="task-price-line">
+            <strong id="ul-t-price">5 500 ₽</strong>
+            <span id="ul-t-meta">с постановкой световой пломбы</span>
+          </div>
+          <div>
+            <button class="btn-mint" data-open-booking>Выбрать время в Telegram</button>
+          </div>
+        </div>
+        <div class="task-img">
+          <img id="ul-t-img" src="assets/photo_2.jpg" alt="Кабинет терапии клиники Улыбка" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Открытый прайс · Ленинский район</div>
+          <h2 class="sec-h2">Отметьте нужные услуги перед визитом</h2>
+        </div>
+        <p class="sec-sub">Никаких сюрпризов на кассе — все основные позиции прайса клиники «Улыбка» открыты заранее.</p>
+      </div>
+
+      <div class="prices-grid">
+        <div class="srv-list">
+          <div class="srv-row" data-service-row data-title="Первичная консультация врача-стоматолога" data-price="500">
+            <div><div class="srv-name">Первичная консультация стоматолога</div><div class="srv-desc">Осмотр, подробный разбор ситуации и план лечения с ценами</div></div>
+            <div class="srv-price">500 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Прицельный снимок на радиовизиографе" data-price="350">
+            <div><div class="srv-name">Прицельный рентген-снимок одного зуба</div><div class="srv-desc">Точная диагностика прямо в кабинете за 2 минуты</div></div>
+            <div class="srv-price">350 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Комплексная профессиональная гигиена полости рта" data-price="4500">
+            <div><div class="srv-name">Комплексная профессиональная гигиена полости рта</div><div class="srv-desc">Тщательная чистка налёта и камня, полировка и рекомендации врача</div></div>
+            <div class="srv-price">4 500 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Лечение кариеса с постановкой пломбы" data-price="5500">
+            <div><div class="srv-name">Лечение кариеса зубов с постановкой пломбы</div><div class="srv-desc">Безболезненное лечение и точное восстановление формы зуба</div></div>
+            <div class="srv-price">5 500 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Эстетическая реставрация одного зуба" data-price="6000">
+            <div><div class="srv-name">Эстетическая реставрация одного зуба</div><div class="srv-desc">Восстановление сколов и естественного оттенка эмали</div></div>
+            <div class="srv-price">6 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Удаление постоянного зуба" data-price="3000">
+            <div><div class="srv-name">Удаление постоянного зуба</div><div class="srv-desc">Бережная хирургия с комфортным обезболиванием</div></div>
+            <div class="srv-price">3 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Металлокерамическая коронка" data-price="32000">
+            <div><div class="srv-name">Изготовление металлокерамической коронки</div><div class="srv-desc">Надёжное протезирование жевательных зубов</div></div>
+            <div class="srv-price">32 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Безметалловая коронка из диоксида циркония" data-price="36000">
+            <div><div class="srv-name">Коронка из диоксида циркония с керамикой</div><div class="srv-desc">Естественная прозрачность, прочность и биосовместимость</div></div>
+            <div class="srv-price">36 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Керамический винир" data-price="36000">
+            <div><div class="srv-name">Изготовление керамического винира</div><div class="srv-desc">Эстетика зоны улыбки с индивидуальным подбором оттенка</div></div>
+            <div class="srv-price">36 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+        </div>
+
+        <aside class="plan-box">
+          <h3>Ваш визит в «Улыбку»</h3>
+          <p class="sub">Отметьте позиции слева — сразу покажем ориентир и соберём запись.</p>
+          <div class="plan-list" id="ul-picked">
+            <div style="font-size:13px;color:var(--muted)">Можно начать с первичного осмотра (500 ₽) и подробного плана лечения.</div>
+          </div>
+          <div class="plan-total">
+            <span>Ориентир</span>
+            <strong id="ul-total">500 ₽</strong>
+          </div>
+          <button class="btn-mint" data-open-booking>Записаться в Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Отзывы пациентов · Екатеринбург</div>
+          <h2 class="sec-h2">Почему пациенты выбирают клинику на Чапаева, 17</h2>
+        </div>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <p>«Персонал очень вежливый, всегда проговаривают что делают и сразу называют цену. Цены очень радуют — после других клиник приятно удивлена.»</p>
+          <div class="rev-foot"><b>Элина</b><span>★★★★★</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Обратилась для профессиональной чистки зубов: адекватная цена, процедура шла почти два часа, врач во время работы всё подробно объясняла.»</p>
+          <div class="rev-foot"><b>Ольга Боликова</b><span>★★★★★</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Проходил лечение перед протезированием и удалял два зуба — всё прошло безболезненно, поставил имплант. Доволен и ценой, и качеством.»</p>
+          <div class="rev-foot"><b>Юрий</b><span>★★★★★</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Лечили сложные зубы мудрости и задние зубы от кариеса. Врач — настоящий профессионал, всё делает качественно и максимально аккуратно.»</p>
+          <div class="rev-foot"><b>croqir</b><span>★★★★★</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Стоматология «Улыбка»</h4>
+        <p>Уютная клиника в Ленинском районе Екатеринбурга с прозрачными ценами, внимательными врачами и удобным графиком без выходных.</p>
+      </div>
+      <div>
+        <h4>Адрес и часы работы</h4>
+        <p>Екатеринбург, ул. Чапаева, 17</p>
+        <p>Пн–Пт: 10:00–20:00</p>
+        <p>Сб–Вс: 10:00–18:00</p>
+      </div>
+      <div>
+        <h4>Запись на приём</h4>
+        <a href="tel:+79012498635">+7 (901) 249-86-35</a>
+        <a href="https://t.me/ulybka96_stomatologia" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a href="https://yandex.ru/maps/org/ulybka/81037891622/" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>УЛЫБКА · ЕКАТЕРИНБУРГ</span>
+      <span>УЛ. ЧАПАЕВА, 17</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="booking-modal" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-x" data-close-booking aria-label="Закрыть">&times;</button>
+    <h3>Запись в стоматологию «Улыбка»</h3>
+    <p>Отправьте готовое сообщение администратору в Telegram — подберём удобный день и время.</p>
+    <div class="modal-msg" id="modal-msg"></div>
+    <div class="modal-acts">
+      <a class="btn-mint" id="modal-tg" href="https://t.me/ulybka96_stomatologia" target="_blank" rel="noopener">Перейти в Telegram</a>
+      <button class="btn-soft" id="modal-copy">Скопировать</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const ROOMS = [
+    { img: 'assets/photo_8.jpg', border: '#A7E6E3' },
+    { img: 'assets/photo_6.jpg', border: '#F5DA7B' },
+    { img: 'assets/photo_4.jpg', border: '#F8BA80' },
+  ];
+  const rBtns = [...document.querySelectorAll('[data-ul-room]')];
+  const rImg = document.getElementById('ul-room-img');
+  const rFrame = document.getElementById('ul-room-frame');
+  rBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.ulRoom);
+      rBtns.forEach(b => b.classList.toggle('active', b === btn));
+      rImg.src = ROOMS[idx].img;
+      rFrame.style.borderColor = ROOMS[idx].border;
+    });
+  });
+
+  const TASKS = [
+    {
+      title: 'Лечение кариеса и реставрация без боли',
+      desc: 'Работаем с современной анестезией, аккуратно лечим даже сложные зубы мудрости и жевательные зубы. Перед началом лечения врач делает снимок и фиксирует точную стоимость.',
+      price: '5 500 ₽',
+      meta: 'с постановкой световой пломбы',
+      img: 'assets/photo_2.jpg'
+    },
+    {
+      title: 'Тщательная профессиональная гигиена полости рта',
+      desc: 'Никакой спешки за 20 минут: аккуратное снятие камня и пигментированного налёта, полировка эмали и подробный разбор домашнего ухода.',
+      price: '4 500 ₽',
+      meta: 'комплексная чистка всех зубов',
+      img: 'assets/photo_9.jpg'
+    },
+    {
+      title: 'Коронки из циркония и керамические виниры',
+      desc: 'Восстанавливаем разрушенные зубы и зону улыбки прочными безметалловыми конструкциями с естественным оттенком эмали.',
+      price: 'от 32 000 ₽',
+      meta: 'металлокерамика 32 000 ₽ / цирконий и виниры 36 000 ₽',
+      img: 'assets/photo_3.jpg'
+    },
+    {
+      title: 'Спокойный первичный осмотр и прицельный снимок',
+      desc: 'Познакомитесь с врачом, сделаете снимок на радиовизиографе прямо в кресле и получите честный поэтапный план лечения.',
+      price: '500 ₽',
+      meta: 'приём врача · снимок 350 ₽',
+      img: 'assets/photo_4.jpg'
+    }
+  ];
+  const tBtns = [...document.querySelectorAll('[data-ul-task]')];
+  const tTitle = document.getElementById('ul-t-title');
+  const tDesc = document.getElementById('ul-t-desc');
+  const tPrice = document.getElementById('ul-t-price');
+  const tMeta = document.getElementById('ul-t-meta');
+  const tImg = document.getElementById('ul-t-img');
+  tBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.ulTask);
+      tBtns.forEach(b => b.classList.toggle('active', b === btn));
+      const d = TASKS[idx];
+      tTitle.textContent = d.title;
+      tDesc.textContent = d.desc;
+      tPrice.textContent = d.price;
+      tMeta.textContent = d.meta;
+      tImg.src = d.img;
+    });
+  });
+
+  const picked = new Map();
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const pickedEl = document.getElementById('ul-picked');
+  const totalEl = document.getElementById('ul-total');
+  function renderPicked() {
+    if (!picked.size) {
+      pickedEl.innerHTML = '<div style="font-size:13px;color:var(--muted)">Можно начать с первичного осмотра (500 ₽) и подробного плана лечения.</div>';
+      totalEl.textContent = '500 ₽';
+      return;
+    }
+    let sum = 0;
+    pickedEl.innerHTML = [...picked.entries()].map(([t, p]) => {
+      sum += p;
+      return `<div class="plan-item"><span>${t}</span><strong>${p.toLocaleString('ru-RU')} ₽</strong></div>`;
+    }).join('');
+    totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+  }
+  rows.forEach(r => {
+    r.addEventListener('click', () => {
+      const t = r.dataset.title, p = Number(r.dataset.price);
+      if (picked.has(t)) { picked.delete(t); r.classList.remove('selected'); }
+      else { picked.set(t, p); r.classList.add('selected'); }
+      renderPicked();
+    });
+  });
+
+  const modal = document.getElementById('booking-modal');
+  const msgEl = document.getElementById('modal-msg');
+  const tgEl = document.getElementById('modal-tg');
+  function buildMsg() {
+    if (!picked.size) return 'Здравствуйте! Хочу записаться на первичный осмотр в стоматологию «Улыбка» (ул. Чапаева, 17). Подскажите свободные окна?';
+    return `Здравствуйте! Хочу записаться в стоматологию «Улыбка»:\n— ${[...picked.keys()].join('\n— ')}\nПодскажите ближайшие свободные даты?`;
+  }
+  document.querySelectorAll('[data-open-booking]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const txt = buildMsg();
+      msgEl.textContent = txt;
+      tgEl.href = 'https://t.me/ulybka96_stomatologia?text=' + encodeURIComponent(txt);
+      modal.classList.add('open');
+    });
+  });
+  document.querySelectorAll('[data-close-booking]').forEach(btn => btn.addEventListener('click', () => modal.classList.remove('open')));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('modal-copy').addEventListener('click', e => {
+    navigator.clipboard?.writeText(msgEl.textContent);
+    e.target.textContent = 'Скопировано';
+    setTimeout(() => { e.target.textContent = 'Скопировать'; }, 1500);
+  });
+})();
+</script>
+</body>
+</html>

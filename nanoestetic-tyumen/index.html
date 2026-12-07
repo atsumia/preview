@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>НаноЭстетик — клиника эстетической медицины и аппаратной косметологии в Тюмени</title>
+<meta name="description" content="Врачебная и аппаратная косметология в Тюмени: SMAS- и RF-лифтинг, Belotero, уход DMK, приём профессоров и д.м.н. Ул. Максима Горького, 83." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F6F2EC;
+    --paper:#FCFBF8;
+    --ink:#1B1718;
+    --muted:#645A5D;
+    --ruby:#8F1D36;
+    --ruby-soft:#F3E4E7;
+    --line:#E3DBD1;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Manrope', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,242,236,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .hdr-in{
+    max-width:1280px;margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:11px;white-space:nowrap;flex-shrink:0;
+  }
+  .brand-mark{width:28px;height:28px;flex-shrink:0}
+  .brand-name{
+    font-family:var(--serif);font-size:24px;font-weight:700;
+    letter-spacing:.04em;line-height:1;text-transform:uppercase;
+  }
+  .brand-sub{
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    display:block;margin-top:2px;
+  }
+  nav{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:500;color:var(--muted)}
+  nav a:hover{color:var(--ruby)}
+  .hdr-act{display:flex;align-items:center;gap:16px;white-space:nowrap;flex-shrink:0}
+  .hdr-tel{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .btn-ruby{
+    background:var(--ruby);color:#fff;padding:10px 20px;border-radius:4px;
+    font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
+    transition:background .2s,transform .18s;
+  }
+  .btn-ruby:hover{background:#73152A;transform:translateY(-1px)}
+  .btn-outline{
+    border:1px solid var(--ink);color:var(--ink);padding:10px 20px;border-radius:4px;
+    font-size:13px;font-weight:600;white-space:nowrap;transition:all .2s;
+  }
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+
+  /* Editorial Centered Hero */
+  .hero{padding:38px 0 64px;border-bottom:1px solid var(--line)}
+  .hero-meta{
+    display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:20px;
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px}
+  .hero-meta .sep{color:var(--ruby);opacity:.5}
+  .hero-head{text-align:center;max-width:880px;margin:0 auto 28px}
+  .hero-head h1{
+    font-family:var(--serif);
+    font-size:clamp(42px,5.4vw,76px);
+    font-weight:600;line-height:.98;letter-spacing:-.015em;
+    color:var(--ink);
+  }
+  .hero-head h1 em{font-style:italic;color:var(--ruby);font-weight:500}
+  .hero-lead{
+    max-width:620px;margin:18px auto 26px;font-size:16px;color:var(--muted);line-height:1.65;
+  }
+  .hero-ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+  /* Wide Team Panorama + Side Accent Stage */
+  .hero-stage{
+    margin-top:36px;
+    display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:stretch;
+  }
+  .team-frame{
+    position:relative;overflow:hidden;border-radius:6px;
+    background:#EDE6DD;border:1px solid var(--line);
+    aspect-ratio:16/10;
+  }
+  .team-frame img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+  .hero-aside{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;
+    padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  }
+  .aside-kicker{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ruby);font-weight:700;
+  }
+  .aside-quote{
+    font-family:var(--serif);font-size:26px;line-height:1.2;font-weight:600;
+  }
+  .aside-facts{
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:16px 0;
+  }
+  .fact strong{
+    display:block;font-family:var(--serif);font-size:32px;line-height:1;color:var(--ruby);font-weight:700;
+  }
+  .fact span{font-size:12px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+  .aside-foot{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .aside-foot a{color:var(--ruby);font-weight:600;border-bottom:1px solid rgba(143,29,54,.35)}
+
+  /* Section Titles */
+  section{padding:76px 0}
+  .sec-top{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+    margin-bottom:34px;flex-wrap:wrap;
+  }
+  .sec-kicker{
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ruby);
+    font-weight:700;margin-bottom:8px;
+  }
+  .sec-title{
+    font-family:var(--serif);font-size:clamp(32px,3.8vw,52px);
+    line-height:1.03;font-weight:600;max-width:680px;
+  }
+  .sec-note{max-width:380px;font-size:14px;color:var(--muted)}
+
+  /* Interactive Protocol Finder (Sticky-reveal inspired) */
+  .protocols{background:var(--paper);border-bottom:1px solid var(--line)}
+  .proto-tabs{
+    display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;
+  }
+  .proto-tab{
+    padding:10px 18px;border:1px solid var(--line);border-radius:4px;
+    font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);
+    transition:all .2s;
+  }
+  .proto-tab:hover{border-color:var(--ruby);color:var(--ink)}
+  .proto-tab.active{
+    background:var(--ruby);border-color:var(--ruby);color:#fff;
+  }
+  .proto-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch;
+  }
+  .proto-card{
+    background:var(--bg);border:1px solid var(--line);border-radius:6px;
+    padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;
+  }
+  .proto-card h3{
+    font-family:var(--serif);font-size:34px;line-height:1.08;font-weight:600;
+  }
+  .proto-card p{color:var(--muted);font-size:15px}
+  .proto-list{list-style:none;display:grid;gap:10px}
+  .proto-list li{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;
+  }
+  .proto-list li strong{color:var(--ruby);white-space:nowrap;font-weight:700}
+  .proto-media{
+    border-radius:6px;overflow:hidden;border:1px solid var(--line);
+    background:#EDE6DD;aspect-ratio:4/3;
+  }
+  .proto-media img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+
+  /* Doctors & Clinic Space */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+  }
+  .gal-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  }
+  .gal-card .ph{aspect-ratio:4/5;overflow:hidden;background:#EAE2D8}
+  .gal-card img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .45s ease}
+  .gal-card:hover img{transform:scale(1.03)}
+  .gal-cap{padding:14px 16px}
+  .gal-cap strong{display:block;font-size:14px;font-weight:700}
+  .gal-cap span{font-size:12px;color:var(--muted)}
+
+  /* Interactive Price Ledger */
+  .prices-sec{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .price-layout{display:grid;grid-template-columns:1.45fr .85fr;gap:28px;align-items:start}
+  .price-list{border-top:1px solid var(--ink)}
+  .srv-row{
+    display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:16px;
+    padding:16px 14px;border-bottom:1px solid var(--line);
+    cursor:pointer;transition:background .18s;
+  }
+  .srv-row:hover{background:#F5EFE7}
+  .srv-row.selected{background:var(--ruby-soft)}
+  .srv-name{font-weight:600;font-size:15px}
+  .srv-desc{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .srv-price{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .srv-check{
+    width:24px;height:24px;border-radius:50%;border:1.5px solid var(--muted);
+    display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent;
+    transition:all .18s;flex-shrink:0;
+  }
+  .srv-row.selected .srv-check{background:var(--ruby);border-color:var(--ruby);color:#fff}
+
+  .summary-box{
+    position:sticky;top:92px;background:var(--bg);border:1px solid var(--line);
+    border-radius:6px;padding:26px;
+  }
+  .summary-box h3{font-family:var(--serif);font-size:28px;line-height:1.1;margin-bottom:8px}
+  .summary-box .sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .picked-tags{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;min-height:48px}
+  .picked-item{
+    display:flex;justify-content:space-between;gap:10px;font-size:13px;
+    padding-bottom:8px;border-bottom:1px dashed var(--line);
+  }
+  .total-line{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:14px 0;border-top:1px solid var(--ink);margin-bottom:16px;
+  }
+  .total-line strong{font-family:var(--serif);font-size:32px;color:var(--ruby)}
+  .summary-box .btn-ruby{width:100%;text-align:center;padding:13px 18px}
+
+  /* Reviews Card Stack (Aceternity inspired) */
+  .reviews-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:36px;align-items:center}
+  .stack-stage{position:relative;min-height:290px}
+  .rev-card{
+    position:absolute;inset:0;
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;
+    padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 16px 36px rgba(27,23,24,.06);
+    transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .35s;
+  }
+  .rev-card[data-pos="0"]{z-index:4;transform:translateY(0) scale(1);opacity:1}
+  .rev-card[data-pos="1"]{z-index:3;transform:translateY(14px) scale(.96);opacity:.85}
+  .rev-card[data-pos="2"]{z-index:2;transform:translateY(28px) scale(.92);opacity:.65}
+  .rev-card[data-pos="3"]{z-index:1;transform:translateY(40px) scale(.88);opacity:.4}
+  .rev-text{font-family:var(--serif);font-size:23px;line-height:1.35;color:var(--ink)}
+  .rev-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:13px}
+  .rev-author{font-weight:700}
+  .rev-stars{color:var(--ruby);letter-spacing:2px}
+  .stack-ctrls{display:flex;align-items:center;gap:10px;margin-top:48px}
+  .stack-btn{
+    padding:9px 16px;border:1px solid var(--ink);border-radius:4px;font-size:13px;font-weight:600;
+    transition:all .18s;
+  }
+  .stack-btn:hover{background:var(--ink);color:#fff}
+  .stack-idx{font-size:13px;color:var(--muted);margin-left:6px}
+
+  /* Footer */
+  footer{
+    background:var(--ink);color:#EFEAE3;padding:56px 0 36px;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-brand{font-family:var(--serif);font-size:32px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+  .foot-muted{color:#B7ACA7;font-size:14px;line-height:1.6}
+  .foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D2A8B1;margin-bottom:12px}
+  .foot-col p,.foot-col a{display:block;font-size:14px;color:#EFEAE3;margin-bottom:6px}
+  .foot-bot{padding-top:20px;display:flex;justify-content:space-between;font-size:12px;color:#9F948F;flex-wrap:wrap;gap:10px}
+
+  /* Modal */
+  .modal-bg{
+    position:fixed;inset:0;z-index:100;background:rgba(27,23,24,.55);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{
+    background:var(--paper);border-radius:8px;max-width:480px;width:100%;
+    padding:30px;border:1px solid var(--line);position:relative;
+  }
+  .modal-close{position:absolute;top:16px;right:18px;font-size:24px;color:var(--muted);line-height:1}
+  .modal h3{font-family:var(--serif);font-size:32px;line-height:1.05;margin-bottom:8px}
+  .modal p{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .modal-preview{
+    background:var(--bg);border:1px solid var(--line);border-radius:4px;
+    padding:14px;font-size:13px;line-height:1.5;margin-bottom:18px;white-space:pre-line;
+  }
+  .modal-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-acts a,.modal-acts button{flex:1;text-align:center}
+
+  @media (max-width:960px){
+    nav,.hdr-tel{display:none}
+    .hero-stage,.proto-grid,.price-layout,.reviews-grid,.foot-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .summary-box{position:static}
+  }
+  @media (max-width:600px){
+    .hdr-in{padding:11px 16px;gap:10px}
+    .brand-name{font-size:19px}
+    .brand-sub{display:none}
+    .brand-mark{width:22px;height:22px}
+    .btn-ruby{padding:8px 14px;font-size:12px}
+    .wrap{padding:0 16px}
+    .hero{padding:24px 0 44px}
+    section{padding:52px 0}
+    .gallery-grid{grid-template-columns:1fr}
+    .stack-stage{min-height:320px}
+    .rev-text{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="2.2" fill="#8F1D36"/>
+        <circle cx="16" cy="8" r="1.6" fill="#8F1D36"/>
+        <circle cx="16" cy="24" r="1.6" fill="#8F1D36"/>
+        <circle cx="8" cy="16" r="1.6" fill="#8F1D36"/>
+        <circle cx="24" cy="16" r="1.6" fill="#8F1D36"/>
+        <circle cx="10.4" cy="10.4" r="1.3" fill="#8F1D36" opacity=".7"/>
+        <circle cx="21.6" cy="10.4" r="1.3" fill="#8F1D36" opacity=".7"/>
+        <circle cx="10.4" cy="21.6" r="1.3" fill="#8F1D36" opacity=".7"/>
+        <circle cx="21.6" cy="21.6" r="1.3" fill="#8F1D36" opacity=".7"/>
+        <circle cx="16" cy="3.2" r="1" fill="#8F1D36" opacity=".45"/>
+        <circle cx="16" cy="28.8" r="1" fill="#8F1D36" opacity=".45"/>
+        <circle cx="3.2" cy="16" r="1" fill="#8F1D36" opacity=".45"/>
+        <circle cx="28.8" cy="16" r="1" fill="#8F1D36" opacity=".45"/>
+      </svg>
+      <span>
+        <span class="brand-name">НаноЭстетик</span>
+        <span class="brand-sub">Клиника эстетической медицины · Тюмень</span>
+      </span>
+    </a>
+    <nav>
+      <a href="#protocols">Направления</a>
+      <a href="#team">Врачи и клиника</a>
+      <a href="#prices">Прайс</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="hdr-tel" href="tel:+73452519578">+7 (3452) 51-95-78</a>
+      <button class="btn-ruby" data-open-booking>Записаться</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-meta">
+        <span>Тюмень · ул. Максима Горького, 83</span>
+        <span class="sep">/</span>
+        <span>Ежедневно 09:00–20:00</span>
+        <span class="sep">/</span>
+        <span>Лицензия Росздравнадзора · 4.9 на Картах</span>
+      </div>
+      <div class="hero-head">
+        <h1>Врачебная косметология, где <em>результат</em> виден без перебора</h1>
+        <p class="hero-lead">
+          Аппаратный SMAS- и RF-лифтинг, сертифицированные инъекции, трихология, дерматология и приём профессоров, докторов медицинских наук. Составляем понятный план без навязанных процедур.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-ruby" data-open-booking>Подобрать программу в Telegram</button>
+          <a class="btn-outline" href="#prices">Открытый прайс</a>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="team-frame">
+          <img src="assets/photo_2.jpg" alt="Команда врачей клиники НаноЭстетик в Тюмени" />
+        </div>
+        <div class="hero-aside">
+          <div>
+            <div class="aside-kicker">Медицинский подход</div>
+            <div class="aside-quote">Приём ведут врачи-косметологи, дерматологи, флебологи и профессора д.м.н.</div>
+          </div>
+          <div class="aside-facts">
+            <div class="fact">
+              <strong>4.9</strong>
+              <span>207 отзывов и 404 оценки на Яндекс Картах</span>
+            </div>
+            <div class="fact">
+              <strong>от 850 ₽</strong>
+              <span>первичный визит и диагностика кожи</span>
+            </div>
+            <div class="fact">
+              <strong>9</strong>
+              <span>врачебных специализаций в одной клинике</span>
+            </div>
+            <div class="fact">
+              <strong>7 дней</strong>
+              <span>принимаем без выходных до 20:00</span>
+            </div>
+          </div>
+          <div class="aside-foot">
+            <span>Собственная парковка на Горького, 83</span>
+            <a href="#protocols">Смотреть протоколы &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="protocols" id="protocols">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Подбор протокола</div>
+          <h2 class="sec-title">Выберите задачу — покажем врачебное решение и цену</h2>
+        </div>
+        <p class="sec-note">Нажмите на направление: соберём ключевые методики, препараты и реальную стоимость в клинике.</p>
+      </div>
+
+      <div class="proto-tabs" role="tablist">
+        <button class="proto-tab active" data-ne-tab="0">Аппаратный лифтинг</button>
+        <button class="proto-tab" data-ne-tab="1">Инъекции и контур</button>
+        <button class="proto-tab" data-ne-tab="2">Уход и Hydrafacial</button>
+        <button class="proto-tab" data-ne-tab="3">Приём профессоров д.м.н.</button>
+      </div>
+
+      <div class="proto-grid">
+        <div class="proto-card">
+          <div>
+            <h3 id="ne-proto-title">Безоперационная подтяжка SMAS и RF-лифтинг</h3>
+            <p id="ne-proto-desc" style="margin-top:12px">
+              Глубокая работа с каркасом лица и шеи без длительной реабилитации. Врач подбирает мощность и число линий после очного осмотра и диагностики.
+            </p>
+          </div>
+          <ul class="proto-list" id="ne-proto-list">
+            <li><span>СМАС-лифтинг HIFU (1 линия)</span><strong>120 ₽</strong></li>
+            <li><span>RF-лифтинг лицо и шея</span><strong>40 000 ₽</strong></li>
+            <li><span>Карбоновый пилинг / фотоомоложение</span><strong>по назначению</strong></li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn-ruby" data-open-booking>Записаться на консультацию</button>
+            <a class="btn-outline" href="#prices">Добавить в расчёт</a>
+          </div>
+        </div>
+        <div class="proto-media">
+          <img id="ne-proto-img" src="assets/photo_9.jpg" alt="Аппаратная косметология в НаноЭстетик" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Атмосфера и специалисты</div>
+          <h2 class="sec-title">Спокойная клиника, где знают каждого пациента по имени</h2>
+        </div>
+        <p class="sec-note">Живые фотографии ресепшена, врачей и кабинетов на улице Максима Горького, 83.</p>
+      </div>
+      <div class="gallery-grid">
+        <article class="gal-card">
+          <div class="ph"><img src="assets/photo_1.jpg" alt="Ресепшен клиники НаноЭстетик" /></div>
+          <div class="gal-cap"><strong>Приёмная клиники</strong><span>Встречаем чаем и кофе, без очередей</span></div>
+        </article>
+        <article class="gal-card">
+          <div class="ph"><img src="assets/photo_6.jpg" alt="Врач-косметолог НаноЭстетик" /></div>
+          <div class="gal-cap"><strong>Врачи-косметологи</strong><span>Индивидуальные протоколы и домашний уход</span></div>
+        </article>
+        <article class="gal-card">
+          <div class="ph"><img src="assets/photo_10.jpg" alt="Консультация врача" /></div>
+          <div class="gal-cap"><strong>Очная диагностика</strong><span>Подробный план процедур до начала курса</span></div>
+        </article>
+        <article class="gal-card">
+          <div class="ph"><img src="assets/photo_5.jpg" alt="Зона ожидания НаноЭстетик" /></div>
+          <div class="gal-cap"><strong>Зона отдыха</strong><span>Камерная обстановка в центре Тюмени</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="prices-sec" id="prices">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-kicker">Открытый прайс</div>
+          <h2 class="sec-title">Отметьте нужные процедуры для записи</h2>
+        </div>
+        <p class="sec-note">Нажмите на любые позиции — соберём готовую заявку для администратора клиники.</p>
+      </div>
+
+      <div class="price-layout">
+        <div class="price-list">
+          <div class="srv-row" data-service-row data-title="RF-лифтинг лицо и шея" data-price="40000">
+            <div><div class="srv-name">RF-лифтинг лицо и шея</div><div class="srv-desc">Радиоволновое омоложение и глубокая подтяжка дермы</div></div>
+            <div class="srv-price">40 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Смас-лифтинг (1 линия)" data-price="120">
+            <div><div class="srv-name">СМАС-лифтинг (1 линия)</div><div class="srv-desc">Сфокусированный ультразвук HIFU для подтяжки лица и тела</div></div>
+            <div class="srv-price">120 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Belotero Lips Контур (0.6 мл)" data-price="15000">
+            <div><div class="srv-name">Контурная пластика Belotero Lips Контур, 0.6 мл</div><div class="srv-desc">Деликатное восстановление чётких границ и коррекция асимметрии</div></div>
+            <div class="srv-price">15 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Belotero Lips Шейп (0.6 мл)" data-price="16000">
+            <div><div class="srv-name">Контурная пластика Belotero Lips Шейп, 0.6 мл</div><div class="srv-desc">Мягкий естественный объём и увлажнение</div></div>
+            <div class="srv-price">16 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Ферментная маска DMK «Мать невесты»" data-price="8000">
+            <div><div class="srv-name">Трёхслойная ферментная маска DMK «Мать невесты»</div><div class="srv-desc">Мгновенный лифтинг, очищение и сияние перед важным событием</div></div>
+            <div class="srv-price">8 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Липолитик Aqualyx (1 флакон)" data-price="9500">
+            <div><div class="srv-name">Инъекционный липолиз Aqualyx (1 флакон)</div><div class="srv-desc">Локальное моделирование контуров лица и тела</div></div>
+            <div class="srv-price">9 500 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Мезотерапия головы Nucleospire DNA-RNA 2%" data-price="5800">
+            <div><div class="srv-name">Трихология: Nucleospire DNA-RNA 2% (4 мл)</div><div class="srv-desc">Интенсивное восстановление и стимуляция роста волос</div></div>
+            <div class="srv-price">5 800 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Приём хирурга-флеболога д.м.н. + УЗИ" data-price="3000">
+            <div><div class="srv-name">Консультация хирурга-флеболога д.м.н., профессора + УЗИ</div><div class="srv-desc">Первичный приём главного врача клиники</div></div>
+            <div class="srv-price">3 000 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Приём акушера-гинеколога д.м.н., профессора" data-price="5500">
+            <div><div class="srv-name">Приём врача акушера-гинеколога высшей категории, д.м.н.</div><div class="srv-desc">Первичный осмотр и консультация профессора</div></div>
+            <div class="srv-price">5 500 ₽</div>
+            <div class="srv-check">✓</div>
+          </div>
+        </div>
+
+        <aside class="summary-box">
+          <h3>Ваш план визита</h3>
+          <p class="sub">Выберите одну или несколько процедур в списке слева</p>
+          <div class="picked-tags" id="ne-picked">
+            <div style="font-size:13px;color:var(--muted)">Пока ничего не отмечено — можно сразу записаться на первичную консультацию.</div>
+          </div>
+          <div class="total-line">
+            <span>Ориентир</span>
+            <strong id="ne-total">от 850 ₽</strong>
+          </div>
+          <button class="btn-ruby" data-open-booking>Отправить запись в Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="reviews-grid">
+        <div>
+          <div class="sec-kicker">Отзывы пациентов · 4.9 на Яндекс Картах</div>
+          <h2 class="sec-title">К нам возвращаются годами и советуют близким</h2>
+          <p style="color:var(--muted);margin-top:14px;max-width:440px">
+            Более двухсот развёрнутых отзывов о врачах клиники — Елене Рамильевне, Анне Алексеевне Казанцевой и заботливых администраторах на Горького, 83.
+          </p>
+          <div class="stack-ctrls">
+            <button class="stack-btn" id="ne-rev-prev" data-ne-rev="prev">&larr; Назад</button>
+            <button class="stack-btn" id="ne-rev-next" data-ne-rev="next">Следующий отзыв &rarr;</button>
+            <span class="stack-idx" id="ne-rev-idx">1 / 4</span>
+          </div>
+        </div>
+        <div class="stack-stage" id="ne-stack">
+          <article class="rev-card" data-pos="0">
+            <p class="rev-text">«Регулярно посещаю клинику, очень довольна результатом. Девочки всегда обращаются по имени, предложат кофе или чай, в холле всегда живые цветы.»</p>
+            <div class="rev-foot"><span class="rev-author">Инна Семакина</span><span class="rev-stars">★★★★★</span></div>
+          </article>
+          <article class="rev-card" data-pos="1">
+            <p class="rev-text">«Прошла биоревитализацию у врача-косметолога Елены Рамильевны: кожа увлажнённая, поры сузились, тон выровнялся. Получила чёткие рекомендации по домашнему уходу.»</p>
+            <div class="rev-foot"><span class="rev-author">Светлана Бехтенко</span><span class="rev-stars">★★★★★</span></div>
+          </article>
+          <article class="rev-card" data-pos="2">
+            <p class="rev-text">«Большое спасибо Казанцевой Анне Алексеевне — профессионал своего дела. Делала диспорт, всё прошло быстро и максимально комфортно. Обращаюсь уже не первый год.»</p>
+            <div class="rev-foot"><span class="rev-author">Оксана С.</span><span class="rev-stars">★★★★★</span></div>
+          </article>
+          <article class="rev-card" data-pos="3">
+            <p class="rev-text">«Процедуру сделали быстро и почти безболезненно. Врач провела подробную консультацию, а девушки на ресепшене очень тактичные и доброжелательные.»</p>
+            <div class="rev-foot"><span class="rev-author">Оксана Н.</span><span class="rev-stars">★★★★★</span></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">НаноЭстетик</div>
+        <p class="foot-muted">Клиника врачебной и аппаратной косметологии в Тюмени. Приём по предварительной записи, оплата картой и СБП, подарочные сертификаты и своя парковка.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Адрес и график</h4>
+        <p>Тюмень, ул. Максима Горького, 83</p>
+        <p>Ежедневно, 09:00–20:00</p>
+        <p>Удобный вход, пандус и парковка</p>
+      </div>
+      <div class="foot-col">
+        <h4>Связь с администратором</h4>
+        <a href="tel:+73452519578">+7 (3452) 51-95-78</a>
+        <a href="https://t.me/nanoestetic_72" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a href="https://yandex.ru/maps/org/nanoestetik/1345558258/" target="_blank" rel="noopener">Открыть на Яндекс Картах</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>НаноЭстетик · Тюмень</span>
+      <span>Медицинская лицензия Росздравнадзора</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="booking-modal" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-close" data-close-booking aria-label="Закрыть">&times;</button>
+    <h3>Запись в НаноЭстетик</h3>
+    <p>Текст сообщения уже собран — откройте Telegram и отправьте администратору, чтобы согласовать удобное время.</p>
+    <div class="modal-preview" id="modal-msg"></div>
+    <div class="modal-acts">
+      <a class="btn-ruby" id="modal-tg-link" href="https://t.me/nanoestetic_72" target="_blank" rel="noopener">Перейти в Telegram</a>
+      <button class="btn-outline" id="modal-copy">Скопировать текст</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const PROTOCOLS = [
+    {
+      title: 'Безоперационная подтяжка SMAS и RF-лифтинг',
+      desc: 'Глубокая работа с каркасом лица и шеи без длительной реабилитации. Врач подбирает мощность и число линий после очного осмотра и диагностики.',
+      img: 'assets/photo_9.jpg',
+      items: [
+        ['СМАС-лифтинг HIFU (1 линия)', '120 ₽'],
+        ['RF-лифтинг лицо и шея', '40 000 ₽'],
+        ['Фотоомоложение и карбоновый пилинг', 'по назначению']
+      ]
+    },
+    {
+      title: 'Инъекции Belotero, диспорт и липолиз',
+      desc: 'Только сертифицированные препараты и аккуратная анатомическая коррекция без эффекта гиперкоррекции. Работают врачи с высшим медицинским образованием.',
+      img: 'assets/photo_4.jpg',
+      items: [
+        ['Belotero Lips Контур (0.6 мл)', '15 000 ₽'],
+        ['Belotero Lips Шейп (0.6 мл)', '16 000 ₽'],
+        ['Инъекционный липолиз Aqualyx', '9 500 ₽']
+      ]
+    },
+    {
+      title: 'Ферментотерапия DMK и аппаратный уход Hydrafacial',
+      desc: 'Деликатное очищение, увлажнение и сияние кожи без следов — можно делать прямо накануне важного мероприятия.',
+      img: 'assets/photo_5.jpg',
+      items: [
+        ['Трёхслойная маска DMK «Мать невесты»', '8 000 ₽'],
+        ['Трихология Nucleospire DNA-RNA 2%', '5 800 ₽'],
+        ['Индивидуальный подбор домашнего ухода', 'на приёме']
+      ]
+    },
+    {
+      title: 'Консультации профессоров и докторов наук',
+      desc: 'В клинике принимают профильные врачи высшей категории: хирург-флеболог с УЗИ-диагностикой, гинеколог, дерматолог и трихолог.',
+      img: 'assets/photo_7.jpg',
+      items: [
+        ['Консультация хирурга-флеболога д.м.н. + УЗИ', '3 000 ₽'],
+        ['Приём акушера-гинеколога д.м.н., профессора', '5 500 ₽'],
+        ['УЗИ-диагностика в клинике', 'от 1 500 ₽']
+      ]
+    }
+  ];
+
+  const tabs = [...document.querySelectorAll('[data-ne-tab]')];
+  const pTitle = document.getElementById('ne-proto-title');
+  const pDesc = document.getElementById('ne-proto-desc');
+  const pList = document.getElementById('ne-proto-list');
+  const pImg = document.getElementById('ne-proto-img');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.neTab);
+      tabs.forEach(b => b.classList.toggle('active', b === btn));
+      const d = PROTOCOLS[idx];
+      pTitle.textContent = d.title;
+      pDesc.textContent = d.desc;
+      pImg.src = d.img;
+      pList.innerHTML = d.items.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('');
+    });
+  });
+
+  // Service selection
+  const selected = new Map();
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const pickedEl = document.getElementById('ne-picked');
+  const totalEl = document.getElementById('ne-total');
+
+  function renderPicked() {
+    if (!selected.size) {
+      pickedEl.innerHTML = '<div style="font-size:13px;color:var(--muted)">Пока ничего не отмечено — можно сразу записаться на первичную консультацию.</div>';
+      totalEl.textContent = 'от 850 ₽';
+      return;
+    }
+    let sum = 0;
+    pickedEl.innerHTML = [...selected.entries()].map(([t, p]) => {
+      sum += p;
+      return `<div class="picked-item"><span>${t}</span><strong>${p.toLocaleString('ru-RU')} ₽</strong></div>`;
+    }).join('');
+    totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+  }
+
+  rows.forEach(r => {
+    r.addEventListener('click', () => {
+      const t = r.dataset.title;
+      const p = Number(r.dataset.price);
+      if (selected.has(t)) {
+        selected.delete(t);
+        r.classList.remove('selected');
+      } else {
+        selected.set(t, p);
+        r.classList.add('selected');
+      }
+      renderPicked();
+    });
+  });
+
+  // Card Stack Reviews
+  const cards = [...document.querySelectorAll('#ne-stack .rev-card')];
+  let revIdx = 0;
+  const revIdxEl = document.getElementById('ne-rev-idx');
+  function updateStack() {
+    cards.forEach((c, i) => {
+      const pos = (i - revIdx + cards.length) % cards.length;
+      c.dataset.pos = String(pos);
+    });
+    revIdxEl.textContent = `${revIdx + 1} / ${cards.length}`;
+  }
+  document.getElementById('ne-rev-next').addEventListener('click', () => {
+    revIdx = (revIdx + 1) % cards.length;
+    updateStack();
+  });
+  document.getElementById('ne-rev-prev').addEventListener('click', () => {
+    revIdx = (revIdx - 1 + cards.length) % cards.length;
+    updateStack();
+  });
+
+  // Modal
+  const modal = document.getElementById('booking-modal');
+  const modalMsg = document.getElementById('modal-msg');
+  const tgLink = document.getElementById('modal-tg-link');
+  function buildMsg() {
+    if (!selected.size) {
+      return 'Здравствуйте! Хочу записаться на консультацию в клинику НаноЭстетик (ул. Максима Горького, 83). Подскажите ближайшие окна?';
+    }
+    const items = [...selected.keys()].join(', ');
+    return `Здравствуйте! Хочу записаться в НаноЭстетик:\n— ${items}\nПодскажите, пожалуйста, свободное время.`;
+  }
+  document.querySelectorAll('[data-open-booking]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const txt = buildMsg();
+      modalMsg.textContent = txt;
+      tgLink.href = 'https://t.me/nanoestetic_72?text=' + encodeURIComponent(txt);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+  });
+  document.querySelectorAll('[data-close-booking]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+  });
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('modal-copy').addEventListener('click', e => {
+    navigator.clipboard?.writeText(modalMsg.textContent);
+    e.target.textContent = 'Скопировано';
+    setTimeout(() => { e.target.textContent = 'Скопировать текст'; }, 1600);
+  });
+})();
+</script>
+</body>
+</html>

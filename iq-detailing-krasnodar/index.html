@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IQ Detailing — детейлинг, бронеплёнка и керамика в Краснодаре</title>
+<meta name="description" content="Премиальный детейлинг-центр в Краснодаре на Индустриальной, 6. Бронирование плёнкой, керамика, шумоизоляция, полировка и химчистка. Рейтинг 4.9." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#07080A;
+    --surface:#101217;
+    --surface-2:#171A21;
+    --ink:#F4F6FA;
+    --muted:#9AA2B1;
+    --red:#E51A2E;
+    --red-hover:#C81426;
+    --line:rgba(255,255,255,.11);
+    --display:'Unbounded', system-ui, sans-serif;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-size:15px;line-height:1.58;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;padding-bottom:84px;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  /* Header */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:linear-gradient(to bottom, rgba(7,8,10,.92), rgba(7,8,10,.65));
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .hdr-in{
+    max-width:1360px;margin:0 auto;padding:13px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+  .brand-iq{
+    background:var(--red);color:#fff;font-family:var(--display);font-weight:700;
+    font-size:14px;padding:5px 9px;border-radius:4px;letter-spacing:-.02em;
+  }
+  .brand-txt{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  .hdr-nav{display:flex;gap:26px;font-size:13px;color:var(--muted)}
+  .hdr-nav a:hover{color:#fff}
+  .hdr-act{display:flex;align-items:center;gap:16px;white-space:nowrap;flex-shrink:0}
+  .hdr-tel{font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+  .btn-red{
+    background:var(--red);color:#fff;padding:10px 18px;border-radius:4px;
+    font-size:13px;font-weight:600;white-space:nowrap;transition:background .18s;
+  }
+  .btn-red:hover{background:var(--red-hover)}
+  .btn-line{
+    border:1px solid rgba(255,255,255,.28);color:#fff;padding:10px 18px;border-radius:4px;
+    font-size:13px;font-weight:600;white-space:nowrap;transition:border-color .18s;
+  }
+  .btn-line:hover{border-color:#fff}
+
+  .wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+
+  /* Full-Bleed Showroom Hero with Live Car Switcher */
+  .hero{
+    position:relative;min-height:92vh;display:flex;align-items:flex-end;
+    padding:108px 0 42px;overflow:hidden;border-bottom:1px solid var(--line);
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+  }
+  .hero-bg img{
+    width:100%;height:100%;object-fit:cover;object-position:center 55%;
+    transition:opacity .35s ease;
+  }
+  .hero-bg::after{
+    content:'';position:absolute;inset:0;
+    background:
+      linear-gradient(90deg, rgba(7,8,10,.92) 0%, rgba(7,8,10,.55) 52%, rgba(7,8,10,.25) 100%),
+      linear-gradient(0deg, rgba(7,8,10,.96) 0%, rgba(7,8,10,.15) 45%, rgba(7,8,10,.45) 100%);
+  }
+  .hero-in{position:relative;z-index:2;width:100%}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:end}
+  .hero-kicker{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F05A69;
+    font-weight:600;margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(34px,4.2vw,58px);
+    line-height:1.06;font-weight:700;letter-spacing:-.02em;
+  }
+  .hero-p{margin:18px 0 26px;color:#CBD2DF;font-size:15.5px;max-width:560px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Mood-reactive Border Beam Car Switcher Card */
+  .car-switcher{
+    background:rgba(16,18,23,.82);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:18px;
+    position:relative;
+  }
+  .car-switcher::before{
+    content:'';position:absolute;top:-1px;left:18px;right:45%;height:2px;
+    background:linear-gradient(90deg, var(--red), rgba(229,26,46,0));
+  }
+  .cs-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .cs-top b{color:#fff}
+  .cs-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .cs-btn{
+    padding:11px 12px;border-radius:6px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);text-align:left;transition:all .18s;
+  }
+  .cs-btn:hover{border-color:rgba(255,255,255,.35)}
+  .cs-btn.active{border-color:var(--red);background:rgba(229,26,46,.16)}
+  .cs-btn strong{display:block;font-size:13px;font-weight:600;color:#fff}
+  .cs-btn span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .cs-spec{
+    margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+    font-size:13px;color:#D5DCE8;display:flex;justify-content:space-between;gap:12px;
+  }
+  .cs-spec b{color:#F66170;white-space:nowrap}
+
+  /* Sections */
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+  .sec-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F05A69;font-weight:700;margin-bottom:8px}
+  .sec-h2{font-family:var(--display);font-size:clamp(26px,3.2vw,42px);line-height:1.1;max-width:720px}
+  .sec-sub{max-width:380px;font-size:14px;color:var(--muted)}
+
+  /* Direction-Aware Hover Gallery (Aceternity inspired) */
+  .da-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .da-card{
+    position:relative;overflow:hidden;border-radius:8px;border:1px solid var(--line);
+    aspect-ratio:16/11;background:var(--surface);cursor:pointer;
+  }
+  .da-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .da-card:hover img{transform:scale(1.06)}
+  .da-overlay{
+    position:absolute;inset:0;padding:20px;
+    background:linear-gradient(to top, rgba(7,8,10,.92) 0%, rgba(7,8,10,.35) 60%, transparent 100%);
+    display:flex;flex-direction:column;justify-content:flex-end;
+    opacity:0;transform:translateY(14px);transition:all .26s ease;
+  }
+  .da-card:hover .da-overlay,.da-card.active .da-overlay{opacity:1;transform:translateY(0)}
+  .da-overlay small{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#F05A69;font-weight:700}
+  .da-overlay strong{font-family:var(--display);font-size:17px;margin-top:4px}
+  .da-overlay p{font-size:13px;color:#CFD6E3;margin-top:4px}
+
+  /* Interactive Service Price Selector */
+  .price-grid{display:grid;grid-template-columns:1.4fr .85fr;gap:26px;align-items:start}
+  .srv-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .srv-row{
+    background:var(--surface);border:1px solid var(--line);border-radius:8px;
+    padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+    cursor:pointer;transition:all .18s;
+  }
+  .srv-row:hover{border-color:rgba(255,255,255,.3)}
+  .srv-row.selected{border-color:var(--red);background:rgba(229,26,46,.1)}
+  .srv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .srv-name{font-weight:600;font-size:15px}
+  .srv-check{
+    width:20px;height:20px;border-radius:4px;border:1.5px solid var(--muted);
+    display:grid;place-items:center;font-size:12px;color:transparent;flex-shrink:0;
+  }
+  .srv-row.selected .srv-check{background:var(--red);border-color:var(--red);color:#fff}
+  .srv-desc{font-size:12.5px;color:var(--muted)}
+  .srv-price{font-family:var(--display);font-size:17px;color:#fff}
+
+  .calc-box{
+    position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);
+    border-radius:10px;padding:24px;
+  }
+  .calc-box h3{font-family:var(--display);font-size:20px;margin-bottom:6px}
+  .calc-box .sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .calc-items{display:grid;gap:8px;margin-bottom:16px;min-height:48px}
+  .calc-item{display:flex;justify-content:space-between;font-size:13px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .calc-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1px solid var(--red);margin-bottom:16px}
+  .calc-total strong{font-family:var(--display);font-size:24px;color:#F66170}
+  .calc-box .btn-red{width:100%;text-align:center;padding:13px}
+
+  /* Reviews */
+  .rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .rev-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .rev-card p{font-size:13.5px;color:#D6DCE8}
+  .rev-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+  .rev-meta b{color:#fff}
+
+  /* Footer */
+  footer{padding:48px 0 36px;background:#040507}
+  .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+  .foot-grid h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F05A69;margin-bottom:10px}
+  .foot-grid p,.foot-grid a{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  .foot-grid a:hover{color:#fff}
+
+  /* Floating Dock (Aceternity inspired) */
+  .dock{
+    position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:45;
+    background:rgba(16,18,23,.88);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.16);border-radius:12px;
+    padding:6px;display:flex;align-items:center;gap:4px;
+    box-shadow:0 16px 36px rgba(0,0,0,.55);
+  }
+  .dock a,.dock button{
+    padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:600;
+    color:#D6DCE8;white-space:nowrap;transition:all .18s;
+  }
+  .dock a:hover,.dock button:hover{background:rgba(255,255,255,.1);color:#fff}
+  .dock .dock-cta{background:var(--red);color:#fff}
+  .dock .dock-cta:hover{background:var(--red-hover)}
+
+  /* Modal */
+  .modal-bg{
+    position:fixed;inset:0;z-index:100;background:rgba(4,5,7,.76);backdrop-filter:blur(5px);
+    display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{background:var(--surface);border:1px solid var(--red);border-radius:10px;max-width:480px;width:100%;padding:28px;position:relative}
+  .modal-x{position:absolute;top:14px;right:16px;font-size:24px;color:var(--muted)}
+  .modal h3{font-family:var(--display);font-size:21px;margin-bottom:8px}
+  .modal p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+  .modal-msg{background:#07080A;border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13px;white-space:pre-line;margin-bottom:16px}
+  .modal-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-acts a,.modal-acts button{flex:1;text-align:center}
+
+  @media (max-width:980px){
+    .hdr-nav,.hdr-tel{display:none}
+    .hero-grid,.da-grid,.price-grid,.rev-grid,.foot-grid{grid-template-columns:1fr}
+    .srv-list{grid-template-columns:1fr}
+    .calc-box{position:static}
+  }
+  @media (max-width:600px){
+    .hdr-in{padding:11px 14px;gap:8px}
+    .brand-txt{font-size:13px}
+    .brand-iq{font-size:12px;padding:4px 7px}
+    .btn-red{padding:8px 12px;font-size:12px}
+    .wrap{padding:0 16px}
+    .hero{min-height:auto;padding:86px 0 36px}
+    .cs-tabs{grid-template-columns:1fr}
+    .dock{width:calc(100% - 24px);justify-content:space-between;padding:5px}
+    .dock a,.dock button{padding:7px 9px;font-size:11.5px}
+    .dock .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <span class="brand-iq">iQ</span>
+      <span class="brand-txt">Detailing</span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#gallery">Проекты</a>
+      <a href="#prices">Услуги и цены</a>
+      <a href="#reviews">Отзывы 4.9</a>
+      <a href="#contacts">Бокс в Краснодаре</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="hdr-tel" href="tel:+79885003008">+7 (988) 500-30-08</a>
+      <button class="btn-red" data-open-booking>Записаться</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg">
+      <img id="iq-hero-img" src="assets/photo_2.jpg" alt="IQ Detailing Краснодар" />
+    </div>
+    <div class="wrap hero-in">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">Краснодар · Индустриальная, 6 · 4.9 ★ (69 отзывов)</div>
+          <h1>Защита кузова и детейлинг под свет студийного бокса</h1>
+          <p class="hero-p">
+            Полиуретановая бронеплёнка, керамика Krytex, шумоизоляция, полировка, ремонт кожи и детейлинг-мойка. Спроектированный с нуля чистый бокс в центре Краснодара, работаем ежедневно с 10:00 до 20:00.
+          </p>
+          <div class="hero-btns">
+            <button class="btn-red" data-open-booking>Рассчитать в Telegram</button>
+            <a class="btn-line" href="#prices">Собрать пакет услуг</a>
+          </div>
+        </div>
+
+        <div class="car-switcher">
+          <div class="cs-top">
+            <span>Свежие проекты бокса</span>
+            <b id="iq-cs-tag">01 / 04</b>
+          </div>
+          <div class="cs-tabs">
+            <button class="cs-btn active" data-iq-car="0"><strong>G-Class AMG</strong><span>Матовый полиуретан</span></button>
+            <button class="cs-btn" data-iq-car="1"><strong>Audi RS</strong><span>Броня зон риска + глянец</span></button>
+            <button class="cs-btn" data-iq-car="2"><strong>BMW X6 M</strong><span>Керамика + антихром</span></button>
+            <button class="cs-btn" data-iq-car="3"><strong>Maybach S-Class</strong><span>Полировка + Krytex</span></button>
+          </div>
+          <div class="cs-spec">
+            <span id="iq-cs-desc">Полная оклейка кузова в сатиновый полиуретан с подворотом кромок и защитой оптики.</span>
+            <b id="iq-cs-price">от 1 500 ₽</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-tag">Портфолио студии</div>
+          <h2 class="sec-h2">Свой свет, чистый пол и внимание к каждой кромке</h2>
+        </div>
+        <p class="sec-sub">Нажмите или наведите на карточку, чтобы увидеть состав работ на реальных авто из нашего бокса.</p>
+      </div>
+      <div class="da-grid">
+        <article class="da-card active" data-iq-card="0">
+          <img src="assets/photo_4.jpg" alt="Два чёрных BMW в боксе IQ Detailing" />
+          <div class="da-overlay"><small>КЕРАМИКА + БРОНЯ</small><strong>BMW X5 &amp; X6</strong><p>Комплексная защита ЛКП, полировка и гидрофобное покрытие.</p></div>
+        </article>
+        <article class="da-card" data-iq-card="1">
+          <img src="assets/photo_6.jpg" alt="Porsche Panamera в детейлинг-студии" />
+          <div class="da-overlay"><small>ПОЛИРОВКА + KRYTEX</small><strong>Porsche Panamera</strong><p>Восстановление глубокого чёрного глянца без голограмм.</p></div>
+        </article>
+        <article class="da-card" data-iq-card="2">
+          <img src="assets/photo_8.jpg" alt="BMW в матовой плёнке" />
+          <div class="da-overlay"><small>САТИНОВЫЙ ПОЛИУРЕТАН</small><strong>BMW X7 Matte</strong><p>Аккуратные стыки, подвороты и защита задней оптики.</p></div>
+        </article>
+        <article class="da-card" data-iq-card="3">
+          <img src="assets/photo_7.jpg" alt="Audi RS в боксе" />
+          <div class="da-overlay"><small>ЗОНЫ РИСКА</small><strong>Audi RS</strong><p>Оклейка передней части, капота, бампера и зеркал.</p></div>
+        </article>
+        <article class="da-card" data-iq-card="4">
+          <img src="assets/photo_5.jpg" alt="BMW X6 M серебристый" />
+          <div class="da-overlay"><small>ДЕТЕЙЛИНГ-КОМПЛЕКС</small><strong>BMW X6 M</strong><p>Мойка, защита кузова, дисков и салона.</p></div>
+        </article>
+        <article class="da-card" data-iq-card="5">
+          <img src="assets/photo_3.jpg" alt="Вход в студию IQ Detailing Краснодар" />
+          <div class="da-overlay"><small>ИНДУСТРИАЛЬНАЯ, 6</small><strong>Студия IQ Detailing</strong><p>Центральный район Краснодара, работаем ежедневно 10:00–20:00.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-tag">Услуги и цены</div>
+          <h2 class="sec-h2">Соберите свой комплекс защиты</h2>
+        </div>
+        <p class="sec-sub">Отметьте нужные работы — сразу соберём сообщение администратору для расчёта под класс вашего авто.</p>
+      </div>
+      <div class="price-grid">
+        <div class="srv-list">
+          <div class="srv-row" data-service-row data-title="Обработка кузова керамикой" data-price="11000">
+            <div><div class="srv-head"><span class="srv-name">Обработка керамикой</span><span class="srv-check">✓</span></div><div class="srv-desc">Составы Krytex: зеркальный блеск и защита от реагентов</div></div>
+            <div class="srv-price">от 11 000 ₽</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Бронирование полиуретановой плёнкой" data-price="1500">
+            <div><div class="srv-head"><span class="srv-name">Бронирование автомобиля</span><span class="srv-check">✓</span></div><div class="srv-desc">Зоны риска, оптика, стойки или полная оклейка кузова</div></div>
+            <div class="srv-price">от 1 500 ₽</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Химчистка подкапотного пространства" data-price="4500">
+            <div><div class="srv-head"><span class="srv-name">Химчистка подкапотного</span><span class="srv-check">✓</span></div><div class="srv-desc">Бережная мойка диэлектриком и консервация пластика</div></div>
+            <div class="srv-price">4 500 ₽</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Шумоизоляция салона" data-price="4000">
+            <div><div class="srv-head"><span class="srv-name">Шумоизоляция</span><span class="srv-check">✓</span></div><div class="srv-desc">Двери, арки, пол или полный акустический пакет</div></div>
+            <div class="srv-price">от 4 000 ₽</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Оклейка винилом и антихром" data-price="1500">
+            <div><div class="srv-head"><span class="srv-name">Оклейка винилом</span><span class="srv-check">✓</span></div><div class="srv-desc">Смена цвета элементов, крыша, антихром молдингов</div></div>
+            <div class="srv-price">от 1 500 ₽</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Ремонт и реставрация кожи" data-price="1500">
+            <div><div class="srv-head"><span class="srv-name">Ремонт кожи</span><span class="srv-check">✓</span></div><div class="srv-desc">Локальное восстановление цвета, потёртостей и порезов</div></div>
+            <div class="srv-price">от 1 500 ₽</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Детейлинг-мойка автомобиля" data-price="1000">
+            <div><div class="srv-head"><span class="srv-name">Детейлинг-мойка</span><span class="srv-check">✓</span></div><div class="srv-desc">Трёхфазный деликатный уход без микроцарапин</div></div>
+            <div class="srv-price">от 1 000 ₽</div>
+          </div>
+          <div class="srv-row" data-service-row data-title="Полировка кузова / элементов" data-price="500">
+            <div><div class="srv-head"><span class="srv-name">Полировка</span><span class="srv-check">✓</span></div><div class="srv-desc">Локальная полировка деталей или полный кузов</div></div>
+            <div class="srv-price">от 500 ₽</div>
+          </div>
+        </div>
+
+        <aside class="calc-box">
+          <h3>Ваш пакет IQ</h3>
+          <p class="sub">Выберите услуги слева — уточним итоговую цену и сроки под вашу модель.</p>
+          <div class="calc-items" id="iq-picked">
+            <div style="font-size:13px;color:var(--muted)">Пока ничего не выбрано — можем подобрать оптимальный комплекс.</div>
+          </div>
+          <div class="calc-total">
+            <span>Старт расчёта</span>
+            <strong id="iq-total">от 1 000 ₽</strong>
+          </div>
+          <button class="btn-red" data-open-booking>Отправить в Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <div class="sec-tag">Отзывы владельцев</div>
+          <h2 class="sec-h2">4.9 на Яндекс Картах</h2>
+        </div>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <p>«Наверное лучший детейлинг в городе. У всех какие-то ангары, тут видно — всё изначально делали с умом. Броня и нанокерамика — всё как надо!»</p>
+          <div class="rev-meta"><b>ERA T.</b><span>★★★★★</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Оклеил полностью перед Chery Tiggo 8 Pro Max защитной плёнкой. Персонал приветливый, всё объясняют, подбирают удобное время, всё понравилось без вопросов.»</p>
+          <div class="rev-meta"><b>Давид</b><span>★★★★★</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Обратился для комплексной обработки автомобиля и остался полностью доволен квалификацией мастеров и вниманием к деталям.»</p>
+          <div class="rev-meta"><b>Артём Сысаков</b><span>★★★★★</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Позвонили в воскресенье, нужно было срочно озонирование с химчисткой салона — вошли в положение, вывели ребят и спасли салон.»</p>
+          <div class="rev-meta"><b>Aframe</b><span>★★★★★</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacts">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>IQ Detailing · Краснодар</h4>
+        <p>Студия защиты кузова, детейлинга и ухода за премиальными автомобилями в Центральном районе.</p>
+      </div>
+      <div>
+        <h4>Адрес и режим</h4>
+        <p>Краснодар, Индустриальная ул., 6</p>
+        <p>Ежедневно, 10:00–20:00</p>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <a href="tel:+79885003008">+7 (988) 500-30-08</a>
+        <a href="tel:+79885003007">+7 (988) 500-30-07</a>
+        <a href="https://t.me/iQ_Detailing" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Быстрая навигация">
+  <a href="#top">Шоурум</a>
+  <a href="#gallery">Проекты</a>
+  <a href="#prices">Прайс</a>
+  <a class="hide-sm" href="#reviews">Отзывы</a>
+  <button class="dock-cta" data-open-booking>Запись в бокс</button>
+</nav>
+
+<div class="modal-bg" id="booking-modal" aria-hidden="true">
+  <div class="modal">
+    <button class="modal-x" data-close-booking aria-label="Закрыть">&times;</button>
+    <h3>Запись в IQ Detailing</h3>
+    <p>Передайте список работ администратору в Telegram — назовём цену и ближайшее окно в боксе.</p>
+    <div class="modal-msg" id="modal-msg"></div>
+    <div class="modal-acts">
+      <a class="btn-red" id="modal-tg" href="https://t.me/iQ_Detailing" target="_blank" rel="noopener">Открыть Telegram</a>
+      <button class="btn-line" id="modal-copy">Скопировать</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CARS = [
+    { tag: '01 / 04', img: 'assets/photo_2.jpg', desc: 'Полная оклейка G-Class AMG в сатиновый полиуретан с подворотом кромок и защитой оптики.', price: 'от 1 500 ₽' },
+    { tag: '02 / 04', img: 'assets/photo_7.jpg', desc: 'Бронирование зон риска на Audi RS, глубокая полировка и гидрофобная керамика.', price: 'от 11 000 ₽' },
+    { tag: '03 / 04', img: 'assets/photo_5.jpg', desc: 'Детейлинг-комплекс для BMW X6 M: кузов, диски, антихром и защита салона.', price: 'от 4 500 ₽' },
+    { tag: '04 / 04', img: 'assets/photo_10.jpg', desc: 'Восстановительная полировка Maybach S-Class и многослойная керамика Krytex.', price: 'от 11 000 ₽' },
+  ];
+  const carBtns = [...document.querySelectorAll('[data-iq-car]')];
+  const heroImg = document.getElementById('iq-hero-img');
+  const csTag = document.getElementById('iq-cs-tag');
+  const csDesc = document.getElementById('iq-cs-desc');
+  const csPrice = document.getElementById('iq-cs-price');
+  carBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.iqCar);
+      carBtns.forEach(b => b.classList.toggle('active', b === btn));
+      const c = CARS[idx];
+      heroImg.src = c.img;
+      csTag.textContent = c.tag;
+      csDesc.textContent = c.desc;
+      csPrice.textContent = c.price;
+    });
+  });
+
+  const daCards = [...document.querySelectorAll('[data-iq-card]')];
+  daCards.forEach(card => {
+    card.addEventListener('click', () => {
+      daCards.forEach(c => c.classList.toggle('active', c === card));
+    });
+  });
+
+  const picked = new Map();
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const pickedEl = document.getElementById('iq-picked');
+  const totalEl = document.getElementById('iq-total');
+  function renderPicked() {
+    if (!picked.size) {
+      pickedEl.innerHTML = '<div style="font-size:13px;color:var(--muted)">Пока ничего не выбрано — можем подобрать оптимальный комплекс.</div>';
+      totalEl.textContent = 'от 1 000 ₽';
+      return;
+    }
+    let sum = 0;
+    pickedEl.innerHTML = [...picked.entries()].map(([t, p]) => {
+      sum += p;
+      return `<div class="calc-item"><span>${t}</span><strong>от ${p.toLocaleString('ru-RU')} ₽</strong></div>`;
+    }).join('');
+    totalEl.textContent = 'от ' + sum.toLocaleString('ru-RU') + ' ₽';
+  }
+  rows.forEach(r => {
+    r.addEventListener('click', () => {
+      const t = r.dataset.title, p = Number(r.dataset.price);
+      if (picked.has(t)) { picked.delete(t); r.classList.remove('selected'); }
+      else { picked.set(t, p); r.classList.add('selected'); }
+      renderPicked();
+    });
+  });
+
+  const modal = document.getElementById('booking-modal');
+  const msgEl = document.getElementById('modal-msg');
+  const tgEl = document.getElementById('modal-tg');
+  function buildMsg() {
+    if (!picked.size) return 'Здравствуйте! Хочу рассчитать детейлинг / защиту кузова в IQ Detailing (Индустриальная, 6).';
+    return `Здравствуйте! Интересует расчёт в IQ Detailing:\n— ${[...picked.keys()].join('\n— ')}\nПодскажите стоимость и ближайшие окна?`;
+  }
+  document.querySelectorAll('[data-open-booking]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const txt = buildMsg();
+      msgEl.textContent = txt;
+      tgEl.href = 'https://t.me/iQ_Detailing?text=' + encodeURIComponent(txt);
+      modal.classList.add('open');
+    });
+  });
+  document.querySelectorAll('[data-close-booking]').forEach(btn => btn.addEventListener('click', () => modal.classList.remove('open')));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.getElementById('modal-copy').addEventListener('click', e => {
+    navigator.clipboard?.writeText(msgEl.textContent);
+    e.target.textContent = 'Скопировано';
+    setTimeout(() => { e.target.textContent = 'Скопировать'; }, 1500);
+  });
+})();
+</script>
+</body>
+</html>
