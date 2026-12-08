@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Carservice. pro — кузовной ремонт, стапель и покраска в Воронеже</title>
+<meta name="description" content="Кузовной ремонт, восстановление геометрии на стапеле, покраска со своим колеровщиком и антихром в Воронеже на Антонова-Овсеенко, 11А. Рейтинг 5.0." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F2F4F7;
+    --paper:#FFFFFF;
+    --ink:#141923;
+    --muted:#5A6475;
+    --cobalt:#133C7A;
+    --cobalt-dark:#0C2854;
+    --red:#D93829;
+    --line:#CFD6E0;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+    --sans:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+  .hdr-in{max-width:1360px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+  .brand-mark{width:34px;height:28px;border:1.5px solid var(--cobalt);display:grid;place-items:center;flex-shrink:0}
+  .brand-txt{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+  .brand-sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .hdr-nav{display:flex;gap:22px;font-size:13px;font-weight:500;color:var(--muted)}
+  .hdr-nav a:hover{color:var(--cobalt)}
+  .hdr-act{display:flex;align-items:center;gap:14px;white-space:nowrap;flex-shrink:0}
+  .hdr-tel{font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .btn-cobalt{background:var(--cobalt);color:#fff;padding:10px 16px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .16s}
+  .btn-cobalt:hover{background:var(--cobalt-dark)}
+  .btn-outline{border:1px solid var(--ink);color:var(--ink);padding:10px 16px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .16s,color .16s}
+  .btn-outline:hover{background:var(--ink);color:#fff}
+
+  .wrap{max-width:1360px;margin:0 auto;padding:0 24px}
+
+  /* Swiss Ledger Hero */
+  .ledger-top{border-bottom:1px solid var(--line);background:var(--paper)}
+  .ledger-bar{display:grid;grid-template-columns:1.2fr .8fr .6fr .6fr;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .ledger-cell{padding:11px 16px;border-right:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .ledger-cell:last-child{border-right:none}
+  .ledger-cell strong{color:var(--ink)}
+
+  .hero-band{display:grid;grid-template-columns:1.3fr .7fr;border-bottom:1px solid var(--line);background:var(--paper)}
+  .hero-title-col{padding:36px 28px 32px 0;border-right:1px solid var(--line)}
+  .hero-kicker{font-family:var(--mono);font-size:11.5px;color:var(--cobalt);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .swatch-strip{display:inline-flex;height:8px;width:48px}
+  .swatch-strip i:nth-child(1){flex:1;background:var(--cobalt)}
+  .swatch-strip i:nth-child(2){flex:1;background:var(--red)}
+  .swatch-strip i:nth-child(3){flex:1;background:var(--ink)}
+  .hero-title-col h1{font-family:var(--display);font-size:clamp(34px,4.1vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+  .hero-side-col{padding:36px 0 32px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+  .hero-lead{font-size:15px;color:var(--muted);line-height:1.6}
+  .hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* Interactive Body Zone Matrix in Hero */
+  .zone-matrix{display:grid;grid-template-columns:440px 1fr;background:var(--paper);border-bottom:1px solid var(--line)}
+  .zone-list{border-right:1px solid var(--line);display:flex;flex-direction:column}
+  .zone-head{padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--bg);display:flex;justify-content:space-between}
+  .zone-btn{text-align:left;padding:18px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;transition:background .15s}
+  .zone-btn:last-child{border-bottom:none}
+  .zone-btn:hover{background:#F7F9FC}
+  .zone-btn.active{background:var(--cobalt);color:#fff}
+  .zone-num{font-family:var(--mono);font-size:12px;opacity:.75}
+  .zone-btn strong{display:block;font-family:var(--display);font-size:17px;font-weight:600;line-height:1.2}
+  .zone-btn span{display:block;font-size:12.5px;opacity:.8;margin-top:3px}
+  .zone-price{font-family:var(--mono);font-size:13px;font-weight:600;white-space:nowrap}
+
+  .zone-stage{display:grid;grid-template-columns:1.2fr .8fr;min-height:360px}
+  .zone-photo{position:relative;overflow:hidden;border-right:1px solid var(--line);background:#DCE2EC}
+  .zone-photo img{width:100%;height:100%;object-fit:cover;min-height:340px}
+  .zone-spec{padding:24px;display:flex;flex-direction:column;justify-content:space-between;background:var(--paper)}
+  .spec-code{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .zone-spec h2{font-family:var(--display);font-size:24px;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+  .zone-spec p{font-size:14px;color:var(--muted);line-height:1.6}
+  .spec-rows{margin-top:20px;border-top:1px solid var(--line)}
+  .spec-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .spec-row b{font-family:var(--mono);font-size:12.5px}
+
+  /* Timeline & Process */
+  .sec{padding:64px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px}
+  .sec-kicker{font-family:var(--mono);font-size:11px;color:var(--cobalt);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .sec-head h2{font-family:var(--display);font-size:clamp(26px,3vw,40px);line-height:1.08;letter-spacing:-.025em}
+  .sec-note{max-width:420px;font-size:14px;color:var(--muted)}
+
+  .timeline{display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:start}
+  .tl-sticky{position:sticky;top:86px;background:var(--paper);border:1px solid var(--line);padding:24px}
+  .tl-sticky h3{font-family:var(--display);font-size:22px;margin-bottom:10px}
+  .tl-sticky p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+  .tl-steps{border-left:2px solid var(--cobalt);padding-left:28px;display:grid;gap:20px}
+  .tl-step{background:var(--paper);border:1px solid var(--line);padding:20px 22px;position:relative}
+  .tl-step::before{content:'';position:absolute;left:-35px;top:24px;width:12px;height:12px;background:var(--cobalt);border:2px solid var(--bg)}
+  .tl-step-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--cobalt);margin-bottom:6px}
+  .tl-step h4{font-family:var(--display);font-size:18px;margin-bottom:6px}
+  .tl-step p{font-size:13.5px;color:var(--muted)}
+
+  /* Gallery */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gal-card{background:var(--paper);border:1px solid var(--line)}
+  .gal-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .gal-cap{padding:12px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .gal-cap span{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+  /* Prices & Estimator */
+  .price-wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:start}
+  .price-table{background:var(--paper);border:1px solid var(--line)}
+  .srv-row{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+  .srv-row:last-child{border-bottom:none}
+  .srv-row:hover{background:#F7F9FC}
+  .srv-row.selected{background:#EDF3FC;border-left:4px solid var(--cobalt)}
+  .srv-chk{width:20px;height:20px;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+  .srv-row.selected .srv-chk{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+  .srv-row strong{display:block;font-family:var(--display);font-size:16.5px}
+  .srv-row p{font-size:13px;color:var(--muted);margin-top:3px}
+  .srv-sum{font-family:var(--mono);font-size:15px;font-weight:600;white-space:nowrap}
+
+  .est-box{background:var(--ink);color:#fff;padding:24px;position:sticky;top:86px}
+  .est-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8FA8CE;margin-bottom:10px}
+  .est-total{font-family:var(--display);font-size:34px;font-weight:700;margin-bottom:8px}
+  .est-list{margin:16px 0;border-top:1px solid rgba(255,255,255,.15);padding-top:12px;display:grid;gap:8px;font-size:13px;color:#D0D7E2}
+  .est-box .btn-cobalt{width:100%;padding:13px;text-align:center;display:block;margin-top:14px}
+
+  /* Reviews */
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .rev-card{background:var(--paper);border:1px solid var(--line);padding:22px}
+  .rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-family:var(--mono);font-size:12px}
+  .rev-card p{font-size:14px;color:#2E3644;line-height:1.6}
+
+  footer{padding:36px 0 48px;background:var(--paper)}
+  .ftr-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--muted)}
+  .ftr-in strong{color:var(--ink)}
+
+  /* Modal */
+  .modal-bg{position:fixed;inset:0;background:rgba(12,18,28,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+  .modal-bg.open{display:flex}
+  .modal{background:var(--paper);border:1px solid var(--ink);max-width:460px;width:100%;padding:26px}
+  .modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .modal-hd h3{font-family:var(--display);font-size:21px}
+  .modal-x{font-size:22px;line-height:1;padding:4px 8px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .field input,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);font:inherit;font-size:14px;background:var(--bg)}
+  .tg-send{display:block;width:100%;text-align:center;background:var(--cobalt);color:#fff;padding:12px;font-weight:600;margin-top:8px}
+
+  @media (max-width:1024px){
+    .ledger-bar{grid-template-columns:1fr 1fr}
+    .hero-band,.zone-matrix,.zone-stage,.timeline,.price-wrap{grid-template-columns:1fr}
+    .hero-title-col{border-right:none;border-bottom:1px solid var(--line);padding:24px 0}
+    .hero-side-col{padding:22px 0}
+    .zone-list{border-right:none;border-bottom:1px solid var(--line)}
+    .zone-photo{border-right:none;border-bottom:1px solid var(--line)}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .rev-grid{grid-template-columns:1fr}
+    .tl-sticky,.est-box{position:static}
+  }
+  @media (max-width:820px){
+    .hdr-nav,.hdr-tel,.brand-sub{display:none}
+    .hdr-in{padding:10px 16px}
+    .brand-txt{font-size:14px}
+    .btn-cobalt{padding:8px 12px;font-size:12px}
+    .wrap{padding:0 16px}
+    .ledger-bar{display:none}
+    .gal-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <a href="#" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="14" viewBox="0 0 24 14" fill="none"><path d="M2 11L5 4H14L19 7L22 8.5V11H19.5M7 11H15.5" stroke="#133C7A" stroke-width="1.6" stroke-linecap="square"/><circle cx="6" cy="11" r="2" stroke="#D93829" stroke-width="1.4"/><circle cx="17.5" cy="11" r="2" stroke="#D93829" stroke-width="1.4"/></svg>
+      </span>
+      <span class="brand-txt">Carservice.pro</span>
+      <span class="brand-sub">/ Воронеж</span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#zones">Зоны работ</a>
+      <a href="#process">Как чиним</a>
+      <a href="#gallery">Цех</a>
+      <a href="#prices">Прайс</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <div class="hdr-act">
+      <a href="tel:+79304146666" class="hdr-tel">+7 (930) 414-66-66</a>
+      <button type="button" class="btn-cobalt" data-open-booking>Оценить ремонт</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="ledger-top" id="zones">
+    <div class="wrap">
+      <div class="ledger-bar">
+        <div class="ledger-cell"><span>Адрес:</span><strong>Антонова-Овсеенко, 11А</strong></div>
+        <div class="ledger-cell"><span>График:</span><strong>Пн–Пт 09:00–17:00</strong></div>
+        <div class="ledger-cell"><span>Рейтинг:</span><strong>5.0 · 138 отзывов</strong></div>
+        <div class="ledger-cell"><span>Свой колеровщик:</span><strong>подбор без лючка</strong></div>
+      </div>
+
+      <div class="hero-band">
+        <div class="hero-title-col">
+          <div class="hero-kicker">
+            <span class="swatch-strip" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Кузовной цех полного цикла в Воронеже</span>
+          </div>
+          <h1>Восстановим геометрию, подберём цвет без лючка и вернём заводской вид</h1>
+        </div>
+        <div class="hero-side-col">
+          <p class="hero-lead">Берём автомобили после ДТП и с локальными повреждениями: свой стапель, покрасочная камера, собственный колорист и честная смета до начала разборки. Постоянная связь по ходу работ.</p>
+          <div class="hero-btns">
+            <button type="button" class="btn-cobalt" data-open-booking>Отправить фото в Telegram</button>
+            <a href="#prices" class="btn-outline">Смотреть расценки</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="zone-matrix">
+        <div class="zone-list">
+          <div class="zone-head"><span>Выберите участок</span><span>Ориентир</span></div>
+          <button type="button" class="zone-btn active" data-cs-zone="0">
+            <span class="zone-num">01</span>
+            <div><strong>Стапель и геометрия</strong><span>Вытяжка лонжеронов и рамы после удара</span></div>
+            <span class="zone-price">от 30 000 ₽</span>
+          </button>
+          <button type="button" class="zone-btn" data-cs-zone="1">
+            <span class="zone-num">02</span>
+            <div><strong>Покраска в камере</strong><span>Собственная лаборатория подбора краски</span></div>
+            <span class="zone-price">от 20 000 ₽</span>
+          </button>
+          <button type="button" class="zone-btn" data-cs-zone="2">
+            <span class="zone-num">03</span>
+            <div><strong>Кузовной ремонт</strong><span>Рихтовка, сварка, ремонт бамперов и дверей</span></div>
+            <span class="zone-price">от 10 000 ₽</span>
+          </button>
+          <button type="button" class="zone-btn" data-cs-zone="3">
+            <span class="zone-num">04</span>
+            <div><strong>Антихром деталей</strong><span>Матовый бархат или глянцевый чёрный</span></div>
+            <span class="zone-price">от 5 000 ₽</span>
+          </button>
+        </div>
+
+        <div class="zone-stage">
+          <div class="zone-photo"><img id="cs-stage-img" src="assets/photo_2.jpg" alt="Восстановление геометрии кузова на стапеле в Carservice.pro" /></div>
+          <div class="zone-spec">
+            <div>
+              <div class="spec-code" id="cs-code">УЧАСТОК 01 // СТАПЕЛЬ</div>
+              <h2 id="cs-title">Точная геометрия кузова по контрольным точкам</h2>
+              <p id="cs-desc">Работаем с серьёзными деформациями после ДТП: выставляем силовые элементы на стапеле, согласовываем детали и смету до начала ремонта.</p>
+            </div>
+            <div class="spec-rows">
+              <div class="spec-row"><span>Стоимость участка</span><b id="cs-price">от 30 000 ₽</b></div>
+              <div class="spec-row"><span>Подбор оттенка</span><b id="cs-extra">Свой колеровщик</b></div>
+              <div class="spec-row"><span>Марки авто</span><b>Европа, Азия, РФ, Китай</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 // Регламент цеха</div>
+          <h2>Прозрачный путь от осмотра до выдачи</h2>
+        </div>
+        <p class="sec-note">Без скрытых доплат в процессе: мастер показывает повреждения, фиксирует объём и держит в курсе на каждом этапе.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-sticky">
+          <h3>Почему не нужно оставлять лючок бензобака</h3>
+          <p>В цехе работает собственная стойка подбора эмали и штатный колорист. Машина остаётся целой на весь срок колеровки, а попадание в оттенок проверяем под разными углами света.</p>
+          <button type="button" class="btn-cobalt" data-open-booking>Записаться на осмотр</button>
+        </div>
+        <div class="tl-steps">
+          <div class="tl-step">
+            <div class="tl-step-top"><span>ЭТАП 01</span><span>В день обращения</span></div>
+            <h4>Оценка по фото в Telegram или на подъёмнике</h4>
+            <p>Определяем объём рихтовки, необходимость стапеля, сварочных работ и точный список деталей под замену или ремонт.</p>
+          </div>
+          <div class="tl-step">
+            <div class="tl-step-top"><span>ЭТАП 02</span><span>Согласование</span></div>
+            <h4>Фиксированная смета без сюрпризов</h4>
+            <p>Подбираем оригинальные или проверенные запчасти, утверждаем план и сроки до постановки машины в работу.</p>
+          </div>
+          <div class="tl-step">
+            <div class="tl-step-top"><span>ЭТАП 03</span><span>Стапель и окраска</span></div>
+            <h4>Кузовной ремонт, колеровка и камера</h4>
+            <p>Восстанавливаем зазоры, готовим поверхность, подбираем тон на собственной лаборатории и сушим в окрасочно-сушильной камере.</p>
+          </div>
+          <div class="tl-step">
+            <div class="tl-step-top"><span>ЭТАП 04</span><span>Контроль и постоплата</span></div>
+            <h4>Сборка и выдача с гарантией на работу</h4>
+            <p>Проверяем шагрень, оптику и зазоры, принимаем оплату картой, СБП, по QR или наличными после осмотра готового авто.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 // Оборудование и бокс</div>
+          <h2>Реальный цех на Антонова-Овсеенко, 11А</h2>
+        </div>
+        <p class="sec-note">Подъёмники Nordberg, рамный стапель, окрасочная камера и собственная колористика.</p>
+      </div>
+      <div class="gal-grid">
+        <div class="gal-card"><img src="assets/photo_1.jpg" alt="BMW X2 на подъёмнике" /><div class="gal-cap"><b>Подъёмник Nordberg</b><span>слесарка и разбор</span></div></div>
+        <div class="gal-card"><img src="assets/photo_9.jpg" alt="Окраска в покрасочной камере" /><div class="gal-cap"><b>Окрасочная камера</b><span>сушка и лак</span></div></div>
+        <div class="gal-card"><img src="assets/photo_10.jpg" alt="Лаборатория подбора автоэмалей" /><div class="gal-cap"><b>Свой колеровщик</b><span>стойка подбора</span></div></div>
+        <div class="gal-card"><img src="assets/photo_3.jpg" alt="Въезд в бокс Carservice.pro" /><div class="gal-cap"><b>Бокс в Воронеже</b><span>удобный заезд</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 // Прайс и расчёт</div>
+          <h2>Базовые работы по кузову и окраске</h2>
+        </div>
+        <p class="sec-note">Отметьте нужные работы — ориентировочная сумма автоматически попадёт в заявку.</p>
+      </div>
+      <div class="price-wrap">
+        <div class="price-table">
+          <div class="srv-row selected" data-service-row data-name="Покраска деталей в антихром" data-price="5000">
+            <span class="srv-chk">✓</span>
+            <div><strong>Покраска деталей в антихром</strong><p>Со снятием и без: от матово-бархатного до глубокого супер-глянцевого чёрного</p></div>
+            <span class="srv-sum">от 5 000 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Кузовной ремонт после ДТП" data-price="10000">
+            <span class="srv-chk"></span>
+            <div><strong>Кузовной ремонт после ДТП</strong><p>Рихтовка крыльев, дверей, крыши, ремонт бамперов и сварочные работы</p></div>
+            <span class="srv-sum">от 10 000 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Покраска автомобиля" data-price="20000">
+            <span class="srv-chk"></span>
+            <div><strong>Покраска деталей и автомобиля</strong><p>Подготовка, точный подбор оттенка своим колеровщиком, окраска в камере</p></div>
+            <span class="srv-sum">от 20 000 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Восстановление геометрии на стапеле" data-price="30000">
+            <span class="srv-chk"></span>
+            <div><strong>Восстановление геометрии кузова</strong><p>Стапельные работы любой сложности с восстановлением контрольных размеров</p></div>
+            <span class="srv-sum">от 30 000 ₽</span>
+          </div>
+        </div>
+
+        <div class="est-box">
+          <div class="est-k">Предварительная смета</div>
+          <div class="est-total" id="est-total">от 5 000 ₽</div>
+          <p style="font-size:13px;color:#A7B3C5">Точную стоимость мастер назовёт по фото повреждений или при осмотре в цехе.</p>
+          <div class="est-list" id="est-list"><div>• Покраска деталей в антихром — 5 000 ₽</div></div>
+          <button type="button" class="btn-cobalt" data-open-booking>Отправить расчёт в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 // Отзывы клиентов</div>
+          <h2>Рейтинг 5.0 на Яндекс Картах</h2>
+        </div>
+        <p class="sec-note">138 отзывов автовладельцев Воронежа — за качество покраски, подбор цвета и соблюдение сроков.</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <div class="rev-top"><strong>Иван Тищенко</strong><span>5.0 ★ · Яндекс Карты</span></div>
+          <p>«Сделали покраску быстро и качественно. Свой колеровщик, поэтому не надо оставлять лючок и ждать, пока подберут краску. Утром привёз машину, на следующий день утром отзвонились, что можно забирать!»</p>
+        </article>
+        <article class="rev-card">
+          <div class="rev-top"><strong>Антон Сухомлинов</strong><span>5.0 ★ · Яндекс Карты</span></div>
+          <p>«Сделали ремонт крыши на высшем уровне. Мастер сразу произвёл осмотр, подробно объяснили план работ, подобрали детали и назвали точную стоимость — никаких сюрпризов в процессе.»</p>
+        </article>
+        <article class="rev-card">
+          <div class="rev-top"><strong>Светлана С.</strong><span>5.0 ★ · Яндекс Карты</span></div>
+          <p>«Ремонтировала бампер и крыло, сделали на высшем уровне. Быстро, качественно и недорого. Отлично подобрали краску и покрасили, уехала от них на новом автомобиле!»</p>
+        </article>
+        <article class="rev-card">
+          <div class="rev-top"><strong>М.</strong><span>5.0 ★ · Постоянный клиент</span></div>
+          <p>«Первый раз обращался в 2023 году на KIA Rio — исправили и покрасили дверь и крыло, за 3 года никаких нареканий. Недавно пригнал Рено на покраску бампера, решётки и капота.»</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ftr-in">
+    <div><strong>Carservice.pro</strong> · Воронеж, ул. Антонова-Овсеенко, 11А · Пн–Пт 09:00–17:00</div>
+    <div>Телефон: <a href="tel:+79304146666"><strong>+7 (930) 414-66-66</strong></a> · <a href="https://t.me/carservice_vrn" target="_blank" rel="noopener"><strong>Telegram</strong></a></div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="booking-modal">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>Оценка ремонта в Telegram</h3>
+      <button type="button" class="modal-x" id="close-modal" aria-label="Закрыть">×</button>
+    </div>
+    <form id="booking-form">
+      <div class="field"><label>Автомобиль и год</label><input type="text" id="m-car" placeholder="Например, BMW X2 или KIA Rio" required /></div>
+      <div class="field"><label>Телефон для связи</label><input type="tel" id="m-tel" placeholder="+7 (900) 000-00-00" required /></div>
+      <div class="field"><label>Выбранные работы</label><textarea id="m-works" rows="3"></textarea></div>
+      <button type="submit" class="tg-send">Открыть чат с мастером в Telegram</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const ZONES = [
+  {code:'УЧАСТОК 01 // СТАПЕЛЬ', title:'Точная геометрия кузова по контрольным точкам', desc:'Работаем с серьёзными деформациями после ДТП: выставляем силовые элементы на стапеле, согласовываем детали и смету до начала ремонта.', price:'от 30 000 ₽', extra:'Стапель + сварка', img:'assets/photo_2.jpg'},
+  {code:'УЧАСТОК 02 // ОКРАСОЧНАЯ КАМЕРА', title:'Идеальный тон краски без снятия лючка', desc:'Свой колеровщик готовит состав на стойке прямо в цехе, а окраска и сушка проходят в закрытой камере без пыли и подтёков.', price:'от 20 000 ₽', extra:'Свой колеровщик', img:'assets/photo_9.jpg'},
+  {code:'УЧАСТОК 03 // КУЗОВНОЙ РЕМОНТ', title:'Рихтовка дверей, крыльев, бамперов и крыши', desc:'Восстанавливаем элементы с сохранением заводской толщины металла там, где деталь не нужно менять целиком.', price:'от 10 000 ₽', extra:'Оценка за 15 мин', img:'assets/photo_1.jpg'},
+  {code:'УЧАСТОК 04 // АНТИХРОМ', title:'Глубокий чёрный антихром молдингов и решёток', desc:'Покраска со снятием или без: выбирайте от мягкого матового бархата до зеркального глянца.', price:'от 5 000 ₽', extra:'Матовый / глянец', img:'assets/photo_4.jpg'}
+];
+document.querySelectorAll('[data-cs-zone]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cs-zone]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const z = ZONES[Number(btn.dataset.csZone)];
+    document.getElementById('cs-code').textContent = z.code;
+    document.getElementById('cs-title').textContent = z.title;
+    document.getElementById('cs-desc').textContent = z.desc;
+    document.getElementById('cs-price').textContent = z.price;
+    document.getElementById('cs-extra').textContent = z.extra;
+    document.getElementById('cs-stage-img').src = z.img;
+  });
+});
+
+function refreshEstimate(){
+  const selected = [...document.querySelectorAll('[data-service-row].selected')];
+  const total = selected.reduce((s, r) => s + Number(r.dataset.price || 0), 0);
+  document.getElementById('est-total').textContent = total ? `от ${total.toLocaleString('ru-RU')} ₽` : 'По фото';
+  document.getElementById('est-list').innerHTML = selected.length
+    ? selected.map(r => `<div>• ${r.dataset.name} — от ${Number(r.dataset.price).toLocaleString('ru-RU')} ₽</div>`).join('')
+    : '<div>Отметьте работы слева или опишите задачу мастеру</div>';
+  document.getElementById('m-works').value = selected.map(r => r.dataset.name).join(', ') || 'Оценка кузовного ремонта по фото';
+}
+document.querySelectorAll('[data-service-row]').forEach(row => {
+  row.addEventListener('click', () => {
+    row.classList.toggle('selected');
+    row.querySelector('.srv-chk').textContent = row.classList.contains('selected') ? '✓' : '';
+    refreshEstimate();
+  });
+});
+refreshEstimate();
+
+const modal = document.getElementById('booking-modal');
+document.querySelectorAll('[data-open-booking]').forEach(b => b.addEventListener('click', () => modal.classList.add('open')));
+document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+document.getElementById('booking-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `Здравствуйте! Carservice.pro, заявка с сайта.%0AАвто: ${encodeURIComponent(document.getElementById('m-car').value)}%0AТелефон: ${encodeURIComponent(document.getElementById('m-tel').value)}%0AРаботы: ${encodeURIComponent(document.getElementById('m-works').value)}`;
+  window.open(`https://t.me/carservice_vrn?text=${msg}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Искусно — лазерная эпиляция и косметология в Челябинске</title>
+<meta name="description" content="Студия лазерной эпиляции и косметологии Искусно в Челябинске на Университетской Набережной, 24. Диодный лазер Ultimate, специалисты с медобразованием, рейтинг 5.0." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FAF5EF;
+    --surface:#FFFFFF;
+    --caramel:#B68968;
+    --plum:#581D2B;
+    --plum-dark:#3F121D;
+    --ink:#241B1D;
+    --muted:#6F5F62;
+    --line:rgba(88,29,43,.14);
+    --serif:'Lora',Georgia,serif;
+    --sans:'Manrope',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(250,245,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .hdr-in{max-width:1360px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
+  .brand-txt{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:.01em;color:var(--plum)}
+  .hdr-nav{display:flex;gap:24px;font-size:13.5px;color:var(--muted)}
+  .hdr-nav a:hover{color:var(--plum)}
+  .hdr-act{display:flex;align-items:center;gap:14px;white-space:nowrap;flex-shrink:0}
+  .hdr-tel{font-size:13.5px;font-weight:600;white-space:nowrap}
+  .btn-plum{background:var(--plum);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .16s}
+  .btn-plum:hover{background:var(--plum-dark)}
+  .btn-line{border:1px solid var(--line);background:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+
+  .wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+
+  /* Editorial Offset Portrait Duet Hero */
+  .hero{padding:36px 0 64px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .hero-k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--caramel);font-weight:700;margin-bottom:10px}
+  .hero h1{font-family:var(--serif);font-size:clamp(34px,4vw,54px);line-height:1.08;font-weight:600;margin-bottom:16px}
+  .hero h1 em{font-style:italic;color:var(--plum)}
+  .hero-p{font-size:15.5px;color:var(--muted);max-width:540px;margin-bottom:22px}
+
+  .combo-switch{display:grid;gap:8px;margin-bottom:20px}
+  .combo-btn{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);text-align:left;transition:all .16s}
+  .combo-btn:hover{border-color:var(--caramel)}
+  .combo-btn.active{background:var(--plum);color:#fff;border-color:var(--plum)}
+  .combo-btn strong{display:block;font-size:15px}
+  .combo-btn span{font-size:12.5px;opacity:.8}
+  .combo-price{font-family:var(--serif);font-size:21px;font-weight:700;white-space:nowrap;margin-left:12px}
+
+  .hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+  .duet{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .duet-col{display:grid;gap:12px}
+  .duet-col.offset{margin-top:42px}
+  .duet-frame{border-radius:160px 160px 24px 24px;overflow:hidden;border:1px solid var(--line);background:#E9DDD0}
+  .duet-frame img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .duet-note{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:13px;color:var(--muted)}
+  .duet-note b{display:block;color:var(--plum);font-size:14px;margin-bottom:2px}
+
+  /* Hover Effect Cards */
+  .sec{padding:64px 0;border-bottom:1px solid var(--line)}
+  .sec-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}
+  .sec-hd h2{font-family:var(--serif);font-size:clamp(28px,3.2vw,42px);line-height:1.1}
+  .sec-note{font-size:14.5px;color:var(--muted);max-width:420px}
+
+  .hover-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .hover-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .18s,background .18s,border-color .18s}
+  .hover-card:hover{transform:translateY(-3px);background:#FFFDF9;border-color:var(--caramel)}
+  .hover-k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--caramel);margin-bottom:8px}
+  .hover-card h3{font-family:var(--serif);font-size:21px;margin-bottom:8px}
+  .hover-card p{font-size:13.5px;color:var(--muted)}
+
+  /* Gallery */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gal-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+  .gal-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .gal-cap{padding:12px 14px;font-size:13px}
+  .gal-cap b{display:block;color:var(--plum)}
+  .gal-cap span{color:var(--muted);font-size:12px}
+
+  /* Prices */
+  .price-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:start}
+  .srv-list{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .srv-row{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+  .srv-row:last-child{border-bottom:none}
+  .srv-row:hover{background:#FDF9F4}
+  .srv-row.selected{background:#F6EBE6}
+  .srv-chk{width:20px;height:20px;border:1.5px solid var(--plum);border-radius:6px;display:grid;place-items:center;font-size:12px}
+  .srv-row.selected .srv-chk{background:var(--plum);color:#fff}
+  .srv-row strong{display:block;font-size:16px}
+  .srv-row p{font-size:13px;color:var(--muted);margin-top:3px}
+  .srv-sum{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--plum);white-space:nowrap}
+
+  .check-card{background:var(--plum);color:#fff;border-radius:20px;padding:26px;position:sticky;top:86px}
+  .check-card h3{font-family:var(--serif);font-size:26px;margin-bottom:8px}
+  .check-total{font-family:var(--serif);font-size:36px;font-weight:700;margin-bottom:10px}
+  .check-list{border-top:1px solid rgba(255,255,255,.18);padding-top:12px;margin-bottom:18px;display:grid;gap:8px;font-size:13.5px;color:#F3DFE4}
+  .btn-cream{background:#FAF5EF;color:var(--plum);padding:13px 18px;border-radius:10px;font-weight:700;width:100%;display:block;text-align:center}
+
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .rev-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .rev-hd{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--plum);margin-bottom:10px}
+  .rev-card p{font-size:14px;color:#3E2E32;line-height:1.6}
+
+  footer{padding:36px 0 48px}
+  .ftr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted)}
+  .ftr strong{color:var(--ink)}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(36,27,29,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:26px;border:1px solid var(--line)}
+  .modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .modal-hd h3{font-family:var(--serif);font-size:26px}
+  .modal-x{font-size:22px;padding:4px 8px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  .field input,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:var(--bg)}
+
+  @media (max-width:1024px){
+    .hero-grid,.price-grid{grid-template-columns:1fr}
+    .duet-col.offset{margin-top:0}
+    .hover-grid{grid-template-columns:repeat(2,1fr)}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .rev-grid{grid-template-columns:1fr}
+    .check-card{position:static}
+  }
+  @media (max-width:820px){
+    .hdr-nav,.hdr-tel{display:none}
+    .hdr-in{padding:10px 16px}
+    .brand-txt{font-size:18px}
+    .btn-plum{padding:8px 12px;font-size:12px}
+    .wrap{padding:0 16px}
+    .hover-grid,.gal-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <a href="#" class="brand">
+      <svg width="24" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true"><path d="M5 3V16L19 4V17" stroke="#581D2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-txt">Искусно</span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="#combos">Комплексы</a>
+      <a href="#gallery">Кабинеты и мастера</a>
+      <a href="#prices">Прайс по зонам</a>
+      <a href="#reviews">Отзывы 5.0</a>
+    </nav>
+    <div class="hdr-act">
+      <a href="tel:+79068670945" class="hdr-tel">+7 (906) 867-09-45</a>
+      <button type="button" class="btn-plum" data-open-booking>Записаться</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="combos">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-k">Челябинск · Университетская Набережная, 24 · Ежедневно 09:00–21:00</div>
+        <h1>Бережная лазерная эпиляция на аппарате <em>Ultimate</em></h1>
+        <p class="hero-p">Процедуры проводят мастера с медицинским образованием — Татьяна, Анастасия и Кристина. Спокойная обстановка, чистые кабинеты, детская комната и комплексы со скидкой до 16%.</p>
+
+        <div class="combo-switch">
+          <button type="button" class="combo-btn active" data-is-combo="0">
+            <div><strong>Подмышки + тотальное бикини</strong><span>40 минут · скидка 10% от прайса по зонам</span></div>
+            <span class="combo-price">2 500 ₽</span>
+          </button>
+          <button type="button" class="combo-btn" data-is-combo="1">
+            <div><strong>Подмышки + тотальное бикини + голени</strong><span>1 ч 15 мин · скидка 15% · колени включены</span></div>
+            <span class="combo-price">3 800 ₽</span>
+          </button>
+          <button type="button" class="combo-btn" data-is-combo="2">
+            <div><strong>Подмышки + тотальное бикини + ноги полностью</strong><span>1 ч 50 мин · максимальная выгода 16%</span></div>
+            <span class="combo-price">5 300 ₽</span>
+          </button>
+        </div>
+
+        <div class="hero-btns">
+          <button type="button" class="btn-plum" data-open-booking>Выбрать время в Telegram</button>
+          <a href="#prices" class="btn-line">Весь прайс</a>
+        </div>
+      </div>
+
+      <div class="duet">
+        <div class="duet-col">
+          <div class="duet-frame"><img id="is-img-1" src="assets/photo_7.jpg" alt="Процедура лазерной эпиляции в Искусно" /></div>
+          <div class="duet-note"><b id="is-cap-1">Комплекс 40 минут</b><span>Мощное охлаждение манипулы без ожогов и лишнего дискомфорта.</span></div>
+        </div>
+        <div class="duet-col offset">
+          <div class="duet-frame"><img id="is-img-2" src="assets/photo_8.jpg" alt="Уход за лицом и косметология в Искусно" /></div>
+          <div class="duet-note"><b id="is-cap-2">Косметология и уход</b><span>Пилинги, чистки, RF-лифтинг, массаж лица и карбокситерапия.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2>Не только лазер — полный уход за кожей</h2>
+        <p class="sec-note">Делаем ровно то, что нужно вашей коже, без навязывания лишних процедур.</p>
+      </div>
+      <div class="hover-grid">
+        <div class="hover-card"><div class="hover-k">Эпиляция · Диодный лазер</div><h3>Ultimate для всех фототипов</h3><p>Заметное снижение роста волос уже после 1–2 визитов, колени включены при обработке голеней.</p></div>
+        <div class="hover-card"><div class="hover-k">Уход за лицом</div><h3>Чистки, пилинги и массажи</h3><p>Безинъекционная мезотерапия, карбокситерапия, RF-лифтинг и уходы при акне.</p></div>
+        <div class="hover-card"><div class="hover-k">Комфорт в визите</div><h3>Мастера с медобразованием</h3><p>Отдельные тёплые кабинеты, детская комната, парковка и подарочные сертификаты.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2>Кабинеты и мастера на Набережной, 24</h2>
+        <p class="sec-note">Рейтинг 5.0 · 186 отзывов клиентов из Челябинска.</p>
+      </div>
+      <div class="gal-grid">
+        <div class="gal-card"><img src="assets/photo_2.jpg" alt="Мастер студии Искусно" /><div class="gal-cap"><b>Медицинский подход</b><span>подбор параметров под фототип</span></div></div>
+        <div class="gal-card"><img src="assets/photo_3.jpg" alt="Кабинет косметологии Искусно" /><div class="gal-cap"><b>Кабинет косметологии</b><span>уютный свет и кресло</span></div></div>
+        <div class="gal-card"><img src="assets/photo_5.jpg" alt="Лазерная эпиляция голеней и ног" /><div class="gal-cap"><b>Зона ног и голеней</b><span>включая колени</span></div></div>
+        <div class="gal-card"><img src="assets/photo_10.jpg" alt="Специалист студии Искусно" /><div class="gal-cap"><b>Команда студии</b><span>Татьяна, Анастасия, Кристина</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="prices">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2>Актуальный прайс по зонам и комплексам</h2>
+        <p class="sec-note">Отметьте нужные зоны — сразу посчитаем сумму визита для записи в Telegram.</p>
+      </div>
+      <div class="price-grid">
+        <div class="srv-list">
+          <div class="srv-row selected" data-service-row data-name="Подмышки + тотальное бикини" data-price="2500">
+            <span class="srv-chk">✓</span>
+            <div><strong>Подмышки + тотальное бикини</strong><p>Хит-комплекс со скидкой 10% · длительность 40 минут</p></div>
+            <span class="srv-sum">2 500 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Подмышки + тотальное бикини + голени" data-price="3800">
+            <span class="srv-chk"></span>
+            <div><strong>Подмышки + тотальное бикини + голени</strong><p>Скидка 15% от прайса · длительность 1 час 15 минут</p></div>
+            <span class="srv-sum">3 800 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Подмышки + тотальное бикини + ноги полностью" data-price="5300">
+            <span class="srv-chk"></span>
+            <div><strong>Подмышки + тотальное бикини + ноги полностью</strong><p>Скидка 16% от прайса · длительность 1 час 50 минут</p></div>
+            <span class="srv-sum">5 300 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Бикини + голени" data-price="3200">
+            <span class="srv-chk"></span>
+            <div><strong>Бикини + голени</strong><p>Скидка 10% · длительность 1 час</p></div>
+            <span class="srv-sum">3 200 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Подмышки + голени" data-price="2300">
+            <span class="srv-chk"></span>
+            <div><strong>Подмышки + голени</strong><p>Скидка 10% · длительность 45 минут</p></div>
+            <span class="srv-sum">2 300 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Бикини тотальное (отдельно)" data-price="1890">
+            <span class="srv-chk"></span>
+            <div><strong>Бикини тотальное</strong><p>Лобковая зона, бёдра, линия живота · длительность 30 минут</p></div>
+            <span class="srv-sum">1 890 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Голени с коленями" data-price="1690">
+            <span class="srv-chk"></span>
+            <div><strong>Голени (колени включены)</strong><p>Аппарат Ultimate · длительность 30 минут</p></div>
+            <span class="srv-sum">1 690 ₽</span>
+          </div>
+          <div class="srv-row" data-service-row data-name="Подмышечные впадины" data-price="900">
+            <span class="srv-chk"></span>
+            <div><strong>Подмышечные впадины</strong><p>Быстрый сеанс за 15 минут</p></div>
+            <span class="srv-sum">900 ₽</span>
+          </div>
+        </div>
+
+        <div class="check-card">
+          <h3>Ваш визит</h3>
+          <div class="check-total" id="is-total">2 500 ₽</div>
+          <p style="font-size:13.5px;color:#F3DFE4;margin-bottom:14px">Без предоплаты — оплата после процедуры.</p>
+          <div class="check-list" id="is-list"><div>• Подмышки + тотальное бикини — 2 500 ₽</div></div>
+          <button type="button" class="btn-cream" data-open-booking>Записаться в Telegram</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2>Отзывы гостей — 5.0 на Яндекс Картах</h2>
+        <p class="sec-note">186 оценок клиентов о результате после первой процедуры и аккуратности мастеров.</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <div class="rev-hd"><strong>Юлия Щетинина</strong><span>5.0 ★</span></div>
+          <p>«Посещаю студию Искусно у мастера Татьяны. Заметно сократился рост волос, на подбородке вообще всё чисто. Качественный лазер и очень добросовестная работа!»</p>
+        </article>
+        <article class="rev-card">
+          <div class="rev-hd"><strong>Masara Perevyazko</strong><span>5.0 ★</span></div>
+          <p>«Была на процедуре у Анастасии — уже после первого посещения заметила отличный результат. Анастасия подробно объяснила весь процесс, планирую пройти курс полностью.»</p>
+        </article>
+        <article class="rev-card">
+          <div class="rev-hd"><strong>Гузель Ризина</strong><span>5.0 ★</span></div>
+          <p>«Сделала тотальное бикини трижды — ушло раздражение, кожа гладкая. Всё делают от души и лишнего не навязывают, от мастера Татьяны в восторге!»</p>
+        </article>
+        <article class="rev-card">
+          <div class="rev-hd"><strong>Марина Олеговна</strong><span>5.0 ★</span></div>
+          <p>«Кристина — настоящий профессионал, всё сделала чётко, быстро и бережно. Кожа идеально гладкая, всем подругам советую отбросить бритвы и идти в Искусно.»</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ftr">
+    <div><strong>Искусно</strong> · Челябинск, ул. Университетская Набережная, 24 · Ежедневно 09:00–21:00</div>
+    <div>Тел.: <a href="tel:+79068670945"><strong>+7 (906) 867-09-45</strong></a> · <a href="https://t.me/laser_iskusno" target="_blank" rel="noopener"><strong>Telegram</strong></a></div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="booking-modal">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3>Запись в студию Искусно</h3>
+      <button type="button" class="modal-x" id="close-modal">×</button>
+    </div>
+    <form id="booking-form">
+      <div class="field"><label>Ваше имя</label><input type="text" id="m-name" placeholder="Например, Анна" required /></div>
+      <div class="field"><label>Телефон</label><input type="tel" id="m-tel" placeholder="+7 (906) 000-00-00" required /></div>
+      <div class="field"><label>Выбранные зоны</label><textarea id="m-note" rows="3"></textarea></div>
+      <button type="submit" class="btn-plum" style="width:100%;padding:12px">Отправить в Telegram</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const COMBOS = [
+  {img1:'assets/photo_7.jpg', img2:'assets/photo_8.jpg', cap1:'Комплекс 40 минут · 2 500 ₽', cap2:'Татьяна, Анастасия и Кристина'},
+  {img1:'assets/photo_5.jpg', img2:'assets/photo_3.jpg', cap1:'Комплекс 1 ч 15 мин · 3 800 ₽', cap2:'Колени включены в зону голени'},
+  {img1:'assets/photo_4.jpg', img2:'assets/photo_2.jpg', cap1:'Комплекс 1 ч 50 мин · 5 300 ₽', cap2:'Максимальная скидка 16% от прайса'}
+];
+document.querySelectorAll('[data-is-combo]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-is-combo]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const c = COMBOS[Number(btn.dataset.isCombo)];
+    document.getElementById('is-img-1').src = c.img1;
+    document.getElementById('is-img-2').src = c.img2;
+    document.getElementById('is-cap-1').textContent = c.cap1;
+    document.getElementById('is-cap-2').textContent = c.cap2;
+  });
+});
+
+function refreshIs(){
+  const sel = [...document.querySelectorAll('[data-service-row].selected')];
+  const sum = sel.reduce((a, r) => a + Number(r.dataset.price || 0), 0);
+  document.getElementById('is-total').textContent = sum ? `${sum.toLocaleString('ru-RU')} ₽` : 'Подберём комплекс';
+  document.getElementById('is-list').innerHTML = sel.length
+    ? sel.map(r => `<div>• ${r.dataset.name} — ${Number(r.dataset.price).toLocaleString('ru-RU')} ₽</div>`).join('')
+    : '<div>Отметьте зоны слева</div>';
+  document.getElementById('m-note').value = sel.map(r => r.dataset.name).join(', ') || 'Подмышки + тотальное бикини';
+}
+document.querySelectorAll('[data-service-row]').forEach(row => {
+  row.addEventListener('click', () => {
+    row.classList.toggle('selected');
+    row.querySelector('.srv-chk').textContent = row.classList.contains('selected') ? '✓' : '';
+    refreshIs();
+  });
+});
+refreshIs();
+
+const modal = document.getElementById('booking-modal');
+document.querySelectorAll('[data-open-booking]').forEach(b => b.addEventListener('click', () => modal.classList.add('open')));
+document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+document.getElementById('booking-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `Здравствуйте! Запись с сайта Искусно.%0AИмя: ${encodeURIComponent(document.getElementById('m-name').value)}%0AТелефон: ${encodeURIComponent(document.getElementById('m-tel').value)}%0AЗоны: ${encodeURIComponent(document.getElementById('m-note').value)}`;
+  window.open(`https://t.me/laser_iskusno?text=${msg}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
