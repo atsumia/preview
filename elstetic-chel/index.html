@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Элстетик — Студия лазерной эпиляции и косметологии в Челябинске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive-bg: #EFECE4;
+    --milk: #FAF8F4;
+    --espresso: #261F1C;
+    --bronze: #7D745B;
+    --bronze-soft: rgba(125, 116, 91, 0.14);
+    --muted: #665E57;
+    --line: rgba(38, 31, 28, 0.14);
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Golos Text', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--olive-bg); color: var(--espresso); font-family: var(--font-sans); }
+  body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    height: 66px; padding: 0 36px;
+    background: rgba(239, 236, 228, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    font-family: var(--font-serif); font-size: 23px; font-weight: 600; letter-spacing: 0.02em;
+  }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a { font-size: 13px; color: var(--muted); transition: color .2s; white-space: nowrap; }
+  nav a:hover { color: var(--espresso); }
+  .hdr-right { display: flex; align-items: center; gap: 16px; }
+  .hdr-phone { font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .btn-espr {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; background: var(--espresso); color: var(--milk);
+    font-size: 13px; font-weight: 500; border-radius: 3px; white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-espr:hover { background: #3D322D; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border: 1px solid var(--espresso); color: var(--espresso);
+    font-size: 13px; font-weight: 500; border-radius: 3px; white-space: nowrap;
+  }
+
+  /* Editorial Magazine Spread 42% Portrait Left / 58% Programs Right */
+  .hero-spread {
+    max-width: 1380px; margin: 0 auto; padding: 34px 36px 64px;
+    display: grid; grid-template-columns: 0.84fr 1.16fr; gap: 40px; align-items: stretch;
+  }
+  .portrait-col {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .portrait-frame {
+    flex: 1; min-height: 560px; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--line); background: #DDD7CB;
+  }
+  .portrait-frame img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
+    transition: opacity .3s;
+  }
+  .portrait-caption {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-size: 12px; color: var(--muted); padding: 4px 2px;
+  }
+  .portrait-caption strong { color: var(--espresso); font-weight: 500; }
+
+  .editorial-col {
+    display: flex; flex-direction: column; justify-content: space-between; padding: 10px 0;
+  }
+  .issue-line {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    font-size: 12px; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.08em;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+  }
+  h1 {
+    font-family: var(--font-serif); font-size: clamp(34px, 3.8vw, 54px);
+    line-height: 1.07; font-weight: 500; margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--bronze); }
+  .hero-lead {
+    font-size: 15px; line-height: 1.65; color: var(--muted); max-width: 560px; margin-bottom: 26px;
+  }
+
+  /* Embossed Program Cards (Axiomai-inspired subtle tactile cards) */
+  .prog-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 26px;
+  }
+  .prog-card {
+    text-align: left; padding: 18px 18px 17px;
+    background: var(--milk); border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+  .prog-card:hover { border-color: var(--bronze); transform: translateY(-1px); }
+  .prog-card.active { background: var(--espresso); color: var(--milk); border-color: var(--espresso); }
+  .prog-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .prog-name { font-size: 15px; font-weight: 600; }
+  .prog-price { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--bronze); white-space: nowrap; }
+  .prog-card.active .prog-price { color: #DDD3BD; }
+  .prog-desc { font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .prog-card.active .prog-desc { color: #CEC6BE; }
+
+  .hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-note { font-size: 12px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 84px 36px; border-top: 1px solid var(--line); }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-k { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bronze); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: var(--font-serif); font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1; font-weight: 500; }
+  .sec-sub { font-size: 15px; color: var(--muted); max-width: 440px; line-height: 1.6; }
+
+  /* Studio & Masters Grid */
+  .masters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .m-card {
+    background: var(--milk); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  }
+  .m-card img { width: 100%; height: 320px; object-fit: cover; object-position: center 20%; }
+  .m-body { padding: 20px 22px 24px; }
+  .m-role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bronze); margin-bottom: 5px; }
+  .m-body h3 { font-family: var(--font-serif); font-size: 24px; font-weight: 500; margin-bottom: 8px; }
+  .m-body p { font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+  /* Prices */
+  .prices-wrap { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+  .price-list { background: var(--milk); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .srv-row {
+    width: 100%; text-align: left;
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; align-items: center;
+    padding: 18px 22px; border-bottom: 1px solid var(--line); transition: background .18s;
+  }
+  .srv-row:last-child { border-bottom: none; }
+  .srv-row:hover { background: #F4F1EA; }
+  .srv-row.selected { background: var(--bronze-soft); }
+  .srv-chk {
+    width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--espresso);
+    display: grid; place-items: center; font-size: 11px; color: transparent;
+  }
+  .srv-row.selected .srv-chk { background: var(--espresso); color: var(--milk); }
+  .srv-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .srv-desc { font-size: 13px; color: var(--muted); }
+  .srv-price { font-family: var(--font-serif); font-size: 20px; font-weight: 600; white-space: nowrap; }
+
+  .cart-card {
+    position: sticky; top: 86px;
+    background: var(--espresso); color: var(--milk); border-radius: 6px; padding: 26px;
+  }
+  .cart-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #D7CCB5; margin-bottom: 12px; }
+  .cart-list { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #DED8D2; margin-bottom: 18px; min-height: 54px; }
+  .cart-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid rgba(250,248,244,0.16); border-bottom: 1px solid rgba(250,248,244,0.16);
+    margin-bottom: 18px;
+  }
+  .cart-total strong { font-family: var(--font-serif); font-size: 30px; }
+  .btn-bronze {
+    width: 100%; display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 18px; background: #B8A98B; color: var(--espresso);
+    font-size: 13px; font-weight: 600; border-radius: 3px; white-space: nowrap;
+  }
+  .btn-bronze:hover { background: #C8BAA0; }
+
+  /* Reviews */
+  .rev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .rev-card {
+    background: var(--milk); border: 1px solid var(--line); border-radius: 6px;
+    padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .rev-card p { font-size: 14px; line-height: 1.65; color: #362E2A; }
+  .rev-foot { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+  .rev-foot strong { color: var(--espresso); font-weight: 600; }
+
+  /* Footer */
+  footer { background: var(--espresso); color: var(--milk); padding: 54px 36px 34px; }
+  .foot-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(250,248,244,0.14); }
+  .foot-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #D7CCB5; margin-bottom: 10px; }
+  .foot-p { font-size: 14px; line-height: 1.65; color: #DDD6CE; }
+  .foot-bot { max-width: 1320px; margin: 20px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #A69D95; }
+
+  /* Modal */
+  .modal-bg { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 20px; background: rgba(38,31,28,0.72); }
+  .modal-bg.open { display: grid; }
+  .modal { width: 100%; max-width: 450px; background: var(--milk); border-radius: 6px; padding: 26px; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-top h3 { font-family: var(--font-serif); font-size: 26px; }
+  .modal-x { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 3px; font-size: 18px; }
+  .modal-note { background: var(--olive-bg); border-left: 3px solid var(--bronze); padding: 12px 14px; font-size: 13px; line-height: 1.55; margin-bottom: 14px; }
+  .fld { margin-bottom: 12px; }
+  .fld label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .fld input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+  @media (max-width: 1100px) {
+    .hero-spread, .prices-wrap, .foot-grid { grid-template-columns: 1fr; }
+    .portrait-frame { min-height: 400px; }
+    .masters-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    header { padding: 0 14px; height: 58px; }
+    nav, .hdr-phone { display: none; }
+    .brand { font-size: 19px; }
+    .btn-espr { padding: 8px 12px; font-size: 12px; }
+    .hero-spread { padding: 22px 16px 42px; gap: 22px; }
+    .prog-grid, .rev-grid { grid-template-columns: 1fr; }
+    section { padding: 54px 16px; }
+    footer { padding: 44px 16px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="9" stroke="#261F1C" stroke-width="1.4"/>
+      <path d="M9 12H15M12 8V16" stroke="#7D745B" stroke-width="1.4"/>
+    </svg>
+    <span>Элстетик</span>
+  </a>
+  <nav>
+    <a href="#masters">Мастера и кабинет</a>
+    <a href="#prices">Прайс и комплексы</a>
+    <a href="#reviews">Отзывы 4.9</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="hdr-phone" href="tel:+79525195104">+7 (952) 519-51-04</a>
+    <button class="btn-espr" data-open-booking>Записаться</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero-spread">
+    <div class="portrait-col">
+      <div class="portrait-frame">
+        <img id="elPhoto" src="assets/photo_1.jpg" alt="Дарья Яшина — косметолог студии Элстетик Челябинск">
+      </div>
+      <div class="portrait-caption">
+        <strong id="elCapTitle">Дарья Яшина · студия «Элстетик»</strong>
+        <span id="elCapSub">пр. Ленина, 35</span>
+      </div>
+    </div>
+
+    <div class="editorial-col">
+      <div>
+        <div class="issue-line">
+          <span>Челябинск · проспект Ленина, 35</span>
+          <span>Ежедневно 09:00–20:00 · ★ 4.9</span>
+        </div>
+        <h1>Комфортный лазер и <em>деликатная косметология</em> в центре города</h1>
+        <p class="hero-lead">
+          Работаем бережно и без спешки: подбираем настройки лазера под ваш фототип, проводим биоревитализацию
+          препаратами Revi и естественную коррекцию губ. После сеанса всегда угостим тёплым чаем.
+        </p>
+
+        <div class="prog-grid" role="group" aria-label="Популярные программы">
+          <button class="prog-card active" data-el-prog="0">
+            <div class="prog-top"><span class="prog-name">Комплекс «СТАРТ»</span><span class="prog-price">1 520 ₽</span></div>
+            <div class="prog-desc">Подмышки + базовые зоны на диодном лазере для мягкого знакомства</div>
+          </button>
+          <button class="prog-card" data-el-prog="1">
+            <div class="prog-top"><span class="prog-name">Комплекс «Стандарт»</span><span class="prog-price">2 520 ₽</span></div>
+            <div class="prog-desc">Подмышки, глубокое бикини и голени с индивидуальной мощностью</div>
+          </button>
+          <button class="prog-card" data-el-prog="2">
+            <div class="prog-top"><span class="prog-name">Биоревитализация Revi</span><span class="prog-price">12 000 ₽</span></div>
+            <div class="prog-desc">Увлажнение и сияние кожи французскими препаратами Revi</div>
+          </button>
+          <button class="prog-card" data-el-prog="3">
+            <div class="prog-top"><span class="prog-name">Коррекция губ</span><span class="prog-price">8 000 ₽</span></div>
+            <div class="prog-desc">Естественный объём и чёткий контур препаратами Fhilos / Tesoro</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <div class="hero-btns">
+          <button class="btn-espr" data-open-booking>Записаться к Дарье в Telegram</button>
+          <a class="btn-ghost" href="#prices">Весь прайс по зонам</a>
+        </div>
+        <span class="hero-note">Приём женщин и мужчин · пр. Ленина, 35</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="masters">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">01 · Команда и атмосфера</div>
+          <h2>Личная забота и понятный результат с первого визита</h2>
+        </div>
+        <p class="sec-sub">Подробно рассказываем о каждом этапе, даём рекомендации по уходу и не торопим между клиентами.</p>
+      </div>
+
+      <div class="masters-grid">
+        <article class="m-card">
+          <img src="assets/photo_2.jpg" alt="Дарья Яшина с препаратом в студии Элстетик">
+          <div class="m-body">
+            <div class="m-role">Основатель · Косметология и инъекции</div>
+            <h3>Дарья Яшина</h3>
+            <p>Биоревитализация Revi, контурная пластика губ и комплексный уход — клиенты ходят к Дарье годами.</p>
+          </div>
+        </article>
+        <article class="m-card">
+          <img src="assets/photo_5.jpg" alt="Процедура аппаратного омоложения и лазера">
+          <div class="m-body">
+            <div class="m-role">Лазерная эпиляция</div>
+            <h3>Юлия Персидская и Маргарита</h3>
+            <p>Внимательный подбор параметров аппарата для женщин и мужчин — комфортно даже на первом сеансе.</p>
+          </div>
+        </article>
+        <article class="m-card">
+          <img src="assets/photo_8.jpg" alt="Уютный кабинет студии Элстетик на пр. Ленина, 35">
+          <div class="m-body">
+            <div class="m-role">Пространство на пр. Ленина, 35</div>
+            <h3>Камерный кабинет без суеты</h3>
+            <p>Светлый интерьер, строгая стерильность и спокойный ритм записи с 09:00 до 20:00 ежедневно.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">02 · Реальный прайс Элстетик</div>
+          <h2>Соберите свой визит по честным ценам</h2>
+        </div>
+        <p class="sec-sub">Отметьте нужные комплексы или зоны — передадим список напрямую Дарье в Telegram для подбора удобного времени.</p>
+      </div>
+
+      <div class="prices-wrap">
+        <div class="price-list">
+          <button class="srv-row selected" data-service-row data-title="Лазерная эпиляция «Комплекс СТАРТ»" data-price="1520">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Лазерная эпиляция «Комплекс СТАРТ»</div>
+              <div class="srv-desc">Базовый комплекс зон с индивидуальной настройкой аппарата</div>
+            </div>
+            <div class="srv-price">1 520 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Лазерная эпиляция «Комплекс Стандарт»" data-price="2520">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Лазерная эпиляция «Комплекс Стандарт»</div>
+              <div class="srv-desc">Подмышки, бикини и популярные зоны по выгодной цене</div>
+            </div>
+            <div class="srv-price">2 520 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Лазерная эпиляция «Комплекс Секси»" data-price="3060">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Лазерная эпиляция «Комплекс Секси»</div>
+              <div class="srv-desc">Расширенный комплекс зон в один комфортный визит</div>
+            </div>
+            <div class="srv-price">3 060 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Лазерная эпиляция «Комплекс Секси+»" data-price="4450">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Лазерная эпиляция «Комплекс Секси+»</div>
+              <div class="srv-desc">Максимум зон за один сеанс · также отдельные зоны S (400 ₽), M (520 ₽), L (990 ₽), ноги XXL (2 290 ₽)</div>
+            </div>
+            <div class="srv-price">4 450 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Увеличение или коррекция губ (Fhilos, Tesoro)" data-price="8000">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Увеличение или коррекция губ (Fhilos, Tesoro, Корея)</div>
+              <div class="srv-desc">Естественная форма, мягкая анестезия и рекомендации по уходу</div>
+            </div>
+            <div class="srv-price">8 000 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Биоревитализация кожи (Revi, Франция)" data-price="12000">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Биоревитализация кожи (препараты Revi, Франция)</div>
+              <div class="srv-desc">Глубокое увлажнение, плотность и свежесть кожи</div>
+            </div>
+            <div class="srv-price">12 000 ₽</div>
+          </button>
+        </div>
+
+        <aside class="cart-card">
+          <div class="cart-k">Ваш визит в Элстетик</div>
+          <div id="elCartList" class="cart-list"></div>
+          <div class="cart-total">
+            <span>Итого</span>
+            <strong id="elCartTotal">1 520 ₽</strong>
+          </div>
+          <p style="font-size:12px;color:#C5BCB4;line-height:1.55;margin-bottom:18px;">
+            Запись напрямую в Telegram Дарье Яшиной — согласуем удобное окно и ответим на вопросы по подготовке.
+          </p>
+          <button class="btn-bronze" data-open-booking>Записаться в Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">03 · Яндекс Карты · 4.9 (35 отзывов)</div>
+          <h2>Отзывы клиентов студии</h2>
+        </div>
+        <p class="sec-sub">Реальные слова гостей о Дарье, Маргарите и Юлии Персидской.</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <p>«Хожу в студию к Дарье уже второй год — делаю лазер и косметические процедуры. После первой же процедуры лазерной эпиляции был крутой результат, волосы стали тонкими, теперь прихожу только на поддержку.»</p>
+          <div class="rev-foot"><strong>Лада</strong><span>Постоянный клиент · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Был на эпиляции у мастера Маргариты — всё прошло замечательно! Профессионал своего дела и очень хороший человек. После процедуры напоила чаем, отдельно понравился светлый дизайн студии.»</p>
+          <div class="rev-foot"><strong>Антон Галимов</strong><span>Мужская эпиляция · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Огромная благодарность мастеру Персидской Юлии за профессиональный подход и отличный результат! Процедура прошла максимально комфортно, несмотря на первоначальные страхи.»</p>
+          <div class="rev-foot"><strong>Анастасия Петрова</strong><span>Лазерная эпиляция · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Долго искала хорошую студию лазерной эпиляции. Мастер Юлия подробно объяснила все этапы, дала ценные рекомендации по уходу и подобрала оптимальные настройки аппарата.»</p>
+          <div class="rev-foot"><strong>Елизавета Барченкова</strong><span>Яндекс Карты · 5.0</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-k">Элстетик · Челябинск</div>
+      <p class="foot-p">Студия лазерной эпиляции, биоревитализации и деликатной косметологии в центре города.</p>
+    </div>
+    <div>
+      <div class="foot-k">Адрес и часы работы</div>
+      <p class="foot-p">Челябинск, проспект Ленина, 35<br>Ежедневно, 09:00–20:00</p>
+    </div>
+    <div>
+      <div class="foot-k">Запись</div>
+      <p class="foot-p"><a href="tel:+79525195104">+7 (952) 519-51-04</a><br><a href="https://t.me/lstetic74" target="_blank" rel="noopener">Telegram: Дарья Яшина</a></p>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>Элстетик · Челябинск, пр. Ленина, 35</span>
+    <span>Имеются противопоказания, проконсультируйтесь со специалистом</span>
+  </div>
+</footer>
+
+<div class="modal-bg" id="bookingModal" role="dialog" aria-modal="true" aria-label="Запись в студию Элстетик">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Запись в Элстетик</h3>
+      <button class="modal-x" data-close-booking aria-label="Закрыть">×</button>
+    </div>
+    <div id="elModalNote" class="modal-note"></div>
+    <div class="fld">
+      <label for="elName">Ваше имя</label>
+      <input id="elName" type="text" placeholder="Имя">
+    </div>
+    <div class="fld">
+      <label for="elTime">Удобный день и время</label>
+      <input id="elTime" type="text" placeholder="Например, завтра после 17:00">
+    </div>
+    <div class="modal-actions">
+      <a id="elTg" class="btn-espr" href="https://t.me/lstetic74" target="_blank" rel="noopener">Написать Дарье в Telegram</a>
+      <a class="btn-ghost" href="tel:+79525195104">Позвонить +7 (952) 519-51-04</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const progs = [
+    { photo: 'assets/photo_1.jpg', title: 'Дарья Яшина · студия «Элстетик»', sub: 'Комплекс «СТАРТ» · 1 520 ₽' },
+    { photo: 'assets/photo_5.jpg', title: 'Аппаратный лазер и комфортный уход', sub: 'Комплекс «Стандарт» · 2 520 ₽' },
+    { photo: 'assets/photo_10.jpg', title: 'Биоревитализация Revi (Франция)', sub: 'Увлажнение кожи · 12 000 ₽' },
+    { photo: 'assets/photo_4.jpg', title: 'Коррекция губ Fhilos / Tesoro', sub: 'Естественный объём · 8 000 ₽' },
+  ];
+  document.querySelectorAll('[data-el-prog]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = progs[Number(btn.dataset.elProg)];
+      if (!p) return;
+      document.querySelectorAll('[data-el-prog]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('elPhoto').src = p.photo;
+      document.getElementById('elCapTitle').textContent = p.title;
+      document.getElementById('elCapSub').textContent = p.sub;
+    });
+  });
+
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const elCartList = document.getElementById('elCartList');
+  const elCartTotal = document.getElementById('elCartTotal');
+  const elModalNote = document.getElementById('elModalNote');
+  const elTg = document.getElementById('elTg');
+  const elName = document.getElementById('elName');
+  const elTime = document.getElementById('elTime');
+
+  function update() {
+    let sum = 0;
+    const items = [];
+    rows.forEach(r => {
+      if (r.classList.contains('selected')) {
+        sum += Number(r.dataset.price || 0);
+        items.push(r.dataset.title);
+      }
+    });
+    elCartList.innerHTML = items.length
+      ? items.map(x => `<div>• ${x}</div>`).join('')
+      : '<div style="color:#B4ABA3">Выберите комплекс или процедуру слева</div>';
+    elCartTotal.textContent = sum ? sum.toLocaleString('ru-RU') + ' ₽' : 'По прайсу';
+    elModalNote.textContent = items.length
+      ? `Выбрано: ${items.join(' + ')} (${sum.toLocaleString('ru-RU')} ₽)`
+      : 'Консультация и запись в студию Элстетик';
+    const msg = `Здравствуйте, Дарья! Хочу записаться в «Элстетик» (пр. Ленина, 35): ${items.join(', ') || 'консультация'}.${elTime.value ? ' Удобно: ' + elTime.value + '.' : ''}${elName.value ? ' Имя: ' + elName.value + '.' : ''}`;
+    elTg.href = 'https://t.me/lstetic74?text=' + encodeURIComponent(msg);
+  }
+  rows.forEach(r => r.addEventListener('click', () => { r.classList.toggle('selected'); update(); }));
+  elName.addEventListener('input', update);
+  elTime.addEventListener('input', update);
+  update();
+
+  const modal = document.getElementById('bookingModal');
+  document.querySelectorAll('[data-open-booking]').forEach(b => b.addEventListener('click', () => { update(); modal.classList.add('open'); }));
+  document.querySelectorAll('[data-close-booking]').forEach(b => b.addEventListener('click', () => modal.classList.remove('open')));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+</script>
+</body>
+</html>

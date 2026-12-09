@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V Clinic — Клиника аппаратной и врачебной косметологии в Челябинске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pearl: #FCFBF9;
+    --cream: #F4EFEA;
+    --taupe: #C7AFA5;
+    --gold: #A98C5F;
+    --ink: #22201E;
+    --muted: #6C6560;
+    --line: rgba(34, 32, 30, 0.11);
+    --font-serif: 'Cormorant', Georgia, serif;
+    --font-sans: 'Manrope', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--pearl); color: var(--ink); font-family: var(--font-sans); }
+  body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* Ultra-thin Minimalist Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    height: 66px; padding: 0 36px;
+    background: rgba(252, 251, 249, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    font-family: var(--font-serif); font-size: 26px; font-weight: 500; letter-spacing: 0.04em;
+  }
+  .brand-v { color: var(--gold); font-style: italic; font-weight: 600; }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a { font-size: 13px; color: var(--muted); transition: color .2s; white-space: nowrap; }
+  nav a:hover { color: var(--ink); }
+  .hdr-right { display: flex; align-items: center; gap: 16px; }
+  .hdr-phone { font-size: 13px; color: var(--ink); white-space: nowrap; }
+  .btn-ink {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 20px; background: var(--ink); color: #FCFBF9;
+    font-size: 13px; font-weight: 500; border-radius: 2px; white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-ink:hover { background: #3A3633; }
+  .btn-gold {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; background: var(--gold); color: #fff;
+    font-size: 13px; font-weight: 500; border-radius: 2px; white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-gold:hover { background: #93774D; }
+  .btn-line {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border: 1px solid rgba(34,32,30,0.28); color: var(--ink);
+    font-size: 13px; font-weight: 500; border-radius: 2px; white-space: nowrap;
+  }
+
+  /* Centered Airy Manifesto Hero + Triptych Gallery */
+  .hero {
+    max-width: 1360px; margin: 0 auto; padding: 24px 36px 56px;
+  }
+  .hero-center {
+    text-align: center; max-width: 820px; margin: 0 auto 20px;
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 10px; font-weight: 600;
+  }
+  h1 {
+    font-family: var(--font-serif); font-size: clamp(36px, 4.1vw, 56px);
+    line-height: 1.03; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 12px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 600px; margin: 0 auto 18px;
+  }
+  .hero-cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+
+  .proto-bar {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+    padding: 12px 0 18px; border-top: 1px solid var(--line);
+  }
+  .proto-btn {
+    padding: 10px 18px; border: 1px solid var(--line); border-radius: 2px;
+    font-size: 13px; color: var(--muted); background: #fff;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .proto-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .proto-btn.active { background: var(--ink); color: #FCFBF9; border-color: var(--ink); }
+
+  .triptych {
+    display: grid; grid-template-columns: 0.62fr 1.45fr 0.68fr; gap: 16px; align-items: stretch;
+  }
+  .trip-card {
+    border-radius: 3px; overflow: hidden; border: 1px solid var(--line); background: var(--cream);
+    position: relative; height: 420px;
+  }
+  .trip-card img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s; }
+  .trip-meta {
+    margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  .trip-meta strong { color: var(--ink); font-weight: 500; }
+
+  /* Sections */
+  section { padding: 84px 36px; border-top: 1px solid var(--line); }
+  .wrap { max-width: 1320px; margin: 0 auto; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+  .sec-k { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: var(--font-serif); font-size: clamp(32px, 3.3vw, 48px); line-height: 1.06; font-weight: 500; }
+  .sec-sub { font-size: 15px; color: var(--muted); max-width: 440px; line-height: 1.6; }
+
+  /* Aceternity Layout Grid for Clinic & Team */
+  .layout-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px;
+  }
+  .lg-tile {
+    background: #fff; border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .lg-tile img { width: 100%; height: 290px; object-fit: cover; object-position: center 22%; }
+  .lg-body { padding: 20px 22px 22px; }
+  .lg-body h3 { font-family: var(--font-serif); font-size: 25px; font-weight: 500; margin-bottom: 6px; }
+  .lg-body p { font-size: 13px; line-height: 1.58; color: var(--muted); }
+  .t1 { grid-column: span 7; }
+  .t2 { grid-column: span 5; }
+  .t3 { grid-column: span 4; }
+  .t4 { grid-column: span 4; }
+  .t5 { grid-column: span 4; }
+
+  /* Prices */
+  .prices-grid { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+  .srv-table { background: #fff; border: 1px solid var(--line); }
+  .srv-row {
+    width: 100%; text-align: left;
+    display: grid; grid-template-columns: 26px 1fr auto; gap: 14px; align-items: center;
+    padding: 19px 22px; border-bottom: 1px solid var(--line); transition: background .2s;
+  }
+  .srv-row:last-child { border-bottom: none; }
+  .srv-row:hover { background: var(--pearl); }
+  .srv-row.selected { background: var(--cream); }
+  .srv-mark {
+    width: 18px; height: 18px; border-radius: 50%; border: 1.2px solid var(--gold);
+    display: grid; place-items: center; font-size: 11px; color: transparent;
+  }
+  .srv-row.selected .srv-mark { background: var(--gold); color: #fff; }
+  .srv-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .srv-desc { font-size: 13px; color: var(--muted); }
+  .srv-price { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  .visit-card {
+    position: sticky; top: 86px;
+    background: var(--cream); border: 1px solid var(--line); padding: 26px;
+  }
+  .visit-k { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+  .visit-items { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--ink); margin-bottom: 18px; min-height: 54px; }
+  .visit-note { font-size: 12px; line-height: 1.55; color: var(--muted); padding: 14px 0; border-top: 1px solid var(--line); margin-bottom: 16px; }
+  .visit-card .btn-ink { width: 100%; padding: 13px 18px; }
+
+  /* Animated Testimonials Switcher */
+  .testi-wrap {
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: stretch;
+  }
+  .testi-photo {
+    border-radius: 3px; overflow: hidden; border: 1px solid var(--line); min-height: 360px;
+  }
+  .testi-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+  .testi-card {
+    background: #fff; border: 1px solid var(--line); padding: 34px 36px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  }
+  .testi-quote { font-family: var(--font-serif); font-size: 26px; line-height: 1.32; color: var(--ink); }
+  .testi-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .testi-author strong { display: block; font-size: 15px; }
+  .testi-author span { font-size: 12px; color: var(--muted); }
+  .testi-nav { display: flex; gap: 8px; }
+  .testi-btn { width: 38px; height: 38px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 16px; }
+  .testi-btn:hover { border-color: var(--ink); }
+
+  /* Footer */
+  footer { background: var(--ink); color: #FCFBF9; padding: 54px 36px 34px; }
+  .foot-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(252,251,249,0.14); }
+  .foot-k { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--taupe); margin-bottom: 10px; }
+  .foot-p { font-size: 14px; line-height: 1.65; color: #DCD6D0; }
+  .foot-bot { max-width: 1320px; margin: 20px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #9C948E; }
+
+  /* Modal */
+  .modal-bg { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 20px; background: rgba(34,32,30,0.72); }
+  .modal-bg.open { display: grid; }
+  .modal { width: 100%; max-width: 450px; background: var(--pearl); border: 1px solid var(--line); padding: 26px; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-top h3 { font-family: var(--font-serif); font-size: 30px; font-weight: 500; }
+  .modal-x { width: 32px; height: 32px; border: 1px solid var(--line); font-size: 18px; }
+  .modal-note { background: var(--cream); border-left: 2px solid var(--gold); padding: 12px 14px; font-size: 13px; line-height: 1.55; margin-bottom: 14px; }
+  .fld { margin-bottom: 12px; }
+  .fld label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .fld input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+  @media (max-width: 1080px) {
+    .triptych { grid-template-columns: 1fr; }
+    .trip-card { height: 300px; }
+    .trip-card.side { display: none; }
+    .t1,.t2,.t3,.t4,.t5 { grid-column: span 12; }
+    .prices-grid, .testi-wrap, .foot-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    header { padding: 0 14px; height: 58px; }
+    nav, .hdr-phone { display: none; }
+    .brand { font-size: 21px; }
+    .btn-ink { padding: 8px 12px; font-size: 12px; }
+    .hero { padding: 28px 16px 46px; }
+    section { padding: 54px 16px; }
+    .testi-card { padding: 22px 18px; }
+    .testi-quote { font-size: 22px; }
+    footer { padding: 44px 16px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand">
+    <span class="brand-v">V</span><span>Clinic</span>
+  </a>
+  <nav>
+    <a href="#gallery">Врачи и аппараты</a>
+    <a href="#prices">Направления</a>
+    <a href="#reviews">Отзывы 5.0</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="hdr-phone" href="tel:+79320171771">+7 (932) 017-17-71</a>
+    <button class="btn-ink" data-open-booking>Записаться</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-center">
+      <div class="eyebrow">Челябинск · ул. Образцова, 5 · Ежедневно 10:00–20:00 · 5.0</div>
+      <h1>Аппаратная и врачебная косметология <em>с индивидуальным планом</em></h1>
+      <p class="hero-sub">
+        Подбираем процедуры под состояние вашей кожи без лишних назначений: оригинальная Endospheres-терапия,
+        фотоомоложение IPL, SMAS-лифтинг, профессиональные чистки и уходы на косметике EGIA.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-gold" data-open-booking>Записаться в Telegram</button>
+        <a class="btn-line" href="#prices">Выбрать процедуру</a>
+      </div>
+    </div>
+
+    <div class="proto-bar" role="tablist" aria-label="Аппаратные протоколы">
+      <button class="proto-btn active" data-vc-proto="0">Эндосфера-терапия (Endospheres)</button>
+      <button class="proto-btn" data-vc-proto="1">Фототерапия и омоложение IPL</button>
+      <button class="proto-btn" data-vc-proto="2">Аппаратный SMAS и RF-лифтинг</button>
+      <button class="proto-btn" data-vc-proto="3">Чистки и уход на EGIA</button>
+    </div>
+
+    <div class="triptych">
+      <div class="trip-card side"><img id="vcLeft" src="assets/photo_2.jpg" alt="Зона ожидания V Clinic Челябинск"></div>
+      <div class="trip-card"><img id="vcMain" src="assets/photo_8.jpg" alt="Оригинальный аппарат Endospheres в V Clinic"></div>
+      <div class="trip-card side"><img id="vcRight" src="assets/photo_1.jpg" alt="Светлый холл V Clinic"></div>
+    </div>
+
+    <div class="trip-meta">
+      <strong id="vcCaption">Оригинальная Endospheres-терапия — лимфодренаж, тонус и ровный рельеф тела и лица</strong>
+      <span>121 отзыв на Яндекс Картах · рейтинг 5.0</span>
+    </div>
+  </div>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">01 · Клиника и специалисты</div>
+          <h2>Врачи, которым доверяют годами</h2>
+        </div>
+        <p class="sec-sub">Спокойные светлые кабинеты, сертифицированные аппараты и подробная консультация перед каждым сеансом.</p>
+      </div>
+
+      <div class="layout-grid">
+        <article class="lg-tile t1">
+          <img src="assets/photo_6.jpg" alt="Команда врачей V Clinic в Челябинске" style="height:340px;">
+          <div class="lg-body">
+            <h3>Команда врачей-косметологов</h3>
+            <p>Пациенты отдельно отмечают врача Валерию Волкову за внимательную диагностику, понятное объяснение эффектов и бережный подбор процедур под конкретный тип кожи.</p>
+          </div>
+        </article>
+        <article class="lg-tile t2">
+          <img src="assets/photo_1.jpg" alt="Ресепшен V Clinic на Образцова, 5" style="height:340px;">
+          <div class="lg-body">
+            <h3>Тихий бутик-формат на Образцова, 5</h3>
+            <p>Без суеты и очередей — приём строго по записи ежедневно с 10:00 до 20:00.</p>
+          </div>
+        </article>
+        <article class="lg-tile t3">
+          <img src="assets/photo_7.jpg" alt="Аппарат фототерапии IPL">
+          <div class="lg-body">
+            <h3>Фототерапия IPL</h3>
+            <p>Ровный тон, работа с пигментацией, сосудами и качеством кожи без долгой реабилитации.</p>
+          </div>
+        </article>
+        <article class="lg-tile t4">
+          <img src="assets/photo_10.jpg" alt="Аппарат SMAS и RF лифтинга">
+          <div class="lg-body">
+            <h3>Лифтинг и овал лица</h3>
+            <p>Комфортные аппаратные протоколы для плотности тканей и свежего контура.</p>
+          </div>
+        </article>
+        <article class="lg-tile t5">
+          <img src="assets/photo_4.jpg" alt="Профессиональная косметика EGIA">
+          <div class="lg-body">
+            <h3>Профессиональная линия EGIA</h3>
+            <p>Деликатные чистки, уходы и домашние рекомендации с учётом чувствительности кожи.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">02 · Подбор визита</div>
+          <h2>Отметьте, что хотите обсудить с врачом</h2>
+        </div>
+        <p class="sec-sub">Сформируем короткий запрос и сразу переведём в Telegram администратора V Clinic для уточнения прайса и свободного окна.</p>
+      </div>
+
+      <div class="prices-grid">
+        <div class="srv-table">
+          <button class="srv-row selected" data-service-row data-title="Первичный приём и осмотр врача-косметолога">
+            <span class="srv-mark">✓</span>
+            <div>
+              <div class="srv-title">Первичный приём и диагностика кожи</div>
+              <div class="srv-desc">Осмотр врача-косметолога, подбор аппаратного и уходового курса без навязывания</div>
+            </div>
+            <div class="srv-price">По записи</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Эндосфера-терапия (Endospheres)">
+            <span class="srv-mark">✓</span>
+            <div>
+              <div class="srv-title">Эндосфера-терапия на оригинальном аппарате</div>
+              <div class="srv-desc">Снятие отёчности, лимфодренаж, тонус кожи лица и тела</div>
+            </div>
+            <div class="srv-price">Разовый / курс</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Фотоомоложение и коррекция тона IPL">
+            <span class="srv-mark">✓</span>
+            <div>
+              <div class="srv-title">Фототерапия IPL</div>
+              <div class="srv-desc">Удаление сосудистой сетки, пигментации и выравнивание цвета лица</div>
+            </div>
+            <div class="srv-price">По зонам</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Профессиональная чистка и уход EGIA">
+            <span class="srv-mark">✓</span>
+            <div>
+              <div class="srv-title">Профессиональная чистка лица и уход EGIA</div>
+              <div class="srv-desc">Бережное очищение для женщин и мужчин с успокаивающим финишем</div>
+            </div>
+            <div class="srv-price">60–90 мин</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Аппаратный лифтинг SMAS / RF">
+            <span class="srv-mark">✓</span>
+            <div>
+              <div class="srv-title">Аппаратный лифтинг SMAS и RF</div>
+              <div class="srv-desc">Уплотнение кожи и чёткий овал без хирургического вмешательства</div>
+            </div>
+            <div class="srv-price">План врача</div>
+          </button>
+        </div>
+
+        <aside class="visit-card">
+          <div class="visit-k">Ваш запрос в V Clinic</div>
+          <div id="vcItems" class="visit-items"></div>
+          <p class="visit-note">
+            Пришлём актуальный прайс по выбранным процедурам и предложим удобное время к Валерии Волковой или дежурному врачу-косметологу.
+          </p>
+          <button class="btn-ink" data-open-booking>Уточнить цену и время в Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">03 · Яндекс Карты · 5.0 (121 отзыв)</div>
+          <h2>Впечатления пациентов</h2>
+        </div>
+        <p class="sec-sub">Реальные отзывы жителей Челябинска, которые выбрали V Clinic после сравнения разных клиник.</p>
+      </div>
+
+      <div class="testi-wrap">
+        <div class="testi-photo">
+          <img id="tPhoto" src="assets/photo_9.jpg" alt="Врач-косметолог V Clinic">
+        </div>
+        <div class="testi-card">
+          <blockquote id="tQuote" class="testi-quote">
+            «Очень довольна посещением косметолога Валерии Волковой. Сразу чувствуешь, что специалист грамотный и опытный: внимательно выслушала пожелания, подробно рассказала об эффектах и дала полезные советы после процедур.»
+          </blockquote>
+          <div class="testi-foot">
+            <div class="testi-author">
+              <strong id="tAuthor">Людмила Рыжкова</strong>
+              <span id="tRole">Яндекс Карты · 5.0 · 1 / 4</span>
+            </div>
+            <div class="testi-nav">
+              <button class="testi-btn" id="tPrev" aria-label="Предыдущий отзыв">←</button>
+              <button class="testi-btn" id="tNext" aria-label="Следующий отзыв">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-k">V Clinic · Челябинск</div>
+      <p class="foot-p">Клиника аппаратной и врачебной косметологии: Endospheres, фототерапия IPL, лифтинг и профессиональные уходы EGIA.</p>
+    </div>
+    <div>
+      <div class="foot-k">Адрес и режим работы</div>
+      <p class="foot-p">Челябинск, улица Образцова, 5<br>Ежедневно, 10:00–20:00</p>
+    </div>
+    <div>
+      <div class="foot-k">Контакты</div>
+      <p class="foot-p"><a href="tel:+79320171771">+7 (932) 017-17-71</a><br><a href="https://t.me/vclinic5" target="_blank" rel="noopener">Telegram: VClinic</a></p>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>V Clinic · Челябинск, ул. Образцова, 5</span>
+    <span>Имеются противопоказания, необходима консультация врача</span>
+  </div>
+</footer>
+
+<div class="modal-bg" id="bookingModal" role="dialog" aria-modal="true" aria-label="Запись в V Clinic">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Запись в V Clinic</h3>
+      <button class="modal-x" data-close-booking aria-label="Закрыть">×</button>
+    </div>
+    <div id="vcModalNote" class="modal-note"></div>
+    <div class="fld">
+      <label for="vcName">Ваше имя</label>
+      <input id="vcName" type="text" placeholder="Как к вам обращаться">
+    </div>
+    <div class="fld">
+      <label for="vcDay">Удобный день / время</label>
+      <input id="vcDay" type="text" placeholder="Например, в четверг днём">
+    </div>
+    <div class="modal-actions">
+      <a id="vcTg" class="btn-gold" href="https://t.me/vclinic5" target="_blank" rel="noopener">Открыть Telegram V Clinic</a>
+      <a class="btn-line" href="tel:+79320171771">Позвонить +7 (932) 017-17-71</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const protos = [
+    { main: 'assets/photo_8.jpg', left: 'assets/photo_2.jpg', right: 'assets/photo_1.jpg', cap: 'Оригинальная Endospheres-терапия — лимфодренаж, тонус и ровный рельеф тела и лица' },
+    { main: 'assets/photo_7.jpg', left: 'assets/photo_3.jpg', right: 'assets/photo_9.jpg', cap: 'Фототерапия IPL — работа с пигментацией, сосудами и ровным сиянием кожи' },
+    { main: 'assets/photo_10.jpg', left: 'assets/photo_1.jpg', right: 'assets/photo_6.jpg', cap: 'Аппаратный SMAS и RF-лифтинг — подтяжка овала без долгого восстановления' },
+    { main: 'assets/photo_4.jpg', left: 'assets/photo_2.jpg', right: 'assets/photo_3.jpg', cap: 'Профессиональные чистки и уходы на сертифицированной косметике EGIA' },
+  ];
+  document.querySelectorAll('[data-vc-proto]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = protos[Number(btn.dataset.vcProto)];
+      if (!p) return;
+      document.querySelectorAll('[data-vc-proto]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('vcMain').src = p.main;
+      document.getElementById('vcLeft').src = p.left;
+      document.getElementById('vcRight').src = p.right;
+      document.getElementById('vcCaption').textContent = p.cap;
+    });
+  });
+
+  const testimonials = [
+    {
+      quote: '«Очень довольна посещением косметолога Валерии Волковой. Сразу чувствуешь, что специалист грамотный и опытный: внимательно выслушала пожелания, подробно рассказала об эффектах и дала полезные советы после процедур.»',
+      author: 'Людмила Рыжкова',
+      photo: 'assets/photo_9.jpg',
+    },
+    {
+      quote: '«Уже много лет пользуюсь косметологическими процедурами, посещал много клиник от средних до VIP, но остановился именно на V Clinic. Высокий уровень врачей и реальный результат без лишних слов.»',
+      author: 'Александр',
+      photo: 'assets/photo_1.jpg',
+    },
+    {
+      quote: '«Посетил клинику впервые на профессиональную чистку лица. Процедура прошла максимально комфортно, специалист подробно объяснил каждый этап и был очень внимателен.»',
+      author: 'Роман Олегович',
+      photo: 'assets/photo_4.jpg',
+    },
+    {
+      quote: '«В очередной раз обратилась к Валерии на процедуры и ни о чём не пожалела. Прислушалась к её советам — мы все индивидуальны, и Валерия находит к каждой свой подход.»',
+      author: 'Постоянная пациентка',
+      photo: 'assets/photo_6.jpg',
+    },
+  ];
+  let tIdx = 0;
+  function renderTesti() {
+    const t = testimonials[tIdx];
+    document.getElementById('tQuote').textContent = t.quote;
+    document.getElementById('tAuthor').textContent = t.author;
+    document.getElementById('tRole').textContent = `Яндекс Карты · 5.0 · ${tIdx + 1} / ${testimonials.length}`;
+    document.getElementById('tPhoto').src = t.photo;
+  }
+  document.getElementById('tPrev').addEventListener('click', () => { tIdx = (tIdx - 1 + testimonials.length) % testimonials.length; renderTesti(); });
+  document.getElementById('tNext').addEventListener('click', () => { tIdx = (tIdx + 1) % testimonials.length; renderTesti(); });
+
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const vcItems = document.getElementById('vcItems');
+  const vcModalNote = document.getElementById('vcModalNote');
+  const vcTg = document.getElementById('vcTg');
+  const vcName = document.getElementById('vcName');
+  const vcDay = document.getElementById('vcDay');
+
+  function update() {
+    const picked = rows.filter(r => r.classList.contains('selected')).map(r => r.dataset.title);
+    vcItems.innerHTML = picked.length
+      ? picked.map(x => `<div>— ${x}</div>`).join('')
+      : '<div style="color:var(--muted)">Выберите интересующие процедуры слева</div>';
+    vcModalNote.textContent = picked.length
+      ? `Интересуют: ${picked.join(', ')}`
+      : 'Первичная консультация врача-косметолога';
+    const msg = `Здравствуйте! Хочу записаться в V Clinic (Челябинск): ${picked.join(', ') || 'первичный приём'}.${vcDay.value ? ' Удобно: ' + vcDay.value + '.' : ''}${vcName.value ? ' Имя: ' + vcName.value + '.' : ''}`;
+    vcTg.href = 'https://t.me/vclinic5?text=' + encodeURIComponent(msg);
+  }
+  rows.forEach(r => r.addEventListener('click', () => { r.classList.toggle('selected'); update(); }));
+  vcName.addEventListener('input', update);
+  vcDay.addEventListener('input', update);
+  update();
+
+  const modal = document.getElementById('bookingModal');
+  document.querySelectorAll('[data-open-booking]').forEach(b => b.addEventListener('click', () => { update(); modal.classList.add('open'); }));
+  document.querySelectorAll('[data-close-booking]').forEach(b => b.addEventListener('click', () => modal.classList.remove('open')));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+</script>
+</body>
+</html>

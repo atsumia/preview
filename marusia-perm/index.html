@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дом кухни Маруся — Кухни и корпусная мебель на заказ в Перми</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --clay: #F6F1EA;
+    --paper: #FBF8F3;
+    --pine: #263B34;
+    --terra: #C9522B;
+    --walnut: #221B16;
+    --muted: #6C6259;
+    --line: rgba(34, 27, 22, 0.13);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Golos Text', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--clay); color: var(--walnut); font-family: var(--font-sans); }
+  body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    height: 68px; padding: 0 36px;
+    background: rgba(246, 241, 234, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  }
+  .brand-title { font-family: var(--font-serif); font-size: 26px; font-weight: 600; letter-spacing: 0.01em; line-height: 1; }
+  .brand-sub { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a { font-size: 13px; color: var(--muted); transition: color .2s; white-space: nowrap; }
+  nav a:hover { color: var(--walnut); }
+  .hdr-right { display: flex; align-items: center; gap: 16px; }
+  .hdr-phone { font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .btn-pine {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; background: var(--pine); color: #FBF8F3;
+    font-size: 13px; font-weight: 500; border-radius: 3px; white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-pine:hover { background: #314C43; }
+  .btn-terra {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; background: var(--terra); color: #fff;
+    font-size: 13px; font-weight: 500; border-radius: 3px; white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-terra:hover { background: #B54420; }
+  .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border: 1px solid var(--walnut); color: var(--walnut);
+    font-size: 13px; font-weight: 500; border-radius: 3px; white-space: nowrap;
+  }
+
+  /* 3-Band Interior Showcase Hero (First Chair + Ticket Rolls) */
+  .hero-wrap {
+    max-width: 1400px; margin: 0 auto; padding: 36px 36px 56px;
+    display: grid; grid-template-columns: 200px 1.02fr 0.98fr; gap: 28px; align-items: stretch;
+  }
+  .spec-rail {
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-right: 1px solid var(--line); padding-right: 22px;
+  }
+  .ticket {
+    background: var(--paper); border: 1px solid var(--line); padding: 14px 14px 15px;
+    border-top: 3px solid var(--terra); margin-bottom: 12px;
+  }
+  .ticket:nth-child(2) { border-top-color: var(--pine); }
+  .ticket:nth-child(3) { border-top-color: var(--walnut); }
+  .ticket-k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; }
+  .ticket-v { font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .rail-foot { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .rail-foot strong { display: block; color: var(--walnut); margin-bottom: 3px; }
+
+  .hero-frame {
+    position: relative; overflow: hidden; border-radius: 4px;
+    background: #DDD5CA; min-height: 580px;
+  }
+  .hero-frame img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    transition: opacity .32s ease;
+  }
+  .hero-copy {
+    display: flex; flex-direction: column; justify-content: space-between; padding: 8px 0 6px 8px;
+  }
+  .loc-line {
+    font-size: 12px; color: var(--terra); text-transform: uppercase; letter-spacing: 0.08em;
+    font-weight: 500; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: var(--font-serif); font-size: clamp(38px, 4.1vw, 58px);
+    line-height: 1.02; font-weight: 500; margin-bottom: 18px;
+  }
+  h1 em { font-style: italic; color: var(--pine); }
+  .hero-text {
+    font-size: 15px; line-height: 1.65; color: var(--muted); margin-bottom: 26px; max-width: 480px;
+  }
+  .cat-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+  .cat-btn {
+    text-align: left; padding: 15px 18px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: 3px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    transition: border-color .2s, background .2s;
+  }
+  .cat-btn:hover { border-color: var(--pine); }
+  .cat-btn.active { background: var(--pine); color: #FBF8F3; border-color: var(--pine); }
+  .cat-btn strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+  .cat-btn span { font-size: 12px; color: var(--muted); }
+  .cat-btn.active span { color: rgba(251,248,243,0.76); }
+  .cat-tag { font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--terra); }
+  .cat-btn.active .cat-tag { color: #F3C4A9; }
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Sections */
+  section { padding: 84px 36px; border-top: 1px solid var(--line); }
+  .wrap { max-width: 1328px; margin: 0 auto; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+  .sec-k { font-size: 12px; color: var(--terra); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; margin-bottom: 8px; }
+  h2 { font-family: var(--font-serif); font-size: clamp(32px, 3.3vw, 48px); line-height: 1.05; font-weight: 500; }
+  .sec-sub { font-size: 15px; color: var(--muted); max-width: 440px; line-height: 1.6; }
+
+  /* Apple Cards Carousel-inspired Project Strip */
+  .cards-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .proj-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .25s ease;
+  }
+  .proj-card:hover { transform: translateY(-4px); }
+  .proj-img { width: 100%; height: 320px; object-fit: cover; }
+  .proj-body { padding: 18px 20px 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .proj-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--terra); }
+  .proj-title { font-family: var(--font-serif); font-size: 25px; line-height: 1.1; font-weight: 600; margin-top: 4px; }
+  .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* Prices & Configurator */
+  .prices-wrap { display: grid; grid-template-columns: 1fr 370px; gap: 28px; align-items: start; }
+  .srv-group { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .srv-row {
+    width: 100%; text-align: left;
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; align-items: center;
+    padding: 20px 22px; border-bottom: 1px solid var(--line);
+    transition: background .2s;
+  }
+  .srv-row:last-child { border-bottom: none; }
+  .srv-row:hover { background: #F2ECE2; }
+  .srv-row.selected { background: rgba(38, 59, 52, 0.08); }
+  .srv-dot {
+    width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--pine);
+    display: grid; place-items: center; font-size: 11px; color: transparent;
+  }
+  .srv-row.selected .srv-dot { background: var(--pine); color: #fff; }
+  .srv-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .srv-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .srv-price { font-size: 15px; font-weight: 600; color: var(--pine); white-space: nowrap; }
+
+  .order-card {
+    position: sticky; top: 88px;
+    background: var(--pine); color: #FBF8F3; border-radius: 4px; padding: 26px;
+  }
+  .order-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #F3C4A9; margin-bottom: 12px; }
+  .order-list { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #DCE5E1; margin-bottom: 18px; min-height: 54px; }
+  .order-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid rgba(251,248,243,0.18); border-bottom: 1px solid rgba(251,248,243,0.18);
+    margin-bottom: 18px;
+  }
+  .order-total strong { font-family: var(--font-serif); font-size: 32px; font-weight: 500; }
+  .order-card .btn-terra { width: 100%; }
+
+  /* Reviews */
+  .rev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .rev-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+    padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .rev-card p { font-size: 14px; line-height: 1.65; color: #362E28; }
+  .rev-foot { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+  .rev-foot strong { color: var(--walnut); font-weight: 600; }
+
+  /* Footer */
+  footer { padding: 56px 36px 36px; background: var(--walnut); color: #F6F1EA; }
+  .foot-grid { max-width: 1328px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; padding-bottom: 32px; border-bottom: 1px solid rgba(246,241,234,0.14); }
+  .foot-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #E8A689; margin-bottom: 10px; }
+  .foot-t { font-size: 14px; line-height: 1.65; color: #DCD4CA; }
+  .foot-bot { max-width: 1328px; margin: 20px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #9E948A; }
+
+  /* Modal */
+  .modal-bg { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 20px; background: rgba(34,27,22,0.72); }
+  .modal-bg.open { display: grid; }
+  .modal { width: 100%; max-width: 450px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 26px; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-top h3 { font-family: var(--font-serif); font-size: 28px; }
+  .modal-close { width: 32px; height: 32px; border: 1px solid var(--line); font-size: 18px; }
+  .modal-note { background: var(--clay); padding: 12px 14px; font-size: 13px; line-height: 1.55; margin-bottom: 14px; border-left: 3px solid var(--pine); }
+  .fld { margin-bottom: 12px; }
+  .fld label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .fld input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+  @media (max-width: 1120px) {
+    .hero-wrap { grid-template-columns: 1fr; padding: 24px 20px 44px; }
+    .spec-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-right: none; padding-right: 0; order: 3; }
+    .rail-foot { display: none; }
+    .hero-frame { min-height: 420px; order: 2; }
+    .hero-copy { order: 1; padding: 0; }
+    .cards-strip { grid-template-columns: repeat(2, 1fr); }
+    .prices-wrap, .foot-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    header { padding: 0 14px; height: 58px; }
+    nav, .hdr-phone, .brand-sub { display: none; }
+    .brand-title { font-size: 22px; }
+    .btn-pine { padding: 8px 12px; font-size: 12px; }
+    .spec-rail, .cards-strip, .rev-grid { grid-template-columns: 1fr; }
+    section { padding: 54px 16px; }
+    footer { padding: 44px 16px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="2" y="3" width="9" height="18" stroke="#263B34" stroke-width="1.6"/>
+      <rect x="13" y="3" width="9" height="10" fill="#C9522B"/>
+      <rect x="13" y="15" width="9" height="6" stroke="#263B34" stroke-width="1.6"/>
+    </svg>
+    <div>
+      <div class="brand-title">Маруся</div>
+      <div class="brand-sub">Дом кухни · Пермь</div>
+    </div>
+  </a>
+  <nav>
+    <a href="#gallery">Реализованные проекты</a>
+    <a href="#prices">Ориентиры и расчёт</a>
+    <a href="#reviews">Отзывы 4.8</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="hdr-phone" href="tel:+73422011296">+7 (342) 201-12-96</a>
+    <button class="btn-pine" data-open-booking>Запись на проект</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero-wrap">
+    <aside class="spec-rail" aria-label="Материалы салона">
+      <div>
+        <div class="ticket">
+          <div class="ticket-k">Корпус</div>
+          <div class="ticket-v">ЛДСП Egger и Lamarty 16 мм</div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-k">Фасады</div>
+          <div class="ticket-v">Итальянские плиты CLEAF и матовая эмаль</div>
+        </div>
+        <div class="ticket">
+          <div class="ticket-k">Дизайнер</div>
+          <div class="ticket-v">Юлия ведёт проект от чертежа до сборки</div>
+        </div>
+      </div>
+      <div class="rail-foot">
+        <strong>Салон на Калинина, 50</strong>
+        Пн–Пт 11:00–20:00<br>Сб–Вс 11:00–18:00
+      </div>
+    </aside>
+
+    <div class="hero-frame">
+      <img id="mrPhoto" src="assets/photo_6.jpg" alt="Угловая изумрудная кухня салона Маруся в Перми">
+    </div>
+
+    <div class="hero-copy">
+      <div>
+        <div class="loc-line">ПЕРМЬ · УЛ. КАЛИНИНА, 50 · РЕЙТИНГ 4.8</div>
+        <h1>Кухни и шкафы, которые <em>точно</em> встают в ваши стены</h1>
+        <p class="hero-text">
+          Продумываем хранение даже для небольших помещений: честно подсказываем, что удобно в быту,
+          подбираем фасады в салоне и собираем мебель аккуратно до миллиметра.
+        </p>
+
+        <div class="cat-stack">
+          <button class="cat-btn active" data-mr-cat="0">
+            <div>
+              <strong>Кухни по индивидуальным размерам</strong>
+              <span>Угловые, прямые и до потолка со встроенной техникой</span>
+            </div>
+            <span class="cat-tag">Lamarty / CLEAF</span>
+          </button>
+          <button class="cat-btn" data-mr-cat="1">
+            <div>
+              <strong>Встроенные шкафы и спальни</strong>
+              <span>ЛДСП Egger фарфор белый, фасады CLEAF Milk</span>
+            </div>
+            <span class="cat-tag">пример 177 000 ₽</span>
+          </button>
+          <button class="cat-btn" data-mr-cat="2">
+            <div>
+              <strong>ТВ-зоны, гостиные и рабочие столы</strong>
+              <span>Единый стиль с кухней, скрытая подсветка и шпон</span>
+            </div>
+            <span class="cat-tag">комплекс в дом</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <button class="btn-terra" data-open-booking>Рассчитать проект в Telegram</button>
+        <a class="btn-outline" href="#gallery">Смотреть готовые объекты</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">01 · Реальные объекты в Перми</div>
+          <h2>Живые интерьеры после монтажа</h2>
+        </div>
+        <p class="sec-sub">Показываем реальные квартиры наших заказчиков, а не журнальные 3D-рендеры.</p>
+      </div>
+
+      <div class="cards-strip">
+        <article class="proj-card">
+          <img class="proj-img" src="assets/photo_6.jpg" alt="Изумрудная угловая кухня со встроенным духовым шкафом">
+          <div class="proj-body">
+            <div>
+              <div class="proj-k">Кухня до потолка</div>
+              <div class="proj-title">Глубокий хвойный фасад и мрамор</div>
+            </div>
+            <p class="proj-desc">Пенал со встроенной СВЧ и духовкой, максимум рабочей поверхности и фурнитура без лишнего шума.</p>
+          </div>
+        </article>
+        <article class="proj-card">
+          <img class="proj-img" src="assets/photo_4.jpg" alt="Встроенный белый шкаф в спальне">
+          <div class="proj-body">
+            <div>
+              <div class="proj-k">Шкафы · Egger & CLEAF</div>
+              <div class="proj-title">Встроенное хранение без зазоров</div>
+            </div>
+            <p class="proj-desc">Корпус Egger Фарфор белый и тактильные фасады CLEAF S011 Milk с аккуратными врезными ручками.</p>
+          </div>
+        </article>
+        <article class="proj-card">
+          <img class="proj-img" src="assets/photo_10.jpg" alt="ТВ-зона с тёплой подсветкой и деревом">
+          <div class="proj-body">
+            <div>
+              <div class="proj-k">Гостиная</div>
+              <div class="proj-title">ТВ-зона с тёплой контурной подсветкой</div>
+            </div>
+            <p class="proj-desc">Подвесная тумба, декоративные панели под дерево и каменная вставка в едином проекте квартиры.</p>
+          </div>
+        </article>
+        <article class="proj-card">
+          <img class="proj-img" src="assets/photo_8.jpg" alt="Дизайнер и заказчица на новой кухне Маруся">
+          <div class="proj-body">
+            <div>
+              <div class="proj-k">Личное сопровождение</div>
+              <div class="proj-title">Сдаём готовую кухню лично</div>
+            </div>
+            <p class="proj-desc">Проверяем каждый фасад, зазор и доводчик на адресе — клиенты возвращаются к нам за второй комнатой.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">02 · Прозрачные ориентиры</div>
+          <h2>Прикиньте состав мебели для расчёта</h2>
+        </div>
+        <p class="sec-sub">Отметьте нужные зоны — отправим заявку дизайнеру салона на Калинина, 50 с готовым списком пожеланий.</p>
+      </div>
+
+      <div class="prices-wrap">
+        <div class="srv-group">
+          <button class="srv-row selected" data-service-row data-title="Замер и дизайн-проект кухни" data-price="0">
+            <span class="srv-dot">✓</span>
+            <div>
+              <div class="srv-name">Встреча в салоне на Калинина, 50 и подбор материалов</div>
+              <div class="srv-desc">Сравниваем декоры Egger, Lamarty, CLEAF и собираем эргономичный чертёж под ваши размеры</div>
+            </div>
+            <div class="srv-price">Бесплатно</div>
+          </button>
+          <button class="srv-row selected" data-service-row data-title="Шкаф в гостиную / спальню (Egger + CLEAF)" data-price="177000">
+            <span class="srv-dot">✓</span>
+            <div>
+              <div class="srv-name">Шкаф в гостиную или спальню (пример готового проекта)</div>
+              <div class="srv-desc">Корпус ЛДСП Egger Фарфор белый, фасады CLEAF S011 Milk, сборка под ключ</div>
+            </div>
+            <div class="srv-price">от 177 000 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Кухня по индивидуальным размерам (Lamarty / Орех)" data-price="540000">
+            <span class="srv-dot">✓</span>
+            <div>
+              <div class="srv-name">Кухня под ключ (пример крупного углового проекта)</div>
+              <div class="srv-desc">Корпус ЛДСП Lamarty 16 мм «Тэффи» / Орех Неаполь, встроенная техника и монтаж</div>
+            </div>
+            <div class="srv-price">пример 540 000 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="ТВ-зона и рабочее место" data-price="95000">
+            <span class="srv-dot">✓</span>
+            <div>
+              <div class="srv-name">ТВ-зона, подвесная тумба и компьютерный стол</div>
+              <div class="srv-desc">Изготовим в тех же декорах, что и основная кухня, за один выезд монтажников</div>
+            </div>
+            <div class="srv-price">от 95 000 ₽</div>
+          </button>
+        </div>
+
+        <aside class="order-card">
+          <div class="order-k">Ваш запрос дизайнеру</div>
+          <div id="mrList" class="order-list"></div>
+          <div class="order-total">
+            <span>Ориентир</span>
+            <strong id="mrTotal">177 000 ₽</strong>
+          </div>
+          <p style="font-size:12px;color:#C2D2CC;line-height:1.55;margin-bottom:18px;">
+            Пришлите примерные размеры стен или план БТИ в Telegram — посчитаем 2–3 варианта комплектации под ваш бюджет.
+          </p>
+          <button class="btn-terra" data-open-booking>Написать в салон в Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">03 · Яндекс Карты · 4.8 (40 отзывов)</div>
+          <h2>Нас рекомендуют после первого ремонта</h2>
+        </div>
+        <p class="sec-sub">Реальные отзывы заказчиков из Перми о проектировании и сборке.</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <p>«Заказываем мебель в салоне кухни «Маруся» не первый раз и всегда довольны уровнем обслуживания. Особую благодарность хочется выразить талантливому дизайнеру Юлии за креативность и индивидуальный подход.»</p>
+          <div class="rev-foot"><strong>Евгения Кузнецова</strong><span>Повторный заказ · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Обратились в салон «Маруся» для заказа кухни, ТВ-зоны и компьютерного стола. Остались очень довольны результатом! Отдельно хочется отметить высокое качество самой мебели и аккуратную сборку — всё сделано идеально.»</p>
+          <div class="rev-foot"><strong>Арсений Пьянков</strong><span>Комплексный проект · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Свою кухню заказали в салоне на ул. Калинина, 50. Я уже знала, какую кухню хочу, но придумать дизайн мало — нужно понимать, что можно, а что нельзя. Благодаря большому опыту команды всё получилось безупречно.»</p>
+          <div class="rev-foot"><strong>Людмила Оборина</strong><span>Кухня на заказ · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Задача стояла непростая — укомплектовать небольшое помещение всем необходимым. Проделала огромную работу по выбору салона и не пожалела, что остановилась на «Марусе».»</p>
+          <div class="rev-foot"><strong>Ирина Саитова</strong><span>Малогабаритная кухня · 5.0</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-k">Дом кухни Маруся</div>
+      <p class="foot-t">Кухни, шкафы, гостиные и корпусная мебель по индивидуальным размерам в Перми.</p>
+    </div>
+    <div>
+      <div class="foot-k">Шоу-рум и режим работы</div>
+      <p class="foot-t">Пермь, улица Калинина, 50<br>Пн–Пт 11:00–20:00 · Сб–Вс 11:00–18:00</p>
+    </div>
+    <div>
+      <div class="foot-k">Контакты</div>
+      <p class="foot-t"><a href="tel:+73422011296">+7 (342) 201-12-96</a><br><a href="https://t.me/marusia_kalinina50" target="_blank" rel="noopener">Telegram: Кухни Маруся Калинина</a></p>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>Салон «Маруся» · Пермь, ул. Калинина, 50</span>
+    <span>Изготовление и сборка под ключ</span>
+  </div>
+</footer>
+
+<div class="modal-bg" id="bookingModal" role="dialog" aria-modal="true" aria-label="Запись на проект в Дом кухни Маруся">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Расчёт и замер</h3>
+      <button class="modal-close" data-close-booking aria-label="Закрыть">×</button>
+    </div>
+    <div id="mrModalNote" class="modal-note"></div>
+    <div class="fld">
+      <label for="mrSize">Примерная длина стены или формат (по желанию)</label>
+      <input id="mrSize" type="text" placeholder="Например, угловая 2.4 × 1.8 м">
+    </div>
+    <div class="fld">
+      <label for="mrName">Ваше имя</label>
+      <input id="mrName" type="text" placeholder="Как к вам обращаться">
+    </div>
+    <div class="modal-actions">
+      <a id="mrTg" class="btn-terra" href="https://t.me/marusia_kalinina50" target="_blank" rel="noopener">Отправить в Telegram салона</a>
+      <a class="btn-outline" href="tel:+73422011296">Позвонить +7 (342) 201-12-96</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cats = ['assets/photo_6.jpg', 'assets/photo_4.jpg', 'assets/photo_10.jpg'];
+  document.querySelectorAll('[data-mr-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-mr-cat]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('mrPhoto').src = cats[Number(btn.dataset.mrCat)] || cats[0];
+    });
+  });
+
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const mrList = document.getElementById('mrList');
+  const mrTotal = document.getElementById('mrTotal');
+  const mrModalNote = document.getElementById('mrModalNote');
+  const mrTg = document.getElementById('mrTg');
+  const mrSize = document.getElementById('mrSize');
+  const mrName = document.getElementById('mrName');
+
+  function update() {
+    let sum = 0;
+    const items = [];
+    rows.forEach(r => {
+      if (r.classList.contains('selected')) {
+        sum += Number(r.dataset.price || 0);
+        items.push(r.dataset.title);
+      }
+    });
+    mrList.innerHTML = items.length
+      ? items.map(x => `<div>• ${x}</div>`).join('')
+      : '<div style="color:#A6BEB5">Отметьте интересующие позиции</div>';
+    mrTotal.textContent = sum ? 'от ' + sum.toLocaleString('ru-RU') + ' ₽' : 'Индивидуально';
+    mrModalNote.textContent = items.length
+      ? `Запрос: ${items.join(' + ')}`
+      : 'Бесплатная консультация и расчёт по вашим размерам';
+    const msg = `Здравствуйте! Хочу рассчитать мебель в салоне «Маруся» (Калинина, 50): ${items.join(', ') || 'кухня на заказ'}.${mrSize.value ? ' Размеры: ' + mrSize.value + '.' : ''}${mrName.value ? ' Имя: ' + mrName.value + '.' : ''}`;
+    mrTg.href = 'https://t.me/marusia_kalinina50?text=' + encodeURIComponent(msg);
+  }
+  rows.forEach(r => r.addEventListener('click', () => { r.classList.toggle('selected'); update(); }));
+  mrSize.addEventListener('input', update);
+  mrName.addEventListener('input', update);
+  update();
+
+  const modal = document.getElementById('bookingModal');
+  document.querySelectorAll('[data-open-booking]').forEach(b => b.addEventListener('click', () => { update(); modal.classList.add('open'); }));
+  document.querySelectorAll('[data-close-booking]').forEach(b => b.addEventListener('click', () => modal.classList.remove('open')));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+</script>
+</body>
+</html>

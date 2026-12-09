@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Артиум Дентал — Стоматологическая клиника в Уфе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --alabaster: #F4F5F3;
+    --paper: #FFFFFF;
+    --indigo: #1D2B42;
+    --indigo-deep: #152033;
+    --sage: #496B5E;
+    --cognac: #9E5C36;
+    --ink: #192230;
+    --muted: #5C6674;
+    --line: rgba(25, 34, 48, 0.12);
+    --line-light: rgba(255, 255, 255, 0.14);
+    --font-serif: 'Literata', Georgia, serif;
+    --font-sans: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--alabaster); color: var(--ink); font-family: var(--font-sans); }
+  body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    height: 66px; padding: 0 36px;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+  .brand-word { font-family: var(--font-serif); font-size: 19px; font-weight: 600; color: var(--indigo); letter-spacing: -0.01em; }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a { font-size: 13px; color: var(--muted); transition: color .2s; white-space: nowrap; }
+  nav a:hover { color: var(--indigo); }
+  .hdr-right { display: flex; align-items: center; gap: 16px; }
+  .hdr-phone { font-size: 13px; font-weight: 500; color: var(--indigo); white-space: nowrap; }
+  .btn-indigo {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; background: var(--indigo); color: #fff;
+    font-size: 13px; font-weight: 500; border-radius: 4px; white-space: nowrap;
+    transition: background .2s;
+  }
+  .btn-indigo:hover { background: #293C5C; }
+  .btn-sage {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; background: var(--sage); color: #fff;
+    font-size: 13px; font-weight: 500; border-radius: 4px; white-space: nowrap;
+  }
+  .btn-sage:hover { background: #3D5B4F; }
+  .btn-line-light {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border: 1px solid rgba(255,255,255,0.3); color: #fff;
+    font-size: 13px; font-weight: 500; border-radius: 4px; white-space: nowrap;
+  }
+
+  /* Contrasting Indigo Left / Light Step-Up Right Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.08fr 0.92fr;
+    min-height: calc(100vh - 66px);
+    background: var(--alabaster);
+  }
+  .hero-indigo {
+    background: var(--indigo); color: #F4F6F9;
+    padding: 52px 48px 46px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .mountain-svg {
+    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 110px;
+    opacity: 0.24; pointer-events: none;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    font-size: 12px; color: #B4C2D6; letter-spacing: 0.04em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: var(--font-serif); font-size: clamp(32px, 3.6vw, 50px);
+    line-height: 1.1; font-weight: 500; margin-bottom: 18px;
+  }
+  h1 em { font-style: italic; color: #C5D8D0; }
+  .hero-desc { font-size: 15px; line-height: 1.65; color: #C9D3E1; max-width: 520px; margin-bottom: 28px; }
+  .dir-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; z-index: 2;
+    margin-bottom: 28px;
+  }
+  .dir-btn {
+    text-align: left; padding: 15px 16px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-light);
+    transition: background .2s, border-color .2s;
+  }
+  .dir-btn:hover { background: rgba(255, 255, 255, 0.09); }
+  .dir-btn.active { background: var(--sage); border-color: #77A090; }
+  .dir-btn strong { display: block; font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .dir-btn span { font-size: 12px; color: #C2CEDF; }
+  .dir-btn.active span { color: #ECF4F0; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 2; }
+
+  .hero-right {
+    padding: 32px 36px 32px 32px;
+    display: grid; grid-template-rows: 1fr auto; gap: 18px;
+  }
+  .hero-photo-card {
+    border-radius: 6px; overflow: hidden; border: 1px solid var(--line);
+    background: var(--paper); min-height: 440px; position: relative;
+  }
+  .hero-photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  .hero-fact-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .fact-cell {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px;
+  }
+  .fact-cell strong { display: block; font-family: var(--font-serif); font-size: 20px; color: var(--indigo); margin-bottom: 3px; }
+  .fact-cell span { font-size: 12px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 86px 36px; border-top: 1px solid var(--line); }
+  .wrap { max-width: 1344px; margin: 0 auto; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+  .sec-tag { font-size: 12px; color: var(--sage); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 8px; }
+  h2 { font-family: var(--font-serif); font-size: clamp(28px, 3vw, 42px); line-height: 1.12; font-weight: 500; color: var(--indigo); }
+  .sec-sub { font-size: 15px; color: var(--muted); max-width: 450px; line-height: 1.6; }
+
+  /* Aceternity Sticky Scroll Reveal for clinical journey */
+  .sticky-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 36px; align-items: start; }
+  .step-cards { display: flex; flex-direction: column; gap: 16px; }
+  .step-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 24px 26px;
+    border-left: 3px solid transparent; transition: border-color .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .step-card.active, .step-card:hover { border-left-color: var(--sage); box-shadow: 0 10px 28px rgba(29,43,66,0.06); }
+  .step-num { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cognac); margin-bottom: 6px; }
+  .step-card h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 500; color: var(--indigo); margin-bottom: 8px; }
+  .step-card p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .sticky-visual {
+    position: sticky; top: 88px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  }
+  .sticky-visual img { width: 100%; height: 470px; object-fit: cover; object-position: center 25%; }
+  .sticky-cap {
+    padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);
+  }
+  .sticky-cap strong { color: var(--indigo); font-weight: 600; }
+
+  /* Prices */
+  .prices-layout { display: grid; grid-template-columns: 1fr 370px; gap: 28px; align-items: start; }
+  .price-box { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .srv-row {
+    width: 100%; text-align: left;
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 14px; align-items: center;
+    padding: 18px 22px; border-bottom: 1px solid var(--line); transition: background .18s;
+  }
+  .srv-row:last-child { border-bottom: none; }
+  .srv-row:hover { background: #F7F8F7; }
+  .srv-row.selected { background: rgba(73, 107, 94, 0.09); }
+  .srv-chk {
+    width: 20px; height: 20px; border-radius: 4px; border: 1.5px solid var(--indigo);
+    display: grid; place-items: center; font-size: 12px; color: transparent;
+  }
+  .srv-row.selected .srv-chk { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .srv-title { font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .srv-sub { font-size: 13px; color: var(--muted); }
+  .srv-price { font-size: 15px; font-weight: 600; color: var(--indigo); white-space: nowrap; }
+
+  .plan-card {
+    position: sticky; top: 88px;
+    background: var(--indigo); color: #F4F6F9; border-radius: 6px; padding: 26px;
+  }
+  .plan-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #C5D8D0; margin-bottom: 12px; }
+  .plan-items { display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #D5DFEC; margin-bottom: 18px; min-height: 54px; }
+  .plan-sum {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);
+    margin-bottom: 18px;
+  }
+  .plan-sum strong { font-family: var(--font-serif); font-size: 26px; }
+  .plan-card .btn-sage { width: 100%; }
+
+  /* Reviews */
+  .rev-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .rev-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .rev-card p { font-size: 14px; line-height: 1.65; color: #2D3746; }
+  .rev-foot { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+  .rev-foot strong { color: var(--indigo); font-weight: 600; }
+
+  /* Footer */
+  footer { background: var(--indigo-deep); color: #F4F6F9; padding: 56px 36px 36px; }
+  .foot-grid { max-width: 1344px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; padding-bottom: 30px; border-bottom: 1px solid var(--line-light); }
+  .foot-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #C5D8D0; margin-bottom: 10px; }
+  .foot-p { font-size: 14px; line-height: 1.65; color: #CFD8E5; }
+  .foot-bot { max-width: 1344px; margin: 20px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #91A0B5; }
+
+  /* Modal */
+  .modal-bg { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 20px; background: rgba(21,32,51,0.74); }
+  .modal-bg.open { display: grid; }
+  .modal { width: 100%; max-width: 450px; background: var(--paper); border-radius: 6px; padding: 26px; }
+  .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-top h3 { font-family: var(--font-serif); font-size: 24px; color: var(--indigo); }
+  .modal-x { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 4px; font-size: 18px; }
+  .modal-note { background: var(--alabaster); border-left: 3px solid var(--sage); padding: 12px 14px; font-size: 13px; line-height: 1.55; margin-bottom: 14px; }
+  .fld { margin-bottom: 12px; }
+  .fld label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .fld input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; font: inherit; font-size: 14px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+
+  @media (max-width: 1100px) {
+    .hero, .sticky-layout, .prices-layout, .foot-grid { grid-template-columns: 1fr; }
+    .hero-right { padding: 20px; }
+    .hero-photo-card { min-height: 340px; }
+  }
+  @media (max-width: 820px) {
+    header { padding: 0 14px; height: 58px; }
+    nav, .hdr-phone { display: none; }
+    .brand-word { font-size: 16px; }
+    .btn-indigo { padding: 8px 12px; font-size: 12px; }
+    .hero-indigo { padding: 28px 16px 32px; }
+    .dir-grid, .hero-fact-strip, .rev-grid { grid-template-columns: 1fr; }
+    section { padding: 54px 16px; }
+    footer { padding: 44px 16px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand">
+    <svg width="26" height="22" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+      <path d="M2 19L10 6L16 14L20 9L26 19H2Z" stroke="#1D2B42" stroke-width="1.7" fill="rgba(73,107,94,0.2)"/>
+    </svg>
+    <span class="brand-word">Артиум Дентал</span>
+  </a>
+  <nav>
+    <a href="#process">Подход и клиника</a>
+    <a href="#prices">Прайс и ортодонтия</a>
+    <a href="#reviews">Отзывы 5.0</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="hdr-phone" href="tel:+73472150867">+7 (347) 215-08-67</a>
+    <button class="btn-indigo" data-open-booking>Записаться на приём</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-indigo">
+      <svg class="mountain-svg" viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 110 L130 34 L250 86 L410 18 L570 78 L690 38 L800 110 Z" fill="#496B5E"/>
+        <path d="M0 110 L130 34 L250 86 L410 18 L570 78 L690 38 L800 110" stroke="#C5D8D0" stroke-width="1.5" fill="none"/>
+      </svg>
+
+      <div>
+        <div class="hero-meta">
+          <span>Уфа · Коммунистическая, 78</span>
+          <span>Яндекс Карты 5.0 · 182 отзыва</span>
+        </div>
+        <h1>Спокойная стоматология <em>под микроскопом</em> и точная ортодонтия</h1>
+        <p class="hero-desc">
+          Принимаем взрослых и детей без страха и спешки: исправляем прикус на элайнерах 3D Smile и StarSmile,
+          ставим брекеты Damon, бережно лечим каналы под увеличением и помогаем в день острой боли.
+        </p>
+
+        <div class="dir-grid">
+          <button class="dir-btn active" data-ad-dir="0">
+            <strong>Лечение под микроскопом</strong>
+            <span>Точная эндодонтия и спасение сложных зубов</span>
+          </button>
+          <button class="dir-btn" data-ad-dir="1">
+            <strong>Элайнеры 3D Smile & StarSmile</strong>
+            <span>Цифровой 3D Setup 32 900 ₽ · курс от 267 750 ₽</span>
+          </button>
+          <button class="dir-btn" data-ad-dir="2">
+            <strong>Брекеты Damon и ортодонтия</strong>
+            <span>Приём ортодонта 1 750 ₽ · системы от 63 000 ₽</span>
+          </button>
+          <button class="dir-btn" data-ad-dir="3">
+            <strong>Детский приём и хирургия</strong>
+            <span>Доктор Гульназира Алмасовна · бережное удаление</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <button class="btn-sage" data-open-booking>Записаться в Telegram</button>
+        <a class="btn-line-light" href="#prices">Посмотреть прайс</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-photo-card">
+        <img id="adHeroImg" src="assets/photo_8.jpg" alt="Врач Артиум Дентал работает под дентальным микроскопом">
+      </div>
+      <div class="hero-fact-strip">
+        <div class="fact-cell"><strong>5.0 / 182</strong><span>оценка на Яндекс Картах</span></div>
+        <div class="fact-cell"><strong>Пн–Пт до 21</strong><span>и суббота 10:00–16:00</span></div>
+        <div class="fact-cell"><strong>1 750 ₽</strong><span>первичный приём ортодонта</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">01 · Пространство и диагностика</div>
+          <h2>Сначала понятный план лечения, затем работа</h2>
+        </div>
+        <p class="sec-sub">Кликайте по этапам слева — показываем реальные кабинеты, оборудование и зону отдыха клиники на Коммунистической, 78.</p>
+      </div>
+
+      <div class="sticky-layout">
+        <div class="step-cards">
+          <div class="step-card active" data-ad-step="0">
+            <div class="step-num">01 · Диагностика и микроскоп</div>
+            <h3>Видим мелкие трещины и каналы на большом увеличении</h3>
+            <p>Работаем в четыре руки с ассистентом, подробно объясняем каждый шаг до начала лечения и бережём живые ткани зуба.</p>
+          </div>
+          <div class="step-card" data-ad-step="1">
+            <div class="step-num">02 · Цифровая ортодонтия 3D Setup</div>
+            <h3>Вы видите будущую улыбку до старта ношения элайнеров</h3>
+            <p>Моделируем перемещение каждого зуба в 3D Setup, подбираем элайнеры 3D Smile / StarSmile или самолигирующие брекеты Damon.</p>
+          </div>
+          <div class="step-card" data-ad-step="2">
+            <div class="step-num">03 · Атмосфера без больничного стресса</div>
+            <h3>Приветливая стойка и спокойная зона ожидания</h3>
+            <p>Встречаем чаем и кофе, не держим в очередях. При острой боли или спазме челюсти стараемся принять и помочь в день обращения.</p>
+          </div>
+          <div class="step-card" data-ad-step="3">
+            <div class="step-num">04 · Детская стоматология</div>
+            <h3>Дети приходят на повторный приём без слёз</h3>
+            <p>Стоматолог Гульназира Алмасовна находит контакт с ребятами с первого визита — родители отмечают чуткость и высокое качество лечения.</p>
+          </div>
+        </div>
+
+        <div class="sticky-visual">
+          <img id="adStepImg" src="assets/photo_8.jpg" alt="Кабинет Артиум Дентал с микроскопом">
+          <div class="sticky-cap">
+            <strong id="adStepTitle">Лечение в четыре руки под микроскопом</strong>
+            <span>Коммунистическая, 78</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">02 · Реальный прайс клиники</div>
+          <h2>Выберите направление для расчёта визита</h2>
+        </div>
+        <p class="sec-sub">Отметьте нужные позиции — передадим ваш запрос администратору в Telegram, чтобы подобрать удобное время.</p>
+      </div>
+
+      <div class="prices-layout">
+        <div class="price-box">
+          <button class="srv-row selected" data-service-row data-title="Первичный приём ортодонта" data-price="1750">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Первичный приём стоматолога-ортодонта</div>
+              <div class="srv-sub">Оценка прикуса, разбор снимков и предварительный план лечения</div>
+            </div>
+            <div class="srv-price">1 750 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Цифровое моделирование 3D Setup" data-price="32900">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">3D Setup — цифровое моделирование лечения</div>
+              <div class="srv-sub">Точный прогноз сроков и траектории выравнивания зубов</div>
+            </div>
+            <div class="srv-price">32 900 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Фиксация самолигирующих брекетов Damon (1 ряд)" data-price="63000">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Фиксация самолигирующих брекетов Damon (1 челюсть)</div>
+              <div class="srv-sub">Оригинальная металлическая система с мягкой адаптацией</div>
+            </div>
+            <div class="srv-price">63 000 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Брекет-система металлическая I степени" data-price="120750">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Металлическая брекет-система I степени сложности</div>
+              <div class="srv-sub">Также доступны II степень (141 750 ₽) и III степень (164 850 ₽)</div>
+            </div>
+            <div class="srv-price">120 750 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Элайнеры StarSmile (до 36 кап)" data-price="267750">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Элайнеры StarSmile (до 36 кап)</div>
+              <div class="srv-sub">Прозрачные съёмные капы для комфортного исправления прикуса</div>
+            </div>
+            <div class="srv-price">267 750 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Элайнеры 3D Smile (короткий / полный курс)" data-price="288750">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Элайнеры 3D Smile (короткий курс 288 750 ₽ / полный 320 250 ₽)</div>
+              <div class="srv-sub">Точное цифровое планирование для лёгких и сложных случаев</div>
+            </div>
+            <div class="srv-price">от 288 750 ₽</div>
+          </button>
+          <button class="srv-row" data-service-row data-title="Аппарат Дерихсвайлера (детская ортодонтия)" data-price="42000">
+            <span class="srv-chk">✓</span>
+            <div>
+              <div class="srv-title">Аппарат Дерихсвайлера</div>
+              <div class="srv-sub">Несъёмный ортодонтический аппарат для расширения верхнего ряда</div>
+            </div>
+            <div class="srv-price">42 000 ₽</div>
+          </button>
+        </div>
+
+        <aside class="plan-card">
+          <div class="plan-k">Ваш предварительный план</div>
+          <div id="adPlanItems" class="plan-items"></div>
+          <div class="plan-sum">
+            <span>Итого по выбору</span>
+            <strong id="adPlanTotal">1 750 ₽</strong>
+          </div>
+          <p style="font-size:12px;color:#B9C6D8;line-height:1.55;margin-bottom:18px;">
+            Напишите нам в Telegram — подскажем ближайшее окно к нужному врачу и условия поэтапной оплаты.
+          </p>
+          <button class="btn-sage" data-open-booking>Записаться через Telegram</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">03 · Яндекс Карты · 5.0 (182 отзыва)</div>
+          <h2>Что пишут пациенты Артиум Дентал</h2>
+        </div>
+        <p class="sec-sub">Живые отзывы пациентов из Уфы о лечении, детском приёме и скорости помощи.</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card">
+          <p>«Выражаю огромную благодарность стоматологу Гульназире Алмасовне! Очень трепетно относится к деткам — сын 9 лет в восторге, теперь не боится лечить зубы. Грамотное и сверхкачественное лечение.»</p>
+          <div class="rev-foot"><strong>Регина</strong><span>Детский приём · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Удаляла зубы мудрости — всё прошло быстро, безболезненно и максимально комфортно. Врач подробно объяснил все этапы, персонал очень внимательный и доброжелательный.»</p>
+          <div class="rev-foot"><strong>Виктория Гуркова</strong><span>Хирургия · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Обратилась с очень сильной болью в челюсти — меня сразу же в этот день приняли, всё объяснили и показали. Провели лечение и сделали капы, уже на следующий день стало намного лучше.»</p>
+          <div class="rev-foot"><strong>АЛИНУХА</strong><span>Помощь в день обращения · 5.0</span></div>
+        </article>
+        <article class="rev-card">
+          <p>«Прямо со входа клиника внушает расположение и доверие. Администраторы приветливые, очень чисто и уютно, всегда предложат чай или кофе.»</p>
+          <div class="rev-foot"><strong>Elena Khramova</strong><span>Яндекс Карты · 5.0</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-k">Артиум Дентал · Уфа</div>
+      <p class="foot-p">Стоматологическая клиника: микроскопная терапия, элайнеры 3D Smile и StarSmile, брекеты Damon, хирургия и детский приём.</p>
+    </div>
+    <div>
+      <div class="foot-k">Адрес и график</div>
+      <p class="foot-p">Уфа, Коммунистическая улица, 78<br>Пн–Пт 09:00–21:00 · Сб 10:00–16:00</p>
+    </div>
+    <div>
+      <div class="foot-k">Запись</div>
+      <p class="foot-p"><a href="tel:+73472150867">+7 (347) 215-08-67</a><br><a href="https://t.me/ArtiumDental" target="_blank" rel="noopener">Telegram: Артиум Дентал Клиник</a></p>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>Артиум Дентал · Уфа, Коммунистическая, 78</span>
+    <span>Имеются противопоказания, необходима консультация специалиста</span>
+  </div>
+</footer>
+
+<div class="modal-bg" id="bookingModal" role="dialog" aria-modal="true" aria-label="Запись в Артиум Дентал">
+  <div class="modal">
+    <div class="modal-top">
+      <h3>Запись на приём</h3>
+      <button class="modal-x" data-close-booking aria-label="Закрыть">×</button>
+    </div>
+    <div id="adModalNote" class="modal-note"></div>
+    <div class="fld">
+      <label for="adName">Ваше имя</label>
+      <input id="adName" type="text" placeholder="Как к вам обращаться">
+    </div>
+    <div class="fld">
+      <label for="adTime">Удобное время визита</label>
+      <input id="adTime" type="text" placeholder="Например, будни после 18:00 или суббота">
+    </div>
+    <div class="modal-actions">
+      <a id="adTg" class="btn-sage" href="https://t.me/ArtiumDental" target="_blank" rel="noopener">Написать в Telegram клиники</a>
+      <a class="btn-indigo" href="tel:+73472150867">Позвонить +7 (347) 215-08-67</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const heroDirs = ['assets/photo_8.jpg', 'assets/photo_2.jpg', 'assets/photo_4.jpg', 'assets/photo_5.jpg'];
+  document.querySelectorAll('[data-ad-dir]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-ad-dir]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('adHeroImg').src = heroDirs[Number(btn.dataset.adDir)] || heroDirs[0];
+    });
+  });
+
+  const steps = [
+    { img: 'assets/photo_8.jpg', title: 'Лечение в четыре руки под микроскопом' },
+    { img: 'assets/photo_2.jpg', title: 'Кабинет ортодонтии и планирования прикуса' },
+    { img: 'assets/photo_4.jpg', title: 'Спокойный приём и администраторы клиники' },
+    { img: 'assets/photo_5.jpg', title: 'Уютная зона отдыха для взрослых и детей' },
+  ];
+  document.querySelectorAll('[data-ad-step]').forEach(card => {
+    card.addEventListener('click', () => {
+      const s = steps[Number(card.dataset.adStep)];
+      if (!s) return;
+      document.querySelectorAll('[data-ad-step]').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      document.getElementById('adStepImg').src = s.img;
+      document.getElementById('adStepTitle').textContent = s.title;
+    });
+  });
+
+  const rows = [...document.querySelectorAll('[data-service-row]')];
+  const adPlanItems = document.getElementById('adPlanItems');
+  const adPlanTotal = document.getElementById('adPlanTotal');
+  const adModalNote = document.getElementById('adModalNote');
+  const adTg = document.getElementById('adTg');
+  const adName = document.getElementById('adName');
+  const adTime = document.getElementById('adTime');
+
+  function recalc() {
+    let sum = 0;
+    const picked = [];
+    rows.forEach(r => {
+      if (r.classList.contains('selected')) {
+        sum += Number(r.dataset.price || 0);
+        picked.push(r.dataset.title);
+      }
+    });
+    adPlanItems.innerHTML = picked.length
+      ? picked.map(x => `<div>• ${x}</div>`).join('')
+      : '<div style="color:#9EB0C7">Отметьте нужные позиции слева</div>';
+    adPlanTotal.textContent = sum ? sum.toLocaleString('ru-RU') + ' ₽' : 'По консультации';
+    adModalNote.textContent = picked.length
+      ? `Выбрано: ${picked.join(', ')} (${sum.toLocaleString('ru-RU')} ₽)`
+      : 'Консультация и осмотр в клинике Артиум Дентал';
+    const msg = `Здравствуйте! Хочу записаться в Артиум Дентал (Уфа): ${picked.join(', ') || 'консультация'}.${adTime.value ? ' Удобное время: ' + adTime.value + '.' : ''}${adName.value ? ' Имя: ' + adName.value + '.' : ''}`;
+    adTg.href = 'https://t.me/ArtiumDental?text=' + encodeURIComponent(msg);
+  }
+  rows.forEach(r => r.addEventListener('click', () => { r.classList.toggle('selected'); recalc(); }));
+  adName.addEventListener('input', recalc);
+  adTime.addEventListener('input', recalc);
+  recalc();
+
+  const modal = document.getElementById('bookingModal');
+  document.querySelectorAll('[data-open-booking]').forEach(b => b.addEventListener('click', () => { recalc(); modal.classList.add('open'); }));
+  document.querySelectorAll('[data-close-booking]').forEach(b => b.addEventListener('click', () => modal.classList.remove('open')));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+</script>
+</body>
+</html>
