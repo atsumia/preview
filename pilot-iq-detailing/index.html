@@ -1337,8 +1337,9 @@
           envMapIntensity: 1.65,
         });
 
-        // Main cylindrical body
+        // Main cylindrical body (rotated Math.PI so u=0.5 faces +Z camera directly)
         const body = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.76, 2.08, 72, 1, true), coatMat);
+        body.rotation.y = Math.PI;
         coatMesh.add(body);
 
         // Top & bottom beveled metal shoulders
