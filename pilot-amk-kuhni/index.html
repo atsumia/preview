@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АМК — Кухни и корпусная мебель на заказ в Нижнем Новгороде</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3efe8;
+      --bg-card: #faf7f2;
+      --ink: #191715;
+      --ink-dim: rgba(25, 23, 21, 0.62);
+      --line: rgba(25, 23, 21, 0.13);
+      --accent: #9c5a3c;
+      --dark: #141210;
+      --dark-ink: #f3efe8;
+      --dark-dim: rgba(243, 239, 232, 0.62);
+      --dark-line: rgba(243, 239, 232, 0.13);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Header */
+    .hdr {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: rgba(243, 239, 232, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(25, 23, 21, 0.08);
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .hdr.on-dark {
+      background: rgba(20, 18, 16, 0.8);
+      color: var(--dark-ink);
+      border-bottom-color: rgba(243, 239, 232, 0.1);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+    .brand-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.56;
+    }
+    .nav {
+      display: flex;
+      gap: 28px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .nav a { opacity: 0.72; white-space: nowrap; transition: opacity 0.2s ease; }
+    .nav a:hover { opacity: 1; }
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .hdr-phone {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      opacity: 0.78;
+      white-space: nowrap;
+    }
+    .btn-pill {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+    .btn-pill:hover { transform: translateY(-1px); background: var(--accent); color: #fff; }
+    .hdr.on-dark .btn-pill { background: var(--dark-ink); color: var(--dark); }
+    .hdr.on-dark .btn-pill:hover { background: var(--accent); color: #fff; }
+
+    /* Section 1: EXPANDING APERTURE HERO */
+    .hero {
+      padding: 112px 40px 56px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: end;
+      gap: 36px;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .hero-h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(46px, 6.4vw, 96px);
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 4px;
+    }
+    .hero-aside p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.56;
+      color: var(--ink-dim);
+    }
+    .hero-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-solid {
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.28s var(--ease), background 0.25s ease;
+    }
+    .btn-solid:hover { transform: translateY(-2px); background: var(--accent); color: #fff; }
+    .btn-outline {
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .btn-outline:hover { border-color: var(--ink); background: rgba(25,23,21,0.04); }
+
+    /* Architectural expanding portal */
+    .aperture-wrap {
+      margin-top: 34px;
+      position: relative;
+    }
+    .aperture-frame {
+      position: relative;
+      width: 100%;
+      height: 74vh;
+      min-height: 440px;
+      max-height: 760px;
+      overflow: hidden;
+      border-radius: 26px;
+      clip-path: inset(0% 10% 0% 10% round 28px);
+      will-change: clip-path;
+      background: #23201d;
+    }
+    .aperture-frame img {
+      width: 100%;
+      height: 112%;
+      object-fit: cover;
+      transform: scale(1.1);
+      will-change: transform;
+    }
+    .aperture-bar {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section 2: DARK 3D ARCHITECTURAL MATERIAL ATELIER */
+    .atelier {
+      background: var(--dark);
+      color: var(--dark-ink);
+      padding: 112px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 490px) 1fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .sec-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(36px, 4.6vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      margin: 0 0 28px;
+    }
+    .sec-h2 em { font-style: italic; color: #d19474; }
+    .mat-list {
+      border-top: 1px solid var(--dark-line);
+    }
+    .mat-btn {
+      width: 100%;
+      text-align: left;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--dark-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      opacity: 0.45;
+      transition: opacity 0.3s ease, padding-left 0.35s var(--ease);
+    }
+    .mat-btn:hover { opacity: 0.82; }
+    .mat-btn.active { opacity: 1; padding-left: 14px; }
+    .mat-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(24px, 2.3vw, 32px);
+      font-weight: 600;
+      line-height: 1.05;
+    }
+    .mat-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--dark-dim);
+      white-space: nowrap;
+    }
+    .mat-btn.active .mat-code { color: #d19474; }
+
+    .mat-note {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--dark-line);
+    }
+    .mat-thumb {
+      width: 96px;
+      height: 76px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #222;
+    }
+    .mat-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .mat-note p {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: rgba(243,239,232,0.82);
+    }
+    .mat-note span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #d19474;
+    }
+
+    .atelier-stage {
+      position: relative;
+      height: 540px;
+      border-radius: 24px;
+      background: radial-gradient(65% 65% at 50% 48%, rgba(188, 128, 92, 0.16) 0%, rgba(20, 18, 16, 0.96) 76%);
+      border: 1px solid var(--dark-line);
+      overflow: hidden;
+    }
+    #slab-3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .stage-label {
+      position: absolute;
+      left: 22px;
+      bottom: 20px;
+      right: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark-dim);
+      pointer-events: none;
+    }
+
+    /* Section 3: LIVE ARCHITECTURAL CONFIGURATOR + SVG BLUEPRINT */
+    .config-sec {
+      padding: 112px 40px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 52px;
+      align-items: center;
+    }
+    .seg-bar {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      margin-bottom: 28px;
+    }
+    .seg-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      transition: background 0.25s ease, color 0.25s ease;
+      white-space: nowrap;
+    }
+    .seg-btn.active { background: var(--ink); color: var(--bg); }
+
+    .range-block {
+      margin-bottom: 30px;
+    }
+    .range-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .range-head span { font-size: 14px; color: var(--ink-dim); }
+    .range-head strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .tier-btn {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      text-align: left;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .tier-btn strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+    .tier-btn span { font-size: 12.5px; color: var(--ink-dim); }
+    .tier-btn.active {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .tier-btn.active span { color: rgba(243,239,232,0.7); }
+
+    .estimate-box {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .estimate-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+    }
+    .estimate-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 4.6vw, 62px);
+      font-weight: 700;
+      line-height: 0.95;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .estimate-meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+
+    /* Interactive SVG Blueprint card */
+    .blueprint-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      position: relative;
+    }
+    .bp-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+    .bp-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background:
+        linear-gradient(to right, rgba(25,23,21,0.04) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(to bottom, rgba(25,23,21,0.04) 1px, transparent 1px) 0 0 / 24px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(25,23,21,0.08);
+    }
+    .bp-legend {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-dim);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Section 4: HORIZONTAL SCROLL-PINNED GALLERY */
+    .reel-section {
+      position: relative;
+      background: #ebe5dc;
+      padding: 88px 0 96px;
+      overflow: hidden;
+    }
+    .reel-head {
+      padding: 0 40px 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .reel-track {
+      display: flex;
+      gap: 24px;
+      padding: 0 40px;
+      width: max-content;
+      will-change: transform;
+    }
+    .proj-card {
+      width: min(520px, 78vw);
+      flex-shrink: 0;
+      text-align: left;
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+    .proj-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 56px rgba(25, 23, 21, 0.12);
+    }
+    .proj-img {
+      aspect-ratio: 16 / 10.5;
+      overflow: hidden;
+      background: #23201d;
+    }
+    .proj-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .proj-card:hover .proj-img img { transform: scale(1.05); }
+    .proj-info {
+      padding: 20px 22px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .proj-info h3 {
+      margin: 0 0 5px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+    .proj-info p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-dim);
+    }
+    .proj-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+
+    /* Reviews */
+    .reviews-sec {
+      padding: 92px 40px;
+      background: var(--bg);
+    }
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 36px;
+    }
+    .rev-item {
+      padding: 28px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .rev-item p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(25,23,21,0.82);
+    }
+    .rev-name { font-weight: 700; font-size: 13.5px; }
+
+    /* Monumental Dark Footer */
+    .footer {
+      background: var(--dark);
+      color: var(--dark-ink);
+      padding: 86px 40px 26px;
+      overflow: hidden;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .footer-top h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 3.6vw, 50px);
+      font-weight: 600;
+      line-height: 1.02;
+      margin: 0 0 18px;
+    }
+    .footer-col h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dark-dim);
+      margin: 0 0 12px;
+    }
+    .footer-col p, .footer-col a {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: rgba(243,239,232,0.86);
+    }
+    .footer-col a:hover { color: #d19474; }
+    .footer-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(56px, 14vw, 224px);
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      text-align: center;
+      margin: 34px 0 14px;
+      color: rgba(243, 239, 232, 0.9);
+      user-select: none;
+    }
+    .footer-bot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--dark-dim);
+    }
+
+    /* Blur Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(20, 18, 16, 0.48);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease);
+    }
+    .modal-bg.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(250, 247, 242, 0.96);
+      color: var(--ink);
+      border-radius: 24px;
+      border: 1px solid rgba(25,23,21,0.12);
+      overflow: hidden;
+      transform: translateY(22px) scale(0.96);
+      transition: transform 0.4s var(--ease);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.35);
+    }
+    .modal-bg.open .modal-box { transform: translateY(0) scale(1); }
+    .modal-photo { aspect-ratio: 16 / 9; overflow: hidden; display: none; }
+    .modal-photo.show { display: block; }
+    .modal-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-in { padding: 26px 28px 28px; }
+    .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .modal-top h3 { margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.05; }
+    .modal-x {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--line); display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+    }
+    .modal-p { margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: var(--ink-dim); }
+    .modal-form { display: grid; gap: 10px; }
+    .modal-form input {
+      width: 100%; padding: 13px 15px; border-radius: 12px;
+      border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14.5px; color: var(--ink);
+    }
+    .modal-ok {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 10px;
+      background: rgba(156, 90, 60, 0.12); color: var(--ink); font-size: 13.5px;
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid, .atelier-grid, .config-grid, .rev-grid, .footer-top { grid-template-columns: 1fr; }
+      .atelier-stage { height: 380px; }
+      .reel-track { width: auto; display: grid; grid-template-columns: 1fr 1fr; padding: 0 24px; }
+      .proj-card { width: auto; }
+    }
+    @media (max-width: 820px) {
+      .hdr { padding: 12px 16px; gap: 10px; }
+      .nav, .hdr-phone, .brand-sub { display: none; }
+      .brand-main { font-size: 22px; }
+      .btn-pill { padding: 8px 14px; font-size: 12px; }
+      .hero { padding: 84px 16px 36px; }
+      .aperture-frame { height: 48vh; min-height: 300px; clip-path: inset(0% 0% 0% 0% round 18px); }
+      .atelier { padding: 72px 16px; }
+      .atelier-stage { height: 320px; }
+      .mat-note { grid-template-columns: 74px 1fr; }
+      .mat-thumb { width: 74px; height: 64px; }
+      .config-sec { padding: 72px 16px; }
+      .seg-bar { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+      .seg-btn { padding: 9px 6px; font-size: 12px; text-align: center; }
+      .tier-row { grid-template-columns: 1fr; }
+      .reel-section { padding: 64px 0 72px; }
+      .reel-head { padding: 0 16px 24px; }
+      .reel-track { grid-template-columns: 1fr; padding: 0 16px; }
+      .reviews-sec { padding: 64px 16px; }
+      .footer { padding: 64px 16px 24px; }
+      .footer-bot { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr" id="hdr">
+    <a href="#top" class="brand">
+      <span class="brand-main">АМК</span>
+      <span class="brand-sub">Нижний Новгород</span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#materials">Материалы 3D</a>
+      <a href="#configurator">Чертёж и смета</a>
+      <a href="#projects">Реализованные</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-right">
+      <a class="hdr-phone" href="tel:+78314150784">+7 (831) 415-07-84</a>
+      <button class="btn-pill" type="button" data-book="Заявка на замер кухни">Замер и расчёт</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: EXPANDING ARCHITECTURAL APERTURE -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-kicker">Собственное производство · ул. Кащенко, 6Г · ★ 4.9</span>
+          <h1 class="hero-h1">Кухни, <em>вписанные</em> в архитектуру квартиры</h1>
+        </div>
+        <div class="hero-aside">
+          <p>Проектируем и изготавливаем кухни, гардеробные и корпусную мебель в миллиметр по замерам — эмаль, шпон, камень и тихая фурнитура без переплат за шоурум.</p>
+          <div class="hero-btns">
+            <button class="btn-solid" type="button" data-book="Расчёт проекта кухни">Рассчитать проект →</button>
+            <a class="btn-outline" href="#configurator">Собрать планировку</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="aperture-wrap">
+        <div class="aperture-frame" id="aperture">
+          <img id="aperture-img" src="assets/photo_2.jpg" alt="Кухня АМК со шпоном, рифлёным стеклом и мрамором" />
+        </div>
+        <div class="aperture-bar">
+          <span>ПРОЕКТ №08 · ШПОН ДУБА + ВИТРИНЫ С ПОДСВЕТКОЙ</span>
+          <span>ПРЯМЫЕ · УГЛОВЫЕ · П-ОБРАЗНЫЕ · ОТ 190 000 ₽</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK 3D MATERIAL ATELIER -->
+    <section class="atelier" id="materials">
+      <div class="atelier-grid">
+        <div>
+          <span class="hero-kicker" style="color:#d19474;">01 / Тактильная лаборатория</span>
+          <h2 class="sec-h2">Фасады и <em>столешницы</em> в объёме</h2>
+
+          <div class="mat-list" role="tablist">
+            <button class="mat-btn active" type="button" data-mat="enamel">
+              <span class="mat-title">Матовая эмаль + мрамор</span>
+              <span class="mat-code">МДФ 19 мм</span>
+            </button>
+            <button class="mat-btn" type="button" data-mat="wood">
+              <span class="mat-title">Шпон дуба и рифлёное стекло</span>
+              <span class="mat-code">Алюминий + LED</span>
+            </button>
+            <button class="mat-btn" type="button" data-mat="concrete">
+              <span class="mat-title">Архитектурный бетон</span>
+              <span class="mat-code">Графит мат</span>
+            </button>
+            <button class="mat-btn" type="button" data-mat="walnut">
+              <span class="mat-title">Тёмный орех + чёрный камень</span>
+              <span class="mat-code">Лофт / Контраст</span>
+            </button>
+          </div>
+
+          <div class="mat-note" id="mat-note">
+            <div class="mat-thumb"><img id="mat-img" src="assets/photo_10.jpg" alt="Пример кухни" /></div>
+            <div>
+              <p id="mat-desc">Многослойная эмаль с шелковистым матом не желтеет и не боится пара, идеально стыкуется с интегрированными ручками-профилями.</p>
+              <span id="mat-price">Реальные проекты от 250 000 ₽ · Срок 25–35 дней</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="atelier-stage">
+          <canvas id="slab-3d" aria-hidden="true"></canvas>
+          <div class="stage-label">
+            <span>3D-ОБРАЗЦЫ ФАСАДА, СТОЛЕШНИЦЫ И ПРОФИЛЯ</span>
+            <span id="slab-tag">ENAMEL · SILK MATTE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE ARCHITECTURAL CONFIGURATOR + SVG BLUEPRINT -->
+    <section class="config-sec" id="configurator">
+      <div class="config-grid">
+        <div>
+          <span class="hero-kicker">02 / Ориентир бюджета</span>
+          <h2 class="sec-h2" style="margin-bottom:24px;">Чертёж и <em>смета</em> в реальном времени</h2>
+
+          <div class="seg-bar" role="tablist" aria-label="Конфигурация кухни">
+            <button class="seg-btn active" type="button" data-shape="straight">Прямая</button>
+            <button class="seg-btn" type="button" data-shape="lshape">Угловая Г</button>
+            <button class="seg-btn" type="button" data-shape="ushape">П-образная</button>
+          </div>
+
+          <div class="range-block">
+            <div class="range-head">
+              <span>Общая длина гарнитура</span>
+              <strong id="len-out">3.6 м</strong>
+            </div>
+            <input type="range" id="len-range" min="24" max="60" value="36" step="2" aria-label="Длина кухни в дециметрах" />
+          </div>
+
+          <div class="tier-row">
+            <button class="tier-btn active" type="button" data-tier="base">
+              <strong>Эмаль / Плёнка ПВХ</strong>
+              <span>Чистые фасады + доводчики</span>
+            </button>
+            <button class="tier-btn" type="button" data-tier="prem">
+              <strong>Эмаль + Шпон / Витрины</strong>
+              <span>Интегрированный профиль + LED</span>
+            </button>
+          </div>
+
+          <div class="estimate-box">
+            <div>
+              <div class="estimate-lbl">Ориентировочная стоимость под ключ</div>
+              <div class="estimate-num" id="est-price">248 000 ₽</div>
+              <div class="estimate-meta" id="est-meta">Изготовление 25–30 дней · Доставка и монтаж по НН</div>
+            </div>
+            <button class="btn-solid" type="button" data-book="Точный расчёт по моей планировке">Зафиксировать расчёт →</button>
+          </div>
+        </div>
+
+        <div class="blueprint-card">
+          <div class="bp-top">
+            <span id="bp-code">ПЛАН A-01 · ПРЯМАЯ</span>
+            <span id="bp-mm">3 600 × 600 ММ</span>
+          </div>
+          <svg class="bp-svg" id="bp-svg" viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="bp-legend">
+            <span>Глубина столешницы: 600 мм</span>
+            <span>Высота верхних шкафов: в потолок</span>
+            <span>Бесплатный замер лазером</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PINNED HORIZONTAL GALLERY OF REAL KITCHENS -->
+    <section class="reel-section" id="projects">
+      <div class="reel-head">
+        <div>
+          <span class="hero-kicker">03 / Реализованные объекты в Нижнем Новгороде</span>
+          <h2 class="sec-h2" style="margin-bottom:0;">Живые кухни, <em>снятые</em> после монтажа</h2>
+        </div>
+        <span class="mono" style="font-size:12px; color:var(--ink-dim);">Кликните по проекту, чтобы посмотреть комплектацию</span>
+      </div>
+
+      <div class="reel-track" id="reel-track">
+        <button class="proj-card" type="button" data-proj="0">
+          <div class="proj-img"><img src="assets/photo_2.jpg" alt="Кухня со шпоном и витринами" loading="lazy" /></div>
+          <div class="proj-info">
+            <div><h3>Светлый шпон и стекло</h3><p>Линейная планировка · Подсветка витрин</p></div>
+            <span class="proj-price">300 000 ₽</span>
+          </div>
+        </button>
+
+        <button class="proj-card" type="button" data-proj="1">
+          <div class="proj-img"><img src="assets/photo_1.jpg" alt="Графитовая кухня с тёплым деревом" loading="lazy" /></div>
+          <div class="proj-info">
+            <div><h3>Графит и тёплое дерево</h3><p>Прямой гарнитур · Матовые фасады без ручек</p></div>
+            <span class="proj-price">250 000 ₽</span>
+          </div>
+        </button>
+
+        <button class="proj-card" type="button" data-proj="2">
+          <div class="proj-img"><img src="assets/photo_10.jpg" alt="Кашемировая эмаль и мрамор" loading="lazy" /></div>
+          <div class="proj-info">
+            <div><h3>Кашемир в потолок</h3><p>МДФ эмаль · Мраморный фартук</p></div>
+            <span class="proj-price">290 000 ₽</span>
+          </div>
+        </button>
+
+        <button class="proj-card" type="button" data-proj="3">
+          <div class="proj-img"><img src="assets/photo_7.jpg" alt="Минималистичная кухня бетон и белый мат" loading="lazy" /></div>
+          <div class="proj-info">
+            <div><h3>Бетон и белый мат</h3><p>Пенал со встроенной техникой · Монолит</p></div>
+            <span class="proj-price">265 000 ₽</span>
+          </div>
+        </button>
+
+        <button class="proj-card" type="button" data-proj="4">
+          <div class="proj-img"><img src="assets/photo_8.jpg" alt="Угловая кухня тауп с антресолью" loading="lazy" /></div>
+          <div class="proj-info">
+            <div><h3>Тауп с верхними витринами</h3><p>Угловая · Тонированное стекло + трековый свет</p></div>
+            <span class="proj-price">372 975 ₽</span>
+          </div>
+        </button>
+
+        <button class="proj-card" type="button" data-proj="5">
+          <div class="proj-img"><img src="assets/photo_6.jpg" alt="П-образная светлая кухня" loading="lazy" /></div>
+          <div class="proj-info">
+            <div><h3>П-образная студия</h3><p>Единая рабочая поверхность · Мрамор</p></div>
+            <span class="proj-price">315 000 ₽</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews-sec">
+      <span class="hero-kicker">04 / Отзывы клиентов</span>
+      <h2 class="sec-h2" style="margin-bottom:0;">Когда заказывают <em>вторую</em> квартиру</h2>
+      <div class="rev-grid">
+        <article class="rev-item">
+          <p>«Заказывали в компании АМК обстановку всей квартиры — кухню, мебель в санузлы и подоконники. Все зазоры ровные, монтаж прошёл чисто и точно в срок.»</p>
+          <div class="rev-name">Ирина Борнякова</div>
+        </article>
+        <article class="rev-item">
+          <p>«Не первый раз заказываю здесь распил и сборку корпусной мебели. Доволен на все 100%, менеджер Ольга всегда на связи и помогает по деталям.»</p>
+          <div class="rev-name">Роман Ундалов</div>
+        </article>
+        <article class="rev-item">
+          <p>«Обратились в АМК повторно — после первого заказа вопросов к качеству не осталось. Спокойно подсказали по материалам и уложились в наш бюджет.»</p>
+          <div class="rev-name">Ольга С.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MONUMENTAL FOOTER -->
+    <footer class="footer" id="contacts">
+      <div class="footer-top">
+        <div>
+          <h2>Привезём образцы фасадов прямо на замер</h2>
+          <button class="btn-solid" style="background:var(--dark-ink);color:var(--dark);" type="button" data-book="Бесплатный замер в Нижнем Новгороде">Записаться на замер →</button>
+        </div>
+        <div class="footer-col">
+          <h4>Производство</h4>
+          <p>Нижний Новгород</p>
+          <p>улица Кащенко, 6Г</p>
+          <p>Пн–Пт 09:00–19:00</p>
+        </div>
+        <div class="footer-col">
+          <h4>Связь</h4>
+          <a href="tel:+78314150784">+7 (831) 415-07-84</a>
+          <a href="https://t.me/Asmk202" target="_blank" rel="noopener">Telegram @Asmk202</a>
+          <a href="#configurator">Онлайн-чертёж и расчёт</a>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">АМК КУХНИ</div>
+      <div class="footer-bot">
+        <span>АМК · Кухни и корпусная мебель · Нижний Новгород</span>
+        <span>Собственный цех · Замер и монтаж под ключ</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <div class="modal-photo" id="m-photo"><img id="m-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" /></div>
+      <div class="modal-in">
+        <div class="modal-top">
+          <h3 id="m-title">Заявка на замер</h3>
+          <button class="modal-x" type="button" id="m-close" aria-label="Закрыть">×</button>
+        </div>
+        <p class="modal-p" id="m-desc">Оставьте номер или Telegram — пришлём 3D-эскиз и точную смету с учётом вашей техники и коммуникаций.</p>
+        <form class="modal-form" id="m-form">
+          <input type="text" placeholder="Ваше имя" required />
+          <input type="tel" placeholder="Телефон или @telegram" required />
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+            <button class="btn-solid" type="submit" style="flex:1; justify-content:center;">Получить расчёт →</button>
+            <a class="btn-outline" href="https://t.me/Asmk202" target="_blank" rel="noopener" style="text-align:center;">Telegram</a>
+          </div>
+          <div class="modal-ok" id="m-ok">Заявка отправлена! Дизайнер АМК свяжется с вами в рабочее время.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="libs/lenis.min.js"></script>
+  <script src="libs/gsap.min.js"></script>
+  <script src="libs/ScrollTrigger.min.js"></script>
+  <script src="libs/three.min.js"></script>
+  <script>
+    (() => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      window.__lenis = lenis;
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const el = document.querySelector(a.getAttribute('href'));
+          if (el) { e.preventDefault(); lenis.scrollTo(el); }
+        });
+      });
+
+      // Header dark detection over Atelier & Footer
+      const hdr = document.getElementById('hdr');
+      const darkSections = [document.getElementById('materials'), document.getElementById('contacts')];
+      function checkHdr() {
+        const onDark = darkSections.some((s) => {
+          const r = s.getBoundingClientRect();
+          return r.top <= 68 && r.bottom > 68;
+        });
+        hdr.classList.toggle('on-dark', onDark);
+      }
+      window.addEventListener('scroll', checkHdr, { passive: true });
+      checkHdr();
+
+      // ============================================================
+      // 1. EXPANDING APERTURE HERO (SCROLL-SCRUBBED)
+      // ============================================================
+      if (window.innerWidth > 820) {
+        gsap.to('#aperture', {
+          clipPath: 'inset(0% 0% 0% 0% round 14px)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.aperture-wrap',
+            start: 'top 82%',
+            end: 'top 15%',
+            scrub: true,
+          },
+        });
+      }
+      gsap.to('#aperture-img', {
+        scale: 1.0,
+        yPercent: -6,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.aperture-wrap',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      // ============================================================
+      // 2. THREE.JS 3D ARCHITECTURAL SLAB ATELIER (3 FLOATING PANELS)
+      // ============================================================
+      function makeProceduralTex(kind) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const g = c.getContext('2d');
+        if (kind === 'enamel') {
+          const gr = g.createLinearGradient(0, 0, 512, 512);
+          gr.addColorStop(0, '#e8e1d7'); gr.addColorStop(1, '#cfc5b7');
+          g.fillStyle = gr; g.fillRect(0, 0, 512, 512);
+          for (let i = 0; i < 4000; i++) {
+            g.fillStyle = `rgba(255,255,255,${Math.random()*0.035})`;
+            g.fillRect(Math.random()*512, Math.random()*512, 2, 2);
+          }
+        } else if (kind === 'wood') {
+          g.fillStyle = '#a9855e'; g.fillRect(0, 0, 512, 512);
+          for (let x = 0; x < 512; x += 3) {
+            const wave = Math.sin(x * 0.08) * 14;
+            g.fillStyle = `rgba(62,40,20,${0.08 + (x % 9) * 0.015})`;
+            g.fillRect(x, 0, 2, 512);
+            if (x % 24 === 0) {
+              g.fillStyle = 'rgba(240,218,186,0.12)';
+              g.fillRect(x + wave * 0.1, 0, 3, 512);
+            }
+          }
+        } else if (kind === 'concrete') {
+          g.fillStyle = '#6c6f72'; g.fillRect(0, 0, 512, 512);
+          for (let i = 0; i < 320; i++) {
+            const r = 10 + Math.random() * 65;
+            g.fillStyle = i % 2 ? 'rgba(255,255,255,0.035)' : 'rgba(18,18,20,0.065)';
+            g.beginPath(); g.arc(Math.random()*512, Math.random()*512, r, 0, Math.PI*2); g.fill();
+          }
+        } else if (kind === 'walnut') {
+          g.fillStyle = '#473022'; g.fillRect(0, 0, 512, 512);
+          for (let x = 0; x < 512; x += 2) {
+            g.fillStyle = `rgba(18,10,6,${0.12 + Math.sin(x*0.09)*0.08})`;
+            g.fillRect(x, 0, 2, 512);
+          }
+        } else if (kind === 'marble') {
+          g.fillStyle = '#ece9e3'; g.fillRect(0, 0, 512, 512);
+          g.strokeStyle = 'rgba(110,104,98,0.22)';
+          for (let i = 0; i < 14; i++) {
+            g.lineWidth = 1 + Math.random() * 2.5;
+            g.beginPath();
+            let y = Math.random() * 512;
+            g.moveTo(0, y);
+            for (let x = 32; x <= 512; x += 32) {
+              y += (Math.random() - 0.45) * 32;
+              g.lineTo(x, y);
+            }
+            g.stroke();
+          }
+        } else if (kind === 'darkstone') {
+          g.fillStyle = '#1d1e20'; g.fillRect(0, 0, 512, 512);
+          g.strokeStyle = 'rgba(218,195,165,0.22)';
+          for (let i = 0; i < 9; i++) {
+            g.lineWidth = 1.2;
+            g.beginPath();
+            let y = Math.random() * 512;
+            g.moveTo(0, y);
+            for (let x = 40; x <= 512; x += 40) { y += (Math.random()-0.5)*42; g.lineTo(x, y); }
+            g.stroke();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      let frontMat, counterMat, accentBarMat, slabGroup;
+      let slabSpin = { y: 0, spread: 0 };
+
+      try {
+        const canvas = document.getElementById('slab-3d');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+        camera.position.set(0, 0.2, 6.2);
+
+        const resize3d = () => {
+          const r = canvas.parentElement.getBoundingClientRect();
+          renderer.setSize(r.width, r.height, false);
+          camera.aspect = r.width / Math.max(1, r.height);
+          camera.updateProjectionMatrix();
+        };
+        resize3d();
+        window.addEventListener('resize', resize3d);
+
+        // Warm architectural studio lighting
+        scene.add(new THREE.AmbientLight(0xfff5ea, 0.65));
+        const warmKey = new THREE.DirectionalLight(0xffe6cc, 2.1);
+        warmKey.position.set(4, 5, 4);
+        scene.add(warmKey);
+        const rim = new THREE.DirectionalLight(0xc9d9ff, 0.9);
+        rim.position.set(-4, -2, -3);
+        scene.add(rim);
+        const under = new THREE.PointLight(0xd19474, 2.8, 10);
+        under.position.set(0, -2.2, 2.4);
+        scene.add(under);
+
+        slabGroup = new THREE.Group();
+        scene.add(slabGroup);
+
+        const texCache = {
+          enamel: makeProceduralTex('enamel'),
+          wood: makeProceduralTex('wood'),
+          concrete: makeProceduralTex('concrete'),
+          walnut: makeProceduralTex('walnut'),
+          marble: makeProceduralTex('marble'),
+          darkstone: makeProceduralTex('darkstone'),
+        };
+
+        // 1. Hero Facade Slab (tall architectural panel)
+        frontMat = new THREE.MeshStandardMaterial({ map: texCache.enamel, roughness: 0.42, metalness: 0.06 });
+        const facade = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.55, 0.12), frontMat);
+        facade.position.set(-0.35, 0.05, 0.35);
+        slabGroup.add(facade);
+
+        // 2. Countertop Stone Slab (horizontal thick architectural slab)
+        counterMat = new THREE.MeshStandardMaterial({ map: texCache.marble, roughness: 0.22, metalness: 0.1 });
+        const counter = new THREE.Mesh(new THREE.BoxGeometry(2.05, 1.35, 0.18), counterMat);
+        counter.position.set(0.55, -0.35, -0.32);
+        counter.rotation.z = -0.06;
+        slabGroup.add(counter);
+
+        // 3. Brushed Bronze/Black Handle Profile Bar
+        accentBarMat = new THREE.MeshStandardMaterial({ color: 0xb98562, roughness: 0.25, metalness: 0.88 });
+        const profileBar = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.42, 0.18), accentBarMat);
+        profileBar.position.set(0.62, 0.05, 0.48);
+        slabGroup.add(profileBar);
+
+        const p = { x: 0, y: 0, tx: 0, ty: 0 };
+        canvas.parentElement.addEventListener('pointermove', (e) => {
+          const r = canvas.getBoundingClientRect();
+          p.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          p.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        });
+
+        const clock = new THREE.Clock();
+        (function tick() {
+          requestAnimationFrame(tick);
+          const t = clock.getElapsedTime();
+          p.x += (p.tx - p.x) * 0.07;
+          p.y += (p.ty - p.y) * 0.07;
+          slabGroup.rotation.y = -0.32 + slabSpin.y + Math.sin(t * 0.65) * 0.14 + p.x * 0.35;
+          slabGroup.rotation.x = 0.08 + Math.cos(t * 0.55) * 0.05 + p.y * 0.22;
+          facade.position.z = 0.35 + slabSpin.spread * 0.35;
+          counter.position.z = -0.32 - slabSpin.spread * 0.35;
+          profileBar.position.x = 0.62 + slabSpin.spread * 0.22;
+          renderer.render(scene, camera);
+        })();
+
+        // Material Switching
+        const MATS = {
+          enamel: {
+            tex: texCache.enamel, stone: texCache.marble, bar: 0xc29372, rough: 0.42,
+            img: 'assets/photo_10.jpg', tag: 'ENAMEL · SILK MATTE',
+            desc: 'Многослойная эмаль с шелковистым матом не желтеет и не боится пара, идеально стыкуется с интегрированными ручками-профилями.',
+            price: 'Реальные проекты от 250 000 ₽ · Срок 25–35 дней',
+          },
+          wood: {
+            tex: texCache.wood, stone: texCache.marble, bar: 0x252321, rough: 0.55,
+            img: 'assets/photo_2.jpg', tag: 'OAK VENEER · FLUTED GLASS',
+            desc: 'Тёплый фактурный шпон в паре с витринами из рифлёного стекла в чёрной алюминиевой рамке и тёплой LED-подсветкой 3000K.',
+            price: 'Реальные проекты от 290 000 ₽ · Срок 30 дней',
+          },
+          concrete: {
+            tex: texCache.concrete, stone: texCache.darkstone, bar: 0x19191b, rough: 0.68,
+            img: 'assets/photo_7.jpg', tag: 'ARCHITECTURAL CONCRETE',
+            desc: 'Матовые фасады под архитектурный бетон и графит — не оставляют отпечатков пальцев и держат строгую геометрию в потолок.',
+            price: 'Реальные проекты от 250 000 ₽ · Срок 25 дней',
+          },
+          walnut: {
+            tex: texCache.walnut, stone: texCache.darkstone, bar: 0xb8865c, rough: 0.48,
+            img: 'assets/photo_5.jpg', tag: 'WALNUT · DARK MARBLE',
+            desc: 'Глубокий оттенок ореха с контрастным чёрным камнем и встроенным трековым освещением для открытых кухонь-гостиных.',
+            price: 'Реальные проекты от 245 400 ₽ · Срок 30 дней',
+          },
+        };
+
+        document.querySelectorAll('.mat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cfg = MATS[btn.dataset.mat];
+            if (!cfg) return;
+            document.querySelectorAll('.mat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            document.getElementById('mat-img').src = cfg.img;
+            document.getElementById('mat-desc').textContent = cfg.desc;
+            document.getElementById('mat-price').textContent = cfg.price;
+            document.getElementById('slab-tag').textContent = cfg.tag;
+
+            frontMat.map = cfg.tex; frontMat.roughness = cfg.rough; frontMat.needsUpdate = true;
+            counterMat.map = cfg.stone; counterMat.needsUpdate = true;
+            accentBarMat.color.setHex(cfg.bar);
+
+            gsap.to(slabSpin, { y: slabSpin.y + Math.PI * 2, duration: 1.15, ease: 'power4.out' });
+            gsap.fromTo(slabSpin, { spread: 1 }, { spread: 0, duration: 0.9, ease: 'elastic.out(1, 0.55)' });
+            gsap.fromTo('#mat-note', { y: 10, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out' });
+          });
+        });
+      } catch (e) {}
+
+      // ============================================================
+      // 3. LIVE ARCHITECTURAL CONFIGURATOR + DYNAMIC SVG BLUEPRINT
+      // ============================================================
+      let shape = 'straight';
+      let lengthM = 3.6;
+      let tier = 'base';
+      let currentEst = 248000;
+
+      const svg = document.getElementById('bp-svg');
+      const bpCode = document.getElementById('bp-code');
+      const bpMm = document.getElementById('bp-mm');
+      const estEl = document.getElementById('est-price');
+      const estMeta = document.getElementById('est-meta');
+
+      function drawBlueprint() {
+        const mm = Math.round(lengthM * 1000);
+        const w = Math.min(390, 220 + (lengthM - 2.4) * 46);
+        const x0 = (520 - w) / 2;
+        let parts = '';
+        if (shape === 'straight') {
+          bpCode.textContent = 'ПЛАН A-01 · ПРЯМАЯ';
+          bpMm.textContent = `${mm.toLocaleString('ru-RU')} × 600 ММ`;
+          parts = `
+            <rect x="${x0}" y="128" width="${w}" height="68" rx="4" fill="#e6ddd1" stroke="#191715" stroke-width="1.8"/>
+            <rect x="${x0 + 12}" y="140" width="54" height="44" rx="3" fill="none" stroke="#9c5a3c" stroke-width="1.4"/>
+            <circle cx="${x0 + 39}" cy="162" r="5" fill="#9c5a3c"/>
+            <rect x="${x0 + w*0.52}" y="140" width="58" height="44" rx="3" fill="none" stroke="#191715" stroke-width="1.4"/>
+            <circle cx="${x0 + w*0.52 + 16}" cy="154" r="6" stroke="#191715" stroke-width="1.2"/>
+            <circle cx="${x0 + w*0.52 + 42}" cy="154" r="8" stroke="#191715" stroke-width="1.2"/>
+            <circle cx="${x0 + w*0.52 + 16}" cy="172" r="7" stroke="#191715" stroke-width="1.2"/>
+            <circle cx="${x0 + w*0.52 + 42}" cy="172" r="6" stroke="#191715" stroke-width="1.2"/>
+            <rect x="${x0 + w - 58}" y="128" width="58" height="68" fill="#d9cebe" stroke="#191715" stroke-width="1.5"/>
+            <line x1="${x0}" y1="102" x2="${x0 + w}" y2="102" stroke="#9c5a3c" stroke-width="1.2"/>
+            <text x="260" y="94" text-anchor="middle" fill="#9c5a3c" font-family="JetBrains Mono" font-size="12">${mm} мм</text>
+            <text x="${x0 + 39}" y="220" text-anchor="middle" fill="#6b635b" font-family="JetBrains Mono" font-size="10.5">МОЙКА</text>
+            <text x="${x0 + w*0.52 + 29}" y="220" text-anchor="middle" fill="#6b635b" font-family="JetBrains Mono" font-size="10.5">ВАРОЧНАЯ</text>
+            <text x="${x0 + w - 29}" y="220" text-anchor="middle" fill="#6b635b" font-family="JetBrains Mono" font-size="10.5">ПЕНАЛ</text>
+          `;
+        } else if (shape === 'lshape') {
+          const wingA = Math.round(mm * 0.64);
+          const wingB = mm - wingA;
+          bpCode.textContent = 'ПЛАН A-02 · УГЛОВАЯ Г';
+          bpMm.textContent = `${wingA} × ${wingB} ММ`;
+          const wa = Math.min(340, 210 + (lengthM - 2.4) * 34);
+          const wb = Math.min(210, 140 + (lengthM - 2.4) * 18);
+          const sx = (520 - wa) / 2;
+          parts = `
+            <path d="M${sx} 76 H${sx+wa} V140 H${sx+64} V${76+wb} H${sx} Z" fill="#e6ddd1" stroke="#191715" stroke-width="1.8"/>
+            <rect x="${sx + 10}" y="${76 + wb - 66}" width="44" height="52" rx="3" fill="none" stroke="#9c5a3c" stroke-width="1.4"/>
+            <circle cx="${sx + 32}" cy="${76 + wb - 40}" r="5" fill="#9c5a3c"/>
+            <rect x="${sx + wa*0.46}" y="86" width="58" height="44" rx="3" fill="none" stroke="#191715" stroke-width="1.4"/>
+            <circle cx="${sx + wa*0.46 + 18}" cy="100" r="6" stroke="#191715" stroke-width="1.2"/>
+            <circle cx="${sx + wa*0.46 + 42}" cy="116" r="7" stroke="#191715" stroke-width="1.2"/>
+            <line x1="${sx}" y1="56" x2="${sx+wa}" y2="56" stroke="#9c5a3c" stroke-width="1.2"/>
+            <text x="${sx + wa/2}" y="48" text-anchor="middle" fill="#9c5a3c" font-family="JetBrains Mono" font-size="12">${wingA} мм</text>
+            <line x1="${sx - 18}" y1="76" x2="${sx - 18}" y2="${76+wb}" stroke="#9c5a3c" stroke-width="1.2"/>
+            <text x="${sx - 28}" y="${76+wb/2}" text-anchor="end" fill="#9c5a3c" font-family="JetBrains Mono" font-size="11">${wingB}</text>
+            <text x="${sx + wa/2 + 24}" y="220" text-anchor="middle" fill="#6b635b" font-family="JetBrains Mono" font-size="11">РАБОЧИЙ ТРЕУГОЛЬНИК</text>
+          `;
+        } else {
+          const mid = Math.round(mm * 0.44);
+          const side = Math.round((mm - mid) / 2);
+          bpCode.textContent = 'ПЛАН A-03 · П-ОБРАЗНАЯ';
+          bpMm.textContent = `${side} + ${mid} + ${side} ММ`;
+          const wa = Math.min(360, 230 + (lengthM - 2.4) * 34);
+          const wb = Math.min(200, 145 + (lengthM - 2.4) * 14);
+          const sx = (520 - wa) / 2;
+          parts = `
+            <path d="M${sx} 76 H${sx+wa} V${76+wb} H${sx+wa-60} V138 H${sx+60} V${76+wb} H${sx} Z" fill="#e6ddd1" stroke="#191715" stroke-width="1.8"/>
+            <rect x="${sx + wa/2 - 28}" y="86" width="56" height="42" rx="3" fill="none" stroke="#9c5a3c" stroke-width="1.4"/>
+            <circle cx="${sx + wa/2}" cy="107" r="5" fill="#9c5a3c"/>
+            <rect x="${sx + 10}" y="${76+wb-68}" width="40" height="54" rx="3" fill="none" stroke="#191715" stroke-width="1.4"/>
+            <rect x="${sx + wa - 50}" y="${76+wb-68}" width="40" height="54" rx="3" fill="#d9cebe" stroke="#191715" stroke-width="1.4"/>
+            <line x1="${sx}" y1="56" x2="${sx+wa}" y2="56" stroke="#9c5a3c" stroke-width="1.2"/>
+            <text x="260" y="48" text-anchor="middle" fill="#9c5a3c" font-family="JetBrains Mono" font-size="12">СУММАРНО ${mm} мм</text>
+            <text x="260" y="218" text-anchor="middle" fill="#6b635b" font-family="JetBrains Mono" font-size="11">МАКСИМУМ РАБОЧЕЙ ЗОНЫ</text>
+          `;
+        }
+        svg.innerHTML = parts;
+      }
+
+      function recalc() {
+        const perM = tier === 'base' ? 62000 : 79000;
+        const shapeBonus = shape === 'straight' ? 0 : shape === 'lshape' ? 24000 : 48000;
+        const target = Math.max(190000, Math.round((lengthM * perM + shapeBonus) / 1000) * 1000);
+        const obj = { v: currentEst };
+        gsap.to(obj, {
+          v: target,
+          duration: 0.55,
+          ease: 'power3.out',
+          onUpdate: () => {
+            currentEst = obj.v;
+            estEl.textContent = Math.round(obj.v).toLocaleString('ru-RU') + ' ₽';
+          },
+        });
+        estMeta.textContent = tier === 'base'
+          ? 'Изготовление 25–30 дней · Доставка и монтаж по НН'
+          : 'Изготовление 30–35 дней · Профиль Gola + LED-подсветка';
+        drawBlueprint();
+      }
+
+      document.querySelectorAll('.seg-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          shape = b.dataset.shape;
+          document.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+          recalc();
+        });
+      });
+      document.querySelectorAll('.tier-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          tier = b.dataset.tier;
+          document.querySelectorAll('.tier-btn').forEach((x) => x.classList.toggle('active', x === b));
+          recalc();
+        });
+      });
+      const lenRange = document.getElementById('len-range');
+      const lenOut = document.getElementById('len-out');
+      lenRange.addEventListener('input', () => {
+        lengthM = Number(lenRange.value) / 10;
+        lenOut.textContent = lengthM.toFixed(1) + ' м';
+        recalc();
+      });
+      recalc();
+
+      // ============================================================
+      // 4. PINNED HORIZONTAL SCROLL GALLERY (DESKTOP)
+      // ============================================================
+      const track = document.getElementById('reel-track');
+      if (window.innerWidth > 1020 && track) {
+        const getScrollAmt = () => -(track.scrollWidth - window.innerWidth + 40);
+        gsap.to(track, {
+          x: getScrollAmt,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#projects',
+            start: 'top 64px',
+            end: () => '+=' + Math.max(600, track.scrollWidth - window.innerWidth + 120),
+            pin: true,
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+          },
+        });
+      }
+
+      // ============================================================
+      // 5. BLUR MODAL
+      // ============================================================
+      const PROJECTS = [
+        { title: 'Светлый шпон и стекло', img: 'assets/photo_2.jpg', desc: 'Линейная кухня под потолок: верхние шкафы в тёплом шпоне и две витрины из рифлёного стекла с подсветкой, фартук под мрамор. Реализовано за 300 000 ₽.' },
+        { title: 'Графит и тёплое дерево', img: 'assets/photo_1.jpg', desc: 'Минималистичный прямой гарнитур с тёмно-графитовыми матовыми фасадами без ручек и контрастным фартуком под дуб. 250 000 ₽ под ключ.' },
+        { title: 'Кашемир в потолок', img: 'assets/photo_10.jpg', desc: 'Спокойная светлая кухня в эмали с ровной плоскостью верхних шкафов, мраморным фартуком и встроенным пеналом. 290 000 ₽.' },
+        { title: 'Бетон и белый мат', img: 'assets/photo_7.jpg', desc: 'Архитектурный контраст фактуры бетона и чистых белых антресолей с колонной под духовой шкаф и СВЧ. 265 000 ₽.' },
+        { title: 'Тауп с верхними витринами', img: 'assets/photo_8.jpg', desc: 'Угловой гарнитур 4020 × 1760 мм в эмали оттенка тауп с антресолью из тонированного стекла. 372 975 ₽ под ключ.' },
+        { title: 'П-образная студия', img: 'assets/photo_6.jpg', desc: 'Максимально вместительная П-образная планировка с единой светлой столешницей и скрытой фурнитурой. 315 000 ₽.' },
+      ];
+
+      const modal = document.getElementById('modal');
+      const mPhoto = document.getElementById('m-photo');
+      const mImg = document.getElementById('m-img');
+      const mTitle = document.getElementById('m-title');
+      const mDesc = document.getElementById('m-desc');
+      const mOk = document.getElementById('m-ok');
+
+      function openM({ title, desc, img = '' }) {
+        mTitle.textContent = title;
+        mDesc.textContent = desc;
+        mOk.style.display = 'none';
+        if (img) { mImg.src = img; mImg.alt = title; mPhoto.classList.add('show'); }
+        else mPhoto.classList.remove('show');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        lenis.stop();
+      }
+      function closeM() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        lenis.start();
+      }
+      document.querySelectorAll('.proj-card').forEach((c) => {
+        c.addEventListener('click', () => {
+          const item = PROJECTS[Number(c.dataset.proj)];
+          if (item) openM(item);
+        });
+      });
+      document.querySelectorAll('[data-book]').forEach((b) => {
+        b.addEventListener('click', () => openM({
+          title: b.dataset.book,
+          desc: 'Мастер приедет с образцами эмали, шпона и столешниц в удобное время. Замер и 3D-эскиз бесплатны при заказе.',
+        }));
+      });
+      document.getElementById('m-close').addEventListener('click', closeM);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeM(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeM(); });
+      document.getElementById('m-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        mOk.style.display = 'block';
+        e.target.reset();
+      });
+
+      window.__pilotReady = true;
+    })();
+  </script>
+</body>
+</html>
