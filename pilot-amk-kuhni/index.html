@@ -141,29 +141,31 @@
       position: relative;
       z-index: 4;
       margin: auto 0;
-      padding: 18px 0;
+      padding: 12px 0;
       display: flex;
       justify-content: center;
+      perspective: 1200px;
     }
     .aperture-frame {
       position: relative;
-      width: 100%;
-      height: 62vh;
-      min-height: 360px;
-      max-height: 620px;
+      width: min(1060px, 100%);
+      aspect-ratio: 16 / 9;
+      max-height: 60vh;
       overflow: hidden;
-      clip-path: inset(0% 21% 0% 21% round 28px);
-      will-change: clip-path;
-      background: #1d1916;
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+      border-radius: 24px;
+      will-change: transform;
+      transform-origin: center center;
+      background: #1a1613;
+      box-shadow: 0 38px 95px rgba(0, 0, 0, 0.58);
+      border: 1px solid rgba(243, 239, 232, 0.08);
     }
     .aperture-frame img {
       width: 100%;
-      height: 116%;
+      height: 100%;
       object-fit: cover;
-      transform: scale(1.14);
+      object-position: center center;
+      transform: scale(1.09);
       will-change: transform;
-      filter: brightness(0.92) contrast(1.04);
     }
     .hero-bottom {
       position: relative;
@@ -738,7 +740,7 @@
       .brand-main { font-size: 22px; }
       .btn-pill { padding: 8px 14px; font-size: 12px; }
       .hero { padding: 82px 16px 28px; }
-      .aperture-frame { height: 46vh; min-height: 280px; clip-path: inset(0% 0% 0% 0% round 18px); }
+      .aperture-frame { width: 100%; aspect-ratio: 4 / 3; max-height: 46vh; border-radius: 18px; }
       .hero-bottom { flex-direction: column; align-items: stretch; gap: 16px; }
       .hero-btns { flex-wrap: nowrap; gap: 8px; }
       .btn-light, .btn-ghost { flex: 1; justify-content: center; padding: 12px 14px; font-size: 13px; }
@@ -779,7 +781,7 @@
 
       <div class="aperture-stage">
         <div class="aperture-frame" id="aperture">
-          <img id="aperture-img" src="assets/photo_2.jpg" alt="Кухня АМК со шпоном дуба, витринами и мрамором" />
+          <img id="aperture-img" src="assets/hero-kitchen.jpg" alt="Кухня АМК со шпоном дуба, витринами и тёмным камнем" />
         </div>
       </div>
 
@@ -1059,17 +1061,26 @@
       onLeaveBack: () => hdr.classList.remove('on-light')
     });
 
-    // Dramatic Expanding Aperture Hero on Scroll
+    // Smooth GPU-only Architectural Portal Expansion on Scroll (zero clip-path string mismatch!)
     if (window.innerWidth > 820) {
-      gsap.to('#aperture', {
-        clipPath: 'inset(0% 0% 0% 0% round 14px)',
-        ease: 'none',
-        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom 20%', scrub: 0.7 }
-      });
-      gsap.to('#aperture-img', {
-        scale: 1.0, y: -32, ease: 'none',
-        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.7 }
-      });
+      gsap.fromTo('#aperture',
+        { scale: 0.9, borderRadius: '26px' },
+        {
+          scale: 1.07,
+          borderRadius: '14px',
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+        }
+      );
+      gsap.fromTo('#aperture-img',
+        { scale: 1.1, yPercent: -2 },
+        {
+          scale: 1.0,
+          yPercent: 4,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+        }
+      );
     }
 
     // Horizontal Pinned Kitchen Reel
