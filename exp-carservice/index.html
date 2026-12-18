@@ -245,27 +245,45 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
       cursor: ew-resize;
       background: #0b1024;
+      --pos: 52%;
     }
     .cmp-after {
       position: absolute;
       inset: 0;
       width: 100%; height: 100%;
       object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
     .cmp-before-wrap {
       position: absolute;
       inset: 0;
-      overflow: hidden;
-      width: 52%;
-      border-right: 2px solid var(--cobalt);
+      pointer-events: none;
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+    }
+    .cmp-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: var(--cobalt);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 5;
     }
     .cmp-before {
       position: absolute;
-      top: 0; left: 0;
+      inset: 0;
       width: 100%; height: 100%;
       object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
       /* Precision cobalt laser-scan / primer telemetry aesthetic, 100% pixel-aligned! */
       filter: grayscale(1) contrast(1.42) brightness(0.76) sepia(1) hue-rotate(192deg) saturate(4.2);
     }
@@ -280,7 +298,7 @@
     .cmp-handle {
       position: absolute;
       top: 50%;
-      left: 52%;
+      left: var(--pos);
       transform: translate(-50%, -50%);
       width: 48px; height: 48px;
       border-radius: 50%;
@@ -549,11 +567,12 @@
       </div>
 
       <div class="compare-box" id="compare-box">
-        <img class="cmp-after" src="assets/macro-fender.jpg" alt="Свежее кобальтовое лакокрасочное покрытие в покрасочной камере" />
+        <img class="cmp-after" draggable="false" src="assets/macro-fender.jpg" alt="Свежее кобальтовое лакокрасочное покрытие в покрасочной камере" />
         <div class="cmp-before-wrap" id="cmp-before-wrap">
-          <img class="cmp-before" id="cmp-before-img" src="assets/macro-fender.jpg" alt="Контрольная сетка геометрии крыла" />
+          <img class="cmp-before" id="cmp-before-img" draggable="false" src="assets/macro-fender.jpg" alt="Контрольная сетка геометрии крыла" />
           <div class="cmp-grid-overlay"></div>
         </div>
+        <div class="cmp-divider" aria-hidden="true"></div>
         <div class="cmp-handle" id="cmp-handle">↔</div>
         <div class="cmp-badge cmp-b-left">СТАПЕЛЬ · 3D-СЕТКА И ГРУНТ</div>
         <div class="cmp-badge cmp-b-right">ПОКРАСОЧНАЯ КАМЕРА · 118 МКМ</div>
@@ -849,32 +868,40 @@
     });
 
     // =========================================================================
-    // 2. INTERACTIVE DRAG SPLIT SLIDER
+    // 2. INTERACTIVE DRAG SPLIT SLIDER (POINTER CAPTURE + ZERO IMAGE DRAG!)
     // =========================================================================
     const cmpBox = document.getElementById('compare-box');
-    const beforeWrap = document.getElementById('cmp-before-wrap');
-    const beforeImg = document.getElementById('cmp-before-img');
-    const handle = document.getElementById('cmp-handle');
-
-    function syncBeforeWidth() {
-      beforeImg.style.width = cmpBox.clientWidth + 'px';
-    }
-    syncBeforeWidth();
-    window.addEventListener('resize', syncBeforeWidth);
+    let dragging = false;
 
     function setSplit(pct) {
-      const p = Math.max(6, Math.min(94, pct));
-      beforeWrap.style.width = p + '%';
-      handle.style.left = p + '%';
+      const p = Math.max(4, Math.min(96, pct));
+      cmpBox.style.setProperty('--pos', p.toFixed(2) + '%');
     }
-    let dragging = false;
-    cmpBox.addEventListener('pointerdown', (e) => { dragging = true; updateSplit(e); });
-    window.addEventListener('pointerup', () => { dragging = false; });
-    cmpBox.addEventListener('pointermove', (e) => { if (dragging) updateSplit(e); });
     function updateSplit(e) {
       const r = cmpBox.getBoundingClientRect();
       setSplit(((e.clientX - r.left) / r.width) * 100);
     }
+
+    cmpBox.addEventListener('dragstart', (e) => e.preventDefault());
+    cmpBox.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dragging = true;
+      try { cmpBox.setPointerCapture(e.pointerId); } catch (_) {}
+      updateSplit(e);
+    });
+    cmpBox.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+      updateSplit(e);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { cmpBox.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+    cmpBox.addEventListener('pointerup', endDrag);
+    cmpBox.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', () => { dragging = false; });
 
     // =========================================================================
     // 3. CLICKABLE BLUEPRINT CAR ZONE ESTIMATOR
