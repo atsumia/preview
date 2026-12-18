@@ -6,21 +6,20 @@
   <title>IQ Detailing — Детейлинг-студия в Краснодаре</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #07080a;
-      --bg-2: #0d0f13;
-      --surface: #12151b;
-      --ink: #f3f4f6;
-      --ink-dim: rgba(243, 244, 246, 0.64);
-      --line: rgba(255, 255, 255, 0.11);
+      --ink: #f4f4f2;
+      --ink-dim: rgba(244, 244, 242, 0.56);
+      --line: rgba(255, 255, 255, 0.1);
       --accent: #e52822;
-      --light-bg: #f3f3ef;
-      --light-ink: #111215;
-      --light-dim: rgba(17, 18, 21, 0.62);
-      --light-line: rgba(17, 18, 21, 0.12);
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --aura: rgba(229, 40, 34, 0.22);
+      --light-bg: #f4f3ef;
+      --light-ink: #111214;
+      --light-dim: rgba(17, 18, 20, 0.58);
+      --light-line: rgba(17, 18, 20, 0.1);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -31,17 +30,22 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: clip;
-    }
+    body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
     img { display: block; max-width: 100%; }
 
-    /* Fixed 3D Stage for Hero -> Coatings */
+    /* Full-bleed atmospheric studio aura that shifts with coating selection */
+    .studio-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(52% 52% at var(--ax, 50%) var(--ay, 48%), var(--aura) 0%, rgba(16, 18, 24, 0.32) 48%, rgba(7, 8, 10, 0) 78%);
+      transition: opacity 0.5s ease;
+    }
+
+    /* Fixed 3D Stage (Hero -> Coatings seamless flight) */
     #stage-3d {
       position: fixed;
       inset: 0;
@@ -49,168 +53,126 @@
       height: 100vh;
       pointer-events: none;
       z-index: 6;
-      transition: opacity 0.45s var(--ease-out);
+      transition: opacity 0.45s var(--ease);
     }
     #stage-3d.is-hidden { opacity: 0; }
 
-    /* Subtle film grain */
-    .grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 40;
-      opacity: 0.035;
-      background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
-      background-size: 4px 4px;
-    }
-
-    /* Header */
+    /* Adaptive transparent header (KILO-style minimal chrome) */
     .hdr {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      padding: 18px 40px;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      padding: 20px 44px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+      color: var(--ink);
+      transition: color 0.35s ease, padding 0.35s ease;
     }
     .hdr.scrolled {
-      background: rgba(7, 8, 10, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 15px 44px;
+      background: linear-gradient(180deg, rgba(7, 8, 10, 0.72) 0%, rgba(7, 8, 10, 0) 100%);
     }
     .hdr.on-light {
-      background: rgba(243, 243, 239, 0.84);
       color: var(--light-ink);
-      border-bottom: 1px solid rgba(17, 18, 21, 0.08);
+      background: linear-gradient(180deg, rgba(244, 243, 239, 0.88) 0%, rgba(244, 243, 239, 0) 100%);
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
       background: var(--accent);
       color: #fff;
       font-family: 'Unbounded', sans-serif;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 10.5px;
       letter-spacing: -0.04em;
     }
     .brand-text {
-      font-family: 'Unbounded', sans-serif;
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.04em;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     .nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
       font-size: 13px;
       font-weight: 500;
-      color: rgba(255,255,255,0.74);
+      opacity: 0.78;
     }
-    .hdr.on-light .nav { color: rgba(17,18,21,0.72); }
-    .nav a {
-      position: relative;
-      white-space: nowrap;
-      transition: color 0.25s ease;
-    }
-    .nav a:hover { color: currentColor; opacity: 1; }
-    .hdr-actions {
+    .nav a { white-space: nowrap; transition: opacity 0.2s ease; }
+    .nav a:hover { opacity: 1; }
+    .hdr-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       flex-shrink: 0;
     }
     .hdr-phone {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      opacity: 0.82;
+      font-size: 12px;
+      opacity: 0.7;
       white-space: nowrap;
     }
     .btn-head {
-      padding: 10px 18px;
-      border-radius: 8px;
-      background: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
       color: #090a0d;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 600;
       white-space: nowrap;
-      transition: transform 0.25s var(--ease-out), background 0.25s ease, color 0.25s ease;
+      transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease;
     }
     .btn-head:hover { transform: translateY(-1px); background: var(--accent); color: #fff; }
-    .hdr.on-light .btn-head { background: #111215; color: #fff; }
+    .hdr.on-light .btn-head { background: var(--light-ink); color: #fff; }
     .hdr.on-light .btn-head:hover { background: var(--accent); }
 
-    /* Section 1: HERO */
+    /* Section 1: HERO (Monumental KILO-style restraint) */
     .hero {
       position: relative;
+      z-index: 4;
       min-height: 100vh;
-      padding: 112px 40px 44px;
+      padding: 92px 44px 42px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
       overflow: hidden;
-      background:
-        radial-gradient(62% 52% at 50% 45%, rgba(229, 40, 34, 0.14) 0%, rgba(20, 24, 34, 0.45) 45%, rgba(7, 8, 10, 1) 85%);
     }
-    .hero-top-meta {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-    }
-    .hero-stage-word {
-      position: relative;
-      z-index: 3;
-      margin: auto 0;
-      text-align: center;
-      user-select: none;
-      padding: 40px 0;
+    .hero-word-wrap {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0 28px;
+      pointer-events: none;
+      z-index: 2;
     }
     .hero-giant {
       font-family: 'Unbounded', sans-serif;
       font-weight: 900;
-      font-size: clamp(32px, 8.6vw, 142px);
-      line-height: 0.92;
-      letter-spacing: -0.05em;
+      font-size: clamp(34px, 9.6vw, 158px);
+      line-height: 0.88;
+      letter-spacing: -0.055em;
       text-transform: uppercase;
       white-space: nowrap;
       margin: 0;
-      background: linear-gradient(180deg, #ffffff 15%, rgba(255,255,255,0.52) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 10%, rgba(255, 255, 255, 0.34) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       will-change: transform, opacity;
-    }
-    .hero-subline {
-      margin: 18px auto 0;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.45);
     }
     .hero-bottom {
       position: relative;
@@ -219,86 +181,73 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 28px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
     }
-    .hero-copy {
-      max-width: 470px;
-    }
+    .hero-copy { max-width: 390px; }
     .hero-copy h1 {
       margin: 0 0 8px;
-      font-size: clamp(20px, 2.2vw, 30px);
-      font-weight: 700;
-      line-height: 1.18;
+      font-size: clamp(18px, 1.65vw, 23px);
+      font-weight: 500;
+      line-height: 1.28;
       letter-spacing: -0.02em;
     }
     .hero-copy p {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 13.5px;
       line-height: 1.5;
       color: var(--ink-dim);
     }
     .hero-cta-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
-    .btn-primary {
-      padding: 15px 26px;
-      border-radius: 10px;
+    .btn-pill-w {
+      padding: 13px 24px;
+      border-radius: 999px;
       background: #fff;
-      color: #07080a;
-      font-weight: 700;
-      font-size: 14.5px;
+      color: #090a0d;
+      font-weight: 600;
+      font-size: 13.5px;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      transition: transform 0.28s var(--ease-out), background 0.25s ease, color 0.25s ease;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease;
     }
-    .btn-primary:hover { transform: translateY(-2px); background: var(--accent); color: #fff; }
-    .btn-ghost {
-      padding: 15px 24px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.22);
+    .btn-pill-w:hover { transform: translateY(-2px); background: var(--accent); color: #fff; }
+    .btn-pill-g {
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
       color: #fff;
-      font-weight: 600;
-      font-size: 14.5px;
+      font-weight: 500;
+      font-size: 13.5px;
+      white-space: nowrap;
       transition: border-color 0.25s ease, background 0.25s ease;
     }
-    .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+    .btn-pill-g:hover { border-color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.09); }
 
-    /* Section 2: COATINGS (KILO-style interactive 3D showcase) */
+    /* Section 2: COATINGS (Full-bleed stage, calm editorial left, floating Blender 3D right) */
     .coatings {
       position: relative;
-      min-height: 100vh;
-      padding: 120px 40px;
+      z-index: 4;
+      min-height: 104vh;
+      padding: 136px 44px;
       display: grid;
-      grid-template-columns: minmax(320px, 540px) 1fr;
+      grid-template-columns: minmax(320px, 470px) 1fr;
       align-items: center;
       gap: 48px;
-      background: radial-gradient(50% 60% at 72% 50%, var(--coat-glow, rgba(229, 40, 34, 0.16)) 0%, rgba(7, 8, 10, 1) 75%);
-      transition: background 0.6s ease;
     }
-    .coatings-left {
-      position: relative;
-      z-index: 10;
-    }
-    .eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
-      display: block;
-    }
+    .coatings-left { position: relative; z-index: 10; }
     .sec-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(28px, 3.6vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 0 0 34px;
+      font-size: clamp(32px, 3.6vw, 50px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      margin: 0 0 42px;
     }
     .coat-list {
       display: flex;
@@ -314,146 +263,110 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      opacity: 0.45;
-      transition: opacity 0.3s ease, padding-left 0.35s var(--ease-out);
+      opacity: 0.36;
+      transition: opacity 0.32s ease, padding-left 0.36s var(--ease);
     }
-    .coat-btn:hover { opacity: 0.8; }
-    .coat-btn.active {
-      opacity: 1;
-      padding-left: 14px;
+    .coat-btn:hover { opacity: 0.72; }
+    .coat-btn.active { opacity: 1; padding-left: 16px; position: relative; }
+    .coat-btn.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--coat-dot, var(--accent));
+      transform: translateY(-50%);
     }
-    .coat-btn .coat-name {
-      font-size: clamp(20px, 2vw, 27px);
-      font-weight: 700;
+    .coat-name {
+      font-size: clamp(20px, 1.9vw, 26px);
+      font-weight: 500;
       letter-spacing: -0.02em;
     }
-    .coat-btn .coat-tag {
+    .coat-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-dim);
       white-space: nowrap;
     }
-    .coat-btn.active .coat-tag { color: var(--accent); }
-    .coat-detail {
-      margin-top: 26px;
-      padding: 22px 24px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.035);
-      border: 1px solid rgba(255,255,255,0.09);
-      backdrop-filter: blur(12px);
+    .coat-note {
+      margin-top: 32px;
+      max-width: 420px;
     }
-    .coat-detail p {
-      margin: 0 0 16px;
+    .coat-note p {
+      margin: 0 0 18px;
       font-size: 14.5px;
-      line-height: 1.55;
-      color: rgba(243,244,246,0.82);
+      line-height: 1.6;
+      color: var(--ink-dim);
     }
     .coat-specs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
     }
     .coat-spec span {
       display: block;
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      margin-bottom: 4px;
-    }
-    .coat-spec strong {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .coatings-right {
-      position: relative;
-      min-height: 520px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
-      z-index: 10;
-    }
-    .coat-stage-hint {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.42);
-      padding: 10px 14px;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      background: rgba(7,8,10,0.55);
-      backdrop-filter: blur(8px);
+      color: rgba(244, 244, 242, 0.4);
+      margin-bottom: 4px;
     }
+    .coat-spec strong { font-size: 14.5px; font-weight: 600; }
 
-    /* Section 3: LIVE CALCULATOR + GLSL HYDROPHOBIC SHADER */
+    /* Section 3: CLEAN TABULAR PRICES + STUDIO MACRO WATER BEADS */
     .calc-section {
       position: relative;
       z-index: 12;
-      background: #090a0d;
-      border-top: 1px solid var(--line);
+      background: #07080a;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      min-height: 92vh;
+      grid-template-columns: 0.96fr 1.04fr;
+      min-height: 94vh;
+      align-items: center;
     }
     .calc-left {
-      padding: 96px 56px 96px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: 104px 48px 104px 44px;
+      position: relative;
+      z-index: 4;
     }
     .seg-toggle {
       display: inline-flex;
-      padding: 4px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      margin-bottom: 34px;
-      align-self: flex-start;
-      position: relative;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 38px;
     }
     .seg-btn {
-      padding: 10px 18px;
-      border-radius: 7px;
-      font-size: 13.5px;
-      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
       color: var(--ink-dim);
-      transition: background 0.25s ease, color 0.25s ease;
       white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    .seg-btn.active {
-      background: #fff;
-      color: #07080a;
-    }
-    .price-table {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--line);
-    }
+    .seg-btn.active { background: #fff; color: #07080a; font-weight: 600; }
+
+    .price-table { border-top: 1px solid var(--line); }
     .price-row {
       display: grid;
-      grid-template-columns: 155px 1fr auto;
+      grid-template-columns: 152px 1fr auto;
       align-items: baseline;
       gap: 20px;
-      padding: 20px 0;
+      padding: 22px 0;
       border-bottom: 1px solid var(--line);
-      transition: background 0.25s ease;
     }
-    .price-row:hover { background: rgba(255,255,255,0.02); }
     .price-val {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(20px, 2.2vw, 28px);
-      font-weight: 700;
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 500;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.03em;
       white-space: nowrap;
     }
-    .price-name {
-      font-size: 15.5px;
-      font-weight: 600;
-    }
+    .price-name { font-size: 15px; font-weight: 500; }
     .price-sub {
       display: block;
       font-size: 12.5px;
@@ -463,115 +376,120 @@
     }
     .price-time {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--ink-dim);
+      font-size: 11.5px;
+      color: rgba(244, 244, 242, 0.42);
       white-space: nowrap;
     }
 
-    .calc-right {
+    /* Photorealistic Studio Macro Stage with live specular sweep + parallax */
+    .macro-stage {
       position: relative;
-      min-height: 540px;
+      height: 100%;
+      min-height: 620px;
       overflow: hidden;
-      background: #050608;
-      border-left: 1px solid var(--line);
+      background: #07080a;
     }
-    #hydro-shader {
+    .macro-media {
+      position: absolute;
+      inset: -4%;
+      background: url('assets/macro-hydro.jpg') center/cover no-repeat;
+      will-change: transform;
+      animation: macroBreath 11s ease-in-out infinite alternate;
+      filter: contrast(1.06) brightness(0.95);
+    }
+    @keyframes macroBreath {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+    }
+    .macro-vignette {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, #07080a 0%, rgba(7, 8, 10, 0.55) 16%, rgba(7, 8, 10, 0) 42%),
+        linear-gradient(180deg, #07080a 0%, rgba(7, 8, 10, 0) 18%, rgba(7, 8, 10, 0) 82%, #07080a 100%);
     }
-    .shader-caption {
+    .macro-spec {
       position: absolute;
-      left: 32px;
-      right: 32px;
-      bottom: 32px;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 64%) var(--my, 50%), rgba(255, 255, 255, 0.14), rgba(229, 40, 34, 0.07) 36%, transparent 66%);
+      mix-blend-mode: screen;
+    }
+    .macro-float {
+      position: absolute;
+      right: 36px;
+      bottom: 36px;
       z-index: 4;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      padding: 20px 22px;
-      border-radius: 12px;
-      background: rgba(7, 8, 10, 0.62);
-      border: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(16px);
+      text-align: right;
+      pointer-events: none;
     }
-    .shader-caption strong {
+    .macro-float strong {
       display: block;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-    .shader-caption span {
-      font-size: 13px;
-      color: var(--ink-dim);
-    }
-    .shader-metric {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 26px;
-      font-weight: 600;
-      color: #fff;
-      white-space: nowrap;
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .macro-float span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.48);
     }
 
-    /* Section 4: LIGHT CURTAIN — REAL CARS IN BOX */
+    /* Section 4: ROUNDED LIGHT CURTAIN — REAL CARS */
     .light-curtain {
       position: relative;
       z-index: 15;
       background: var(--light-bg);
       color: var(--light-ink);
-      border-radius: 32px 32px 0 0;
-      margin-top: -24px;
-      padding: 108px 40px 116px;
-      box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.55);
+      border-radius: 36px 36px 0 0;
+      margin-top: -28px;
+      padding: 116px 44px 124px;
+      box-shadow: 0 -28px 90px rgba(0, 0, 0, 0.6);
     }
     .light-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 28px;
-      margin-bottom: 52px;
+      margin-bottom: 56px;
       flex-wrap: wrap;
     }
     .light-head h2 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(30px, 4.2vw, 56px);
-      line-height: 1.04;
+      font-size: clamp(32px, 4vw, 54px);
+      font-weight: 500;
+      line-height: 1.05;
       letter-spacing: -0.035em;
       margin: 0;
-      max-width: 720px;
+      max-width: 660px;
     }
     .light-head p {
-      max-width: 380px;
+      max-width: 360px;
       margin: 0;
-      font-size: 15px;
-      line-height: 1.55;
+      font-size: 14.5px;
+      line-height: 1.58;
       color: var(--light-dim);
     }
     .cases-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      perspective: 1200px;
+      gap: 28px;
     }
     .case-card {
-      position: relative;
       text-align: left;
-      background: #fff;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--light-line);
-      transition: transform 0.28s var(--ease-out), box-shadow 0.35s var(--ease-out);
-      transform-style: preserve-3d;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+      transition: transform 0.35s var(--ease);
     }
-    .case-card:hover {
-      box-shadow: 0 28px 60px rgba(17, 18, 21, 0.14);
-    }
+    .case-card:hover { transform: translateY(-4px); }
     .case-media {
       aspect-ratio: 16 / 10.5;
+      border-radius: 18px;
       overflow: hidden;
       background: #14161b;
     }
@@ -579,146 +497,102 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.65s var(--ease-out);
+      transition: transform 0.7s var(--ease);
     }
     .case-card:hover .case-media img { transform: scale(1.05); }
-    .case-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 14px;
-    }
-    .case-body h3 {
-      margin: 0 0 5px;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .case-body p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--light-dim);
-    }
-    .case-arrow {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--light-line);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 16px;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-    }
-    .case-card:hover .case-arrow {
-      background: var(--light-ink);
-      color: #fff;
-      transform: rotate(-45deg);
-    }
-
-    /* Reviews band inside light curtain */
-    .reviews-wrap {
-      margin-top: 92px;
-      padding-top: 64px;
-      border-top: 1px solid var(--light-line);
-    }
-    .reviews-head {
+    .case-meta {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 36px;
-      gap: 20px;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0 2px;
     }
-    .reviews-head h3 {
-      margin: 0;
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(22px, 2.5vw, 32px);
-      letter-spacing: -0.03em;
-    }
-    .rating-chip {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+    .case-meta h3 {
+      margin: 0 0 3px;
+      font-size: 17px;
       font-weight: 600;
-      color: var(--light-ink);
+      letter-spacing: -0.015em;
     }
-    .reviews-grid {
+    .case-meta p { margin: 0; font-size: 13px; color: var(--light-dim); }
+    .case-go {
+      font-size: 16px;
+      opacity: 0.45;
+      transition: transform 0.25s var(--ease), opacity 0.25s ease;
+    }
+    .case-card:hover .case-go { opacity: 1; transform: translate(2px, -2px); }
+
+    .reviews-wrap {
+      margin-top: 96px;
+      padding-top: 56px;
+      border-top: 1px solid var(--light-line);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 28px;
     }
-    .rev-card {
-      padding: 26px;
-      background: #fff;
-      border: 1px solid var(--light-line);
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-    .rev-card p {
-      margin: 0;
+    .rev-item p {
+      margin: 0 0 14px;
       font-size: 14.5px;
-      line-height: 1.58;
-      color: rgba(17,18,21,0.82);
+      line-height: 1.62;
+      color: rgba(17, 18, 20, 0.78);
     }
     .rev-author {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--light-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--light-dim);
     }
 
-    /* Section 5: MONUMENTAL DARK FOOTER (KILO loop) */
+    /* Section 5: MONUMENTAL DARK FOOTER (KILO mirror loop) */
     .footer {
       position: relative;
       z-index: 16;
-      background: #07080a;
+      background:
+        radial-gradient(60% 55% at 50% 82%, rgba(229, 40, 34, 0.16) 0%, rgba(7, 8, 10, 1) 74%);
       color: var(--ink);
-      padding: 88px 40px 28px;
+      padding: 96px 44px 26px;
       overflow: hidden;
     }
     .footer-top {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
+      grid-template-columns: 1.3fr 1fr 1fr;
       gap: 40px;
       padding-bottom: 64px;
       border-bottom: 1px solid var(--line);
     }
-    .footer-lead h2 {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(24px, 2.8vw, 38px);
-      line-height: 1.12;
-      margin: 0 0 18px;
+    .footer-top h2 {
+      font-size: clamp(26px, 2.8vw, 40px);
+      font-weight: 500;
+      line-height: 1.1;
       letter-spacing: -0.03em;
+      margin: 0 0 22px;
     }
     .footer-col h4 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      text-transform: uppercase;
+      font-size: 10.5px;
       letter-spacing: 0.14em;
-      color: var(--ink-dim);
-      margin: 0 0 14px;
+      text-transform: uppercase;
+      color: rgba(244, 244, 242, 0.42);
+      margin: 0 0 12px;
     }
     .footer-col p, .footer-col a {
       display: block;
       margin: 0 0 8px;
-      font-size: 15px;
-      line-height: 1.5;
-      color: rgba(243,244,246,0.88);
+      font-size: 14.5px;
+      color: rgba(244, 244, 242, 0.84);
     }
     .footer-col a:hover { color: var(--accent); }
     .footer-word {
       font-family: 'Unbounded', sans-serif;
       font-weight: 900;
-      font-size: clamp(46px, 12.2vw, 196px);
+      font-size: clamp(34px, 9.6vw, 158px);
       line-height: 0.86;
       letter-spacing: -0.055em;
       text-transform: uppercase;
+      white-space: nowrap;
       text-align: center;
-      margin: 44px 0 12px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.18) 100%);
+      margin: 52px 0 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 10%, rgba(255, 255, 255, 0.18) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       user-select: none;
@@ -727,227 +601,156 @@
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      color: rgba(255,255,255,0.42);
-      padding-top: 12px;
+      color: rgba(244, 244, 242, 0.38);
+      padding-top: 10px;
     }
 
-    /* Backdrop-blur Modal (KILO style) */
+    /* Compact KILO-style Frosted Dark Backdrop-Blur Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(7, 8, 10, 0.56);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      z-index: 120;
+      background: rgba(7, 8, 10, 0.38);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
       display: grid;
       place-items: center;
       padding: 24px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease-out);
+      transition: opacity 0.34s var(--ease);
     }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-card {
       width: 100%;
-      max-width: 580px;
-      background: rgba(18, 21, 27, 0.92);
-      border: 1px solid rgba(255,255,255,0.14);
+      max-width: 440px;
+      background: rgba(16, 18, 22, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 22px;
       color: #fff;
       overflow: hidden;
-      transform: translateY(24px) scale(0.96);
-      transition: transform 0.42s var(--ease-out);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.4s var(--ease);
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.55);
     }
-    .modal-backdrop.open .modal-card {
-      transform: translateY(0) scale(1);
-    }
-    .modal-img-wrap {
-      aspect-ratio: 16 / 9;
-      background: #0d0f13;
-      overflow: hidden;
-      display: none;
-    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+    .modal-img-wrap { aspect-ratio: 16 / 9.2; overflow: hidden; display: none; background: #0d0f13; }
     .modal-img-wrap.has-img { display: block; }
     .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .modal-inner { padding: 28px 30px 30px; }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-    .modal-head h3 {
-      margin: 0;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 21px;
-      line-height: 1.2;
-    }
+    .modal-inner { padding: 22px 24px 24px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+    .modal-head h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
     .modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid; place-items: center; font-size: 16px; flex-shrink: 0; opacity: 0.72;
     }
-    .modal-close:hover { background: rgba(255,255,255,0.1); }
-    .modal-desc {
-      margin: 0 0 20px;
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: rgba(243,244,246,0.78);
+    .modal-close:hover { opacity: 1; background: rgba(255, 255, 255, 0.08); }
+    .modal-desc { margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; color: var(--ink-dim); }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .modal-tags span {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      padding: 5px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07); color: rgba(255, 255, 255, 0.85);
     }
-    .modal-meta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .modal-chip {
-      padding: 7px 12px;
-      border-radius: 8px;
-      background: rgba(255,255,255,0.07);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-    }
-    .modal-form {
-      display: grid;
-      gap: 10px;
-    }
+    .modal-form { display: grid; gap: 8px; }
     .modal-form input {
-      width: 100%;
-      padding: 13px 15px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.05);
-      color: #fff;
-      font: inherit;
-      font-size: 14.5px;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff; font: inherit; font-size: 13.5px;
     }
-    .modal-form input::placeholder { color: rgba(255,255,255,0.42); }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-    .modal-actions .btn-primary { flex: 1; justify-content: center; }
+    .modal-form input::placeholder { color: rgba(255, 255, 255, 0.38); }
+    .modal-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .modal-actions .btn-pill-w { flex: 1; justify-content: center; padding: 12px 16px; }
+    .modal-actions .btn-pill-g { padding: 12px 16px; }
     .modal-ok {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(22, 163, 74, 0.16);
-      border: 1px solid rgba(22, 163, 74, 0.4);
-      font-size: 13.5px;
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: rgba(46, 204, 113, 0.14); color: #8af0b4; font-size: 12.5px;
     }
 
-    /* Responsive */
-    @media (max-width: 1020px) {
-      .coatings { grid-template-columns: 1fr; padding: 84px 24px; }
-      .coatings-right { min-height: 260px; }
+    @media (max-width: 1024px) {
+      .coatings { grid-template-columns: 1fr; padding-bottom: 420px; }
       .calc-section { grid-template-columns: 1fr; }
-      .calc-left { padding: 72px 24px; }
-      .calc-right { min-height: 360px; border-left: none; border-top: 1px solid var(--line); }
-      .cases-grid, .reviews-grid, .footer-top { grid-template-columns: 1fr 1fr; }
+      .macro-stage { min-height: 360px; }
+      .cases-grid, .reviews-wrap, .footer-top { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
-      .hdr { padding: 12px 16px; gap: 10px; }
+      .hdr, .hdr.scrolled { padding: 14px 16px; gap: 10px; }
       .nav, .hdr-phone { display: none; }
-      .brand-mark { width: 26px; height: 26px; font-size: 10.5px; }
+      .brand-mark { width: 24px; height: 24px; font-size: 10px; }
       .brand-text { font-size: 12.5px; }
-      .btn-head { padding: 8px 13px; font-size: 12px; }
-      .hero { padding: 84px 16px 28px; }
-      .hero-top-meta { font-size: 10px; }
-      .hero-bottom { flex-direction: column; align-items: flex-start; }
-      .hero-cta-group { width: 100%; }
-      .hero-cta-group .btn-primary, .hero-cta-group .btn-ghost { flex: 1; justify-content: center; padding: 13px 10px; font-size: 13px; white-space: nowrap; }
-      .coatings { padding: 72px 16px; }
-      .coatings-right { min-height: 210px; }
-      .coat-specs { grid-template-columns: 1fr; gap: 8px; }
-      .calc-left { padding: 64px 16px; }
-      .seg-toggle { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
-      .seg-btn { padding: 10px 6px; font-size: 12px; text-align: center; }
-      .price-row { grid-template-columns: 112px 1fr; gap: 10px; }
-      .price-time { grid-column: 2; font-size: 11px; }
-      .light-curtain { padding: 68px 16px 76px; border-radius: 22px 22px 0 0; }
-      .cases-grid, .reviews-grid, .footer-top { grid-template-columns: 1fr; }
-      .footer { padding: 64px 16px 24px; }
+      .btn-head { padding: 8px 14px; font-size: 12px; }
+      .hero { padding: 86px 16px 28px; }
+      .hero-bottom { flex-direction: column; align-items: stretch; gap: 16px; }
+      .hero-cta-group { flex-wrap: nowrap; gap: 8px; }
+      .btn-pill-w, .btn-pill-g { flex: 1; justify-content: center; padding: 12px 14px; font-size: 13px; }
+      .coatings { padding: 84px 16px 360px; }
+      .calc-left { padding: 72px 16px; }
+      .price-row { grid-template-columns: 112px 1fr; gap: 8px 12px; }
+      .price-time { grid-column: 2; }
+      .light-curtain { padding: 76px 16px 84px; border-radius: 24px 24px 0 0; }
+      .footer { padding: 72px 16px 24px; }
       .footer-bot { flex-direction: column; gap: 6px; }
-      .modal-inner { padding: 22px 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="studio-aura" id="studio-aura" aria-hidden="true"></div>
   <canvas id="stage-3d" aria-hidden="true"></canvas>
 
   <header class="hdr" id="hdr">
-    <a href="#hero" class="brand">
+    <a href="#top" class="brand">
       <span class="brand-mark">iQ</span>
-      <span class="brand-text">IQ Detailing</span>
+      <span class="brand-text">Detailing</span>
     </a>
-    <nav class="nav" aria-label="Навигация">
+    <nav class="nav" aria-label="Разделы">
       <a href="#coatings">Покрытия</a>
       <a href="#calc">Прайс</a>
       <a href="#cases">Работы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <div class="hdr-actions">
+    <div class="hdr-right">
       <a class="hdr-phone" href="tel:+79885003008">+7 (988) 500-30-08</a>
-      <button class="btn-head" type="button" data-open-booking="Запись в IQ Detailing">Записаться</button>
+      <button class="btn-head" type="button" data-open-modal="Запись на осмотр кузова">Записаться</button>
     </div>
   </header>
 
-  <main>
+  <main id="top">
     <!-- HERO -->
     <section class="hero" id="hero">
-      <div class="hero-top-meta">
-        <span>Краснодар · Индустриальная, 6</span>
-        <span>Ежедневно 10:00–20:00 · ★ 4.9</span>
-      </div>
-
-      <div class="hero-stage-word">
+      <div class="hero-word-wrap">
         <div class="hero-giant" id="hero-word">IQ DETAILING</div>
-        <div class="hero-subline">KRYTEX · БРОНЕПЛЁНКА · ПОЛИРОВКА · ШУМОИЗОЛЯЦИЯ</div>
       </div>
 
       <div class="hero-bottom">
         <div class="hero-copy">
-          <h1>Защита и блеск кузова, за которыми возвращаются</h1>
-          <p>Специализированный бокс в центре Краснодара: керамика, полиуретановая броня, глубокая полировка и восстановление салона без спешки.</p>
+          <h1>Защита и глубина лака под контрольным светом</h1>
+          <p>Керамика Krytex 9H, полиуретановая броня и восстановительная полировка в Краснодаре.</p>
         </div>
         <div class="hero-cta-group">
-          <button class="btn-primary" type="button" data-open-booking="Расчёт защиты кузова">Рассчитать защиту →</button>
-          <a class="btn-ghost" href="#coatings">Покрытия 3D</a>
+          <button class="btn-pill-w" type="button" data-open-modal="Подбор защиты кузова">Рассчитать защиту →</button>
+          <a class="btn-pill-g" href="#coatings">Покрытия</a>
         </div>
       </div>
     </section>
 
-    <!-- COATINGS (3D Persistent Speed-Form) -->
+    <!-- SECTION 2: INTERACTIVE 3D COATINGS -->
     <section class="coatings" id="coatings">
       <div class="coatings-left">
-        <span class="eyebrow">01 / Технология защиты</span>
-        <h2 class="sec-title">Четыре финиша под ваш кузов</h2>
+        <h2 class="sec-title">Четыре финиша<br>под ваш кузов</h2>
 
-        <div class="coat-list" role="tablist" aria-label="Выбор покрытия">
+        <div class="coat-list" role="tablist" aria-label="Типы покрытий">
           <button class="coat-btn active" type="button" data-coat="ceramic">
             <span class="coat-name">Керамика 9H</span>
             <span class="coat-tag">от 11 000 ₽</span>
           </button>
           <button class="coat-btn" type="button" data-coat="matte">
             <span class="coat-name">Матовый полиуретан</span>
-            <span class="coat-tag">стелс-защита</span>
+            <span class="coat-tag">стелс-сатин</span>
           </button>
           <button class="coat-btn" type="button" data-coat="ppf">
-            <span class="coat-name">Глянцевая бронеплёнка</span>
+            <span class="coat-name">Глянцевая броня PPF</span>
             <span class="coat-tag">от 1 500 ₽ / зона</span>
           </button>
           <button class="coat-btn" type="button" data-coat="vinyl">
@@ -956,26 +759,22 @@
           </button>
         </div>
 
-        <div class="coat-detail" id="coat-detail">
-          <p id="coat-desc">Многослойный состав Krytex усиливает глубину цвета, закрывает микропоры лака и даёт мощный гидрофобный эффект — вода и дорожная химия скатываются с кузова.</p>
+        <div class="coat-note">
+          <p id="coat-desc">Многослойный состав Krytex усиливает глубину цвета, закрывает микропоры лака и даёт мощный гидрофоб — вода и дорожная химия скатываются с кузова.</p>
           <div class="coat-specs">
-            <div class="coat-spec"><span>Толщина / Слой</span><strong id="coat-spec-1">9H · 2–3 слоя</strong></div>
-            <div class="coat-spec"><span>Срок работы</span><strong id="coat-spec-2">1–2 дня</strong></div>
-            <div class="coat-spec"><span>Ресурс</span><strong id="coat-spec-3">до 24 мес.</strong></div>
+            <div class="coat-spec"><span>Слой</span><strong id="spec-layer">2–3 слоя 9H</strong></div>
+            <div class="coat-spec"><span>Срок</span><strong id="spec-time">1–2 дня</strong></div>
+            <div class="coat-spec"><span>Ресурс</span><strong id="spec-life">до 3 лет</strong></div>
           </div>
         </div>
       </div>
-
-      <div class="coatings-right">
-        <div class="coat-stage-hint">Кликните покрытие слева — 3D-лак сменит материал и свет</div>
-      </div>
+      <div aria-hidden="true"></div>
     </section>
 
-    <!-- LIVE CALCULATOR + HYDROPHOBIC SHADER -->
+    <!-- SECTION 3: LIVE PRICE TABLE + STUDIO MACRO HYDROPHOBIC -->
     <section class="calc-section" id="calc">
       <div class="calc-left">
-        <span class="eyebrow">02 / Прозрачная смета</span>
-        <h2 class="sec-title" style="margin-bottom:22px;">Цены без скрытых доплат</h2>
+        <h2 class="sec-title" style="margin-bottom:28px;">Прозрачная смета<br>по классу кузова</h2>
 
         <div class="seg-toggle" role="tablist" aria-label="Класс автомобиля">
           <button class="seg-btn active" type="button" data-class="sedan">Седан</button>
@@ -983,7 +782,7 @@
           <button class="seg-btn" type="button" data-class="suv">Внедорожник</button>
         </div>
 
-        <div class="price-table" id="price-table">
+        <div class="price-table">
           <div class="price-row">
             <div class="price-val" data-base="11000">11 000 ₽</div>
             <div class="price-name">Обработка керамикой<span class="price-sub">Кузов, диски, стёкла, кожа и текстиль</span></div>
@@ -991,174 +790,163 @@
           </div>
           <div class="price-row">
             <div class="price-val" data-base="18500">18 500 ₽</div>
-            <div class="price-name">Бронирование зон риска<span class="price-sub">Полиуретановая защита бампера, фар, капота</span></div>
+            <div class="price-name">Бронирование зон риска<span class="price-sub">Полиуретан: бампер, фары, капот</span></div>
             <div class="price-time">1 день</div>
           </div>
           <div class="price-row">
             <div class="price-val" data-base="9500">9 500 ₽</div>
-            <div class="price-name">Восстановительная полировка<span class="price-sub">Удаление паутинки, голограмм и затёртостей</span></div>
-            <div class="price-time">от 6 часов</div>
+            <div class="price-name">Восстановительная полировка<span class="price-sub">Убираем паутинку и голограммы</span></div>
+            <div class="price-time">от 6 ч</div>
           </div>
           <div class="price-row">
             <div class="price-val" data-base="4500">4 500 ₽</div>
-            <div class="price-name">Химчистка подкапотного<span class="price-sub">Диэлектрический гель и консервация пластика</span></div>
+            <div class="price-name">Химчистка подкапотного<span class="price-sub">Диэлектрический гель и консервация</span></div>
             <div class="price-time">2 часа</div>
           </div>
           <div class="price-row">
             <div class="price-val" data-base="4000">4 000 ₽</div>
-            <div class="price-name">Шумоизоляция (за элемент)<span class="price-sub">Частичная или полная акустическая капсула</span></div>
-            <div class="price-time">от 3 часов</div>
+            <div class="price-name">Шумоизоляция<span class="price-sub">Арки, двери или полная капсула</span></div>
+            <div class="price-time">от 3 ч</div>
           </div>
           <div class="price-row">
             <div class="price-val" data-base="1500">1 500 ₽</div>
-            <div class="price-name">Ремонт и покрас кожи<span class="price-sub">Локальное восстановление боковин и руля</span></div>
-            <div class="price-time">от 2 часов</div>
+            <div class="price-name">Ремонт и покрас кожи<span class="price-sub">Локальное восстановление салона</span></div>
+            <div class="price-time">от 2 ч</div>
           </div>
         </div>
       </div>
 
-      <div class="calc-right">
-        <canvas id="hydro-shader" aria-hidden="true"></canvas>
-        <div class="shader-caption">
-          <div>
-            <strong>Живой гидрофобный слой SiO₂</strong>
-            <span>Поверхностное натяжение под контровым светом бокса — сдвигайте курсор</span>
-          </div>
-          <div class="shader-metric">112°</div>
+      <div class="macro-stage" id="macro-stage">
+        <div class="macro-media" id="macro-media"></div>
+        <div class="macro-spec" id="macro-spec"></div>
+        <div class="macro-vignette"></div>
+        <div class="macro-float">
+          <strong>112°</strong>
+          <span>Гидрофобный угол SiO₂</span>
         </div>
       </div>
     </section>
 
-    <!-- LIGHT CURTAIN: REAL BOX WORKS -->
+    <!-- SECTION 4: ROUNDED LIGHT CURTAIN — REAL STUDIO CARS -->
     <section class="light-curtain" id="cases">
       <div class="light-head">
-        <div>
-          <span class="eyebrow">03 / Реальные машины из бокса</span>
-          <h2>Результат под контрольным светом</h2>
-        </div>
-        <p>Каждый автомобиль проходит проверку под холодными и тёплыми лампами перед выдачей. Нажмите на любой кейс, чтобы посмотреть состав работ.</p>
+        <h2>Живые работы<br>из нашего бокса</h2>
+        <p>Каждый автомобиль проходит проверку под холодными и тёплыми лампами перед выдачей. Нажмите на проект — откроется состав работ.</p>
       </div>
 
       <div class="cases-grid">
         <button class="case-card" type="button" data-case="0">
-          <div class="case-media"><img src="assets/photo_10.jpg" alt="Mercedes-Maybach в боксе IQ Detailing" loading="lazy" /></div>
-          <div class="case-body">
-            <div><h3>Mercedes-Maybach S-Class</h3><p>Глубокая полировка · Керамика 2 слоя</p></div>
-            <span class="case-arrow">→</span>
+          <div class="case-media"><img src="assets/photo_2.jpg" alt="Mercedes-AMG G 63 в матовом полиуретане" /></div>
+          <div class="case-meta">
+            <div><h3>Mercedes-AMG G 63</h3><p>Полная оклейка в матовый полиуретан</p></div>
+            <span class="case-go">↗</span>
           </div>
         </button>
 
         <button class="case-card" type="button" data-case="1">
-          <div class="case-media"><img src="assets/photo_2.jpg" alt="Mercedes-AMG G 63 в матовом полиуретане" loading="lazy" /></div>
-          <div class="case-body">
-            <div><h3>Mercedes-AMG G 63</h3><p>Полная оклейка в матовый полиуретан</p></div>
-            <span class="case-arrow">→</span>
+          <div class="case-media"><img src="assets/photo_7.jpg" alt="Audi RS6 Avant в боксе IQ Detailing" /></div>
+          <div class="case-meta">
+            <div><h3>Audi RS6 Avant</h3><p>Глубокая полировка · Керамика Krytex 9H</p></div>
+            <span class="case-go">↗</span>
           </div>
         </button>
 
         <button class="case-card" type="button" data-case="2">
-          <div class="case-media"><img src="assets/photo_7.jpg" alt="Audi RS6 в IQ Detailing" loading="lazy" /></div>
-          <div class="case-body">
-            <div><h3>Audi RS6 Avant</h3><p>Бронирование передней части · Антихром</p></div>
-            <span class="case-arrow">→</span>
+          <div class="case-media"><img src="assets/photo_4.jpg" alt="Два BMW X5 и X6 в боксе IQ Detailing" /></div>
+          <div class="case-meta">
+            <div><h3>BMW X5 &amp; X6</h3><p>Комплексная броня PPF · Антихром</p></div>
+            <span class="case-go">↗</span>
           </div>
         </button>
 
         <button class="case-card" type="button" data-case="3">
-          <div class="case-media"><img src="assets/photo_5.jpg" alt="BMW X6M в IQ Detailing" loading="lazy" /></div>
-          <div class="case-body">
-            <div><h3>BMW X6 M Competition</h3><p>Комплексная защита плёнкой и керамикой</p></div>
-            <span class="case-arrow">→</span>
+          <div class="case-media"><img src="assets/photo_5.jpg" alt="BMW X6M Competition в IQ Detailing" /></div>
+          <div class="case-meta">
+            <div><h3>BMW X6M Competition</h3><p>Глянцевая бронеплёнка · Антидождь</p></div>
+            <span class="case-go">↗</span>
           </div>
         </button>
 
         <button class="case-card" type="button" data-case="4">
-          <div class="case-media"><img src="assets/photo_6.jpg" alt="Porsche Panamera в боксе IQ Detailing" loading="lazy" /></div>
-          <div class="case-body">
-            <div><h3>Porsche Panamera</h3><p>Восстановление глянца · Защита оптики</p></div>
-            <span class="case-arrow">→</span>
+          <div class="case-media"><img src="assets/photo_8.jpg" alt="BMW X5 в матовом сатине" /></div>
+          <div class="case-meta">
+            <div><h3>BMW X5 Stealth</h3><p>Сатиновый полиуретан 200 мкм · Антихром</p></div>
+            <span class="case-go">↗</span>
           </div>
         </button>
 
         <button class="case-card" type="button" data-case="5">
-          <div class="case-media"><img src="assets/photo_8.jpg" alt="Матовый BMW с табличкой IQ Detailing" loading="lazy" /></div>
-          <div class="case-body">
-            <div><h3>BMW X5 Stealth</h3><p>Сатиновая броня · Консервация дисков</p></div>
-            <span class="case-arrow">→</span>
+          <div class="case-media"><img src="assets/photo_3.jpg" alt="Студия IQ Detailing на Индустриальной, 6" /></div>
+          <div class="case-meta">
+            <div><h3>Студия IQ Detailing</h3><p>Бокс с контрольным светом · Индустриальная, 6</p></div>
+            <span class="case-go">↗</span>
           </div>
         </button>
       </div>
 
       <div class="reviews-wrap">
-        <div class="reviews-head">
-          <h3>Что пишут владельцы</h3>
-          <span class="rating-chip">★ 4.9 на Яндекс Картах · Краснодар</span>
-        </div>
-        <div class="reviews-grid">
-          <article class="rev-card">
-            <p>«Наверное, лучший детейлинг в городе. У всех какие-то ангары, а тут видно — всё изначально делалось как чистая студия. Забираешь машину как из салона.»</p>
-            <div class="rev-author">ERA T.</div>
-          </article>
-          <article class="rev-card">
-            <p>«Спасибо за оперативную работу: позвонили записаться на воскресенье на срочное озонирование с химчисткой салона — приняли в тот же день и убрали запах полностью.»</p>
-            <div class="rev-author">Aframe</div>
-          </article>
-          <article class="rev-card">
-            <p>«Обратился для комплексной полировки и керамики. Объяснили каждый этап, без навязывания лишнего, по срокам уложились точно в оговорённое время.»</p>
-            <div class="rev-author">Артём Сысаков</div>
-          </article>
-        </div>
+        <article class="rev-item">
+          <p>«У всех какие-то ангары, а тут всё изначально делали с умом. Броня и нанокерамика — как надо: закрыли кромки дверей, перед, пороги и полосу бампера.»</p>
+          <div class="rev-author">ERA T. · ★ 5.0</div>
+        </article>
+        <article class="rev-item">
+          <p>«Нужно было срочно озонирование с химчисткой салона в воскресенье — вытянули ребят с выходного, сделали качественно и спокойно.»</p>
+          <div class="rev-author">Aframe · ★ 5.0</div>
+        </article>
+        <article class="rev-item">
+          <p>«Делал комплексную обработку. Подробно объяснили каждый этап без навязывания лишнего, по срокам уложились точно в договорённое время.»</p>
+          <div class="rev-author">Артём Сысаков · ★ 5.0</div>
+        </article>
       </div>
     </section>
-
-    <!-- FOOTER -->
-    <footer class="footer" id="contacts">
-      <div class="footer-top">
-        <div class="footer-lead">
-          <h2>Пригоните авто на бесплатный осмотр лака</h2>
-          <button class="btn-primary" type="button" data-open-booking="Осмотр кузова в боксе">Записаться в бокс →</button>
-        </div>
-        <div class="footer-col">
-          <h4>Студия</h4>
-          <p>Краснодар, микрорайон Центральный</p>
-          <p>Индустриальная улица, 6</p>
-          <p>Ежедневно, 10:00–20:00</p>
-        </div>
-        <div class="footer-col">
-          <h4>Связь</h4>
-          <a href="tel:+79885003008">+7 (988) 500-30-08</a>
-          <a href="https://t.me/iQ_Detailing" target="_blank" rel="noopener">Telegram @iQ_Detailing</a>
-          <a href="#calc">Прайс по классам кузова</a>
-        </div>
-      </div>
-
-      <div class="footer-word" aria-hidden="true">IQ DETAILING</div>
-      <div class="footer-bot">
-        <span>IQ Detailing · Краснодар</span>
-        <span>Защита кузова · Полировка · Салон</span>
-      </div>
-    </footer>
   </main>
 
-  <!-- BACKDROP BLUR MODAL -->
+  <!-- SECTION 5: MONUMENTAL FOOTER -->
+  <footer class="footer" id="contacts">
+    <div class="footer-top">
+      <div>
+        <h2>Пригоните авто на бесплатный осмотр лака</h2>
+        <button class="btn-pill-w" type="button" data-open-modal="Запись на осмотр кузова в IQ Detailing">Записаться в бокс →</button>
+      </div>
+      <div class="footer-col">
+        <h4>Студия</h4>
+        <p>Краснодар, Индустриальная, 6</p>
+        <p>Ежедневно, 10:00–20:00</p>
+        <p>★ 4.9 на Яндекс Картах · 69 отзывов</p>
+      </div>
+      <div class="footer-col">
+        <h4>Связь</h4>
+        <a href="tel:+79885003008">+7 (988) 500-30-08</a>
+        <a href="https://t.me/iQ_Detailing" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a href="#calc">Прайс по классам кузова</a>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">IQ DETAILING</div>
+    <div class="footer-bot">
+      <span>IQ Detailing · Краснодар</span>
+      <span>Защита кузова · Полировка · Салон</span>
+    </div>
+  </footer>
+
+  <!-- COMPACT KILO-STYLE FROSTED MODAL -->
   <div class="modal-backdrop" id="modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-img-wrap" id="modal-img-wrap"><img id="modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" /></div>
+      <div class="modal-img-wrap" id="modal-img-wrap"><img id="modal-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" /></div>
       <div class="modal-inner">
         <div class="modal-head">
           <h3 id="modal-title">Запись в IQ Detailing</h3>
           <button class="modal-close" type="button" id="modal-close" aria-label="Закрыть">×</button>
         </div>
-        <p class="modal-desc" id="modal-desc">Оставьте модель авто и телефон — мастер оценит состояние лака и назовёт точную смету в течение 15 минут.</p>
-        <div class="modal-meta-row" id="modal-chips"></div>
+        <p class="modal-desc" id="modal-desc">Укажите модель и контакт — мастер сориентирует по срокам и точной смете.</p>
+        <div class="modal-tags" id="modal-tags"></div>
         <form class="modal-form" id="modal-form">
-          <input type="text" id="f-car" placeholder="Модель и год авто (например, BMW X5 2023)" required />
-          <input type="tel" id="f-phone" placeholder="Телефон или @telegram" required />
+          <input type="text" name="car" placeholder="Модель авто (например, BMW X5)" required />
+          <input type="text" name="contact" placeholder="Телефон или @telegram" required />
           <div class="modal-actions">
-            <button class="btn-primary" type="submit">Отправить мастеру →</button>
-            <a class="btn-ghost" href="https://t.me/iQ_Detailing" target="_blank" rel="noopener" style="text-align:center;">Telegram</a>
+            <button class="btn-pill-w" type="submit">Отправить →</button>
+            <a class="btn-pill-g" href="https://t.me/iQ_Detailing" target="_blank" rel="noopener">Telegram</a>
           </div>
-          <div class="modal-ok" id="modal-ok">Заявка принята! Мастер IQ Detailing свяжется с вами в ближайшее время.</div>
+          <div class="modal-ok" id="modal-ok">Заявка принята — мастер свяжется в ближайшее время.</div>
         </form>
       </div>
     </div>
@@ -1168,629 +956,506 @@
   <script src="libs/gsap.min.js"></script>
   <script src="libs/ScrollTrigger.min.js"></script>
   <script src="libs/three.min.js"></script>
+  <script src="libs/GLTFLoader.js"></script>
+  <script src="assets/model-b64.js"></script>
   <script>
-    (() => {
-      gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger);
 
-      // Smooth inertial scroll (Lenis)
-      const lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-      });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-      window.__lenis = lenis;
+    // Lenis smooth scroll
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
 
-      // Anchor smooth scroll
-      document.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener('click', (e) => {
-          const target = document.querySelector(a.getAttribute('href'));
-          if (target) {
-            e.preventDefault();
-            lenis.scrollTo(target, { offset: 0 });
-          }
-        });
-      });
+    // Adaptive header polarity
+    const hdr = document.getElementById('hdr');
+    const stageEl = document.getElementById('stage-3d');
+    const auraEl = document.getElementById('studio-aura');
+    ScrollTrigger.create({
+      trigger: '#hero', start: 'top top', end: 'bottom top',
+      onLeave: () => hdr.classList.add('scrolled'),
+      onEnterBack: () => hdr.classList.remove('scrolled')
+    });
+    ScrollTrigger.create({
+      trigger: '#cases', start: 'top 74px', end: 'bottom 74px',
+      onEnter: () => hdr.classList.add('on-light'),
+      onLeave: () => hdr.classList.remove('on-light'),
+      onEnterBack: () => hdr.classList.add('on-light'),
+      onLeaveBack: () => hdr.classList.remove('on-light')
+    });
+    ScrollTrigger.create({
+      trigger: '#calc', start: 'top 62%',
+      onEnter: () => { stageEl.classList.add('is-hidden'); auraEl.style.opacity = '0'; },
+      onLeaveBack: () => { stageEl.classList.remove('is-hidden'); auraEl.style.opacity = '1'; }
+    });
 
-      // Header state + light curtain detection
-      const hdr = document.getElementById('hdr');
-      const lightSec = document.getElementById('cases');
-      const stage3d = document.getElementById('stage-3d');
-      function updateChrome() {
-        const y = window.scrollY;
-        hdr.classList.toggle('scrolled', y > 40);
-        const r = lightSec.getBoundingClientRect();
-        hdr.classList.toggle('on-light', r.top <= 70 && r.bottom > 70);
+    // Interactive macro specular sweep + subtle parallax
+    const macroStage = document.getElementById('macro-stage');
+    const macroSpec = document.getElementById('macro-spec');
+    const macroMedia = document.getElementById('macro-media');
+    macroStage.addEventListener('pointermove', (e) => {
+      const r = macroStage.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      macroSpec.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      macroSpec.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      gsap.to(macroMedia, { x: (px - 0.5) * -18, y: (py - 0.5) * -14, duration: 0.7, ease: 'power2.out' });
+    });
+
+    // =========================================================================
+    // 1. THREE.JS + REAL BLENDER 5.3 GLB CERAMIC BOTTLE + STUDIO PMREM LIGHTS
+    // =========================================================================
+    const COATINGS = {
+      ceramic: {
+        bodyColor: 0x0b0d12, bodyMetal: 0.22, bodyRough: 0.06, clearcoat: 1.0,
+        ringColor: 0xe52822, lightColor: 0xff3d33, aura: 'rgba(229, 40, 34, 0.24)', dot: '#e52822',
+        labelBg: '#0c0e13', labelFg: '#ffffff', labelAcc: '#e52822',
+        code: '9H', subtitle: 'CERAMIC HYDROPHOBIC', footer: 'KRYTEX · 50 ML · SiO2',
+        desc: 'Многослойный состав Krytex усиливает глубину цвета, закрывает микропоры лака и даёт мощный гидрофоб — вода и дорожная химия скатываются с кузова.',
+        layer: '2–3 слоя 9H', time: '1–2 дня', life: 'до 3 лет'
+      },
+      matte: {
+        bodyColor: 0x20252e, bodyMetal: 0.42, bodyRough: 0.48, clearcoat: 0.08,
+        ringColor: 0xb9c6d6, lightColor: 0x9ec0ff, aura: 'rgba(128, 162, 224, 0.22)', dot: '#9ec0ff',
+        labelBg: '#1c2028', labelFg: '#f0f4f8', labelAcc: '#9ec0ff',
+        code: 'TPU', subtitle: 'SATIN MATTE ARMOR', footer: 'STEALTH 200 MKM · PPF',
+        desc: 'Полиуретан с глубоким сатиновым финишем переводит заводской глянец в бархатный стелс и одновременно защищает кузов от сколов, пескоструя и реагентов.',
+        layer: '200 мкм TPU', time: '4–5 дней', life: 'до 7 лет'
+      },
+      ppf: {
+        bodyColor: 0xdfe7f2, bodyMetal: 0.55, bodyRough: 0.07, clearcoat: 1.0,
+        ringColor: 0x62d4ff, lightColor: 0x8de0ff, aura: 'rgba(110, 210, 255, 0.22)', dot: '#62d4ff',
+        labelBg: '#eef3f9', labelFg: '#0c1118', labelAcc: '#0077b6',
+        code: 'PPF', subtitle: 'OPTICAL GLOSS SHIELD', footer: 'SELF-HEAL · 190 MKM',
+        desc: 'Оптически прозрачная бронеплёнка с самозатягивающимся верхним слоем: мелкие царапины от моек исчезают сами на солнце или в тёплом боксе.',
+        layer: '190 мкм PPF', time: '1–4 дня', life: 'до 7 лет'
+      },
+      vinyl: {
+        bodyColor: 0x5c0c12, bodyMetal: 0.72, bodyRough: 0.16, clearcoat: 0.95,
+        ringColor: 0xff5a3d, lightColor: 0xff6b45, aura: 'rgba(232, 68, 42, 0.26)', dot: '#ff5a3d',
+        labelBg: '#3a080d', labelFg: '#fff5f2', labelAcc: '#ff6b45',
+        code: 'CAST', subtitle: 'CARMINE METALLIC', footer: 'FULL WRAP · 100 MKM',
+        desc: 'Премиальные литые виниловые плёнки для полной смены образа автомобиля с подворотом в проёмы и сохранением родного заводского лака под плёнкой.',
+        layer: '100 мкм Cast', time: '4–5 дней', life: 'до 5 лет'
       }
-      window.addEventListener('scroll', updateChrome, { passive: true });
-      updateChrome();
+    };
 
-      // ============================================================
-      // 1. THREE.JS PERSISTENT 3D SPEED-FORM (HERO -> COATINGS)
-      // ============================================================
-      let coatMesh = null;
-      let coatMat = null;
-      let accentLight = null;
-      let crystals = [];
-      let scrollProgress3D = 0;
-      let spinOffset = { y: 0, scale: 1 };
-      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    function makeFrontLabelTexture(cfg) {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 1024;
+      const g = c.getContext('2d');
 
-      try {
-        const canvas = document.getElementById('stage-3d');
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.25;
+      // Rich subtle metallic sheen gradient across label
+      const bgGrad = g.createLinearGradient(0, 0, 1024, 1024);
+      bgGrad.addColorStop(0, cfg.labelBg);
+      bgGrad.addColorStop(0.5, cfg.labelBg);
+      bgGrad.addColorStop(1, cfg.labelBg);
+      g.fillStyle = bgGrad;
+      g.fillRect(0, 0, 1024, 1024);
 
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 50);
-        camera.position.set(0, 0.15, 6.2);
+      // Subtle vertical specular highlight band
+      const gloss = g.createLinearGradient(200, 0, 824, 0);
+      gloss.addColorStop(0, 'rgba(255,255,255,0)');
+      gloss.addColorStop(0.5, 'rgba(255,255,255,0.06)');
+      gloss.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gloss;
+      g.fillRect(0, 0, 1024, 1024);
 
-        // Procedural Studio Detailing-Box Hex LED Environment Map
-        const envCanvas = document.createElement('canvas');
-        envCanvas.width = 1024;
-        envCanvas.height = 512;
-        const ctx = envCanvas.getContext('2d');
-        ctx.fillStyle = '#07090d';
-        ctx.fillRect(0, 0, 1024, 512);
-        // Bright studio ceiling strips + hex panels
-        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
-        ctx.lineWidth = 6;
-        for (let i = 0; i < 6; i++) {
-          ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#dce8ff';
-          ctx.fillRect(70 + i * 155, 42, 92, 16);
-          ctx.fillRect(110 + i * 140, 96, 68, 10);
-        }
-        // Subtle red IQ box accent reflection strip
-        const redGrad = ctx.createLinearGradient(0, 220, 1024, 260);
-        redGrad.addColorStop(0, 'rgba(229,40,34,0.0)');
-        redGrad.addColorStop(0.22, 'rgba(229,40,34,0.85)');
-        redGrad.addColorStop(0.5, 'rgba(255,255,255,0.2)');
-        redGrad.addColorStop(0.85, 'rgba(70,130,255,0.55)');
-        redGrad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = redGrad;
-        ctx.fillRect(0, 210, 1024, 55);
+      // Hairline top & bottom anodized trim bars
+      g.fillStyle = cfg.labelAcc;
+      g.fillRect(140, 84, 744, 6);
+      g.globalAlpha = 0.24;
+      g.fillStyle = cfg.labelFg;
+      g.fillRect(140, 926, 744, 2);
+      g.globalAlpha = 1;
 
-        const envTex = new THREE.CanvasTexture(envCanvas);
-        envTex.mapping = THREE.EquirectangularReflectionMapping;
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const envRT = pmrem.fromEquirectangular(envTex);
-        scene.environment = envRT.texture;
-        envTex.dispose();
+      // Safe centered margins (x: 180..844 -> NEVER clips on curved bottle sides!)
+      g.textAlign = 'center';
+      // iQ red/accent badge
+      g.fillStyle = cfg.labelAcc;
+      g.fillRect(442, 166, 140, 62);
+      g.fillStyle = '#ffffff';
+      g.font = '800 34px Manrope, sans-serif';
+      g.fillText('iQ', 512, 209);
 
-        // High-res label generator for 3D Ceramic/Protection Bottle
-        function makeBottleLabel(code, subtitle, bg1, bg2, accent, ink) {
-          const c = document.createElement('canvas');
-          c.width = 1024; c.height = 1024;
-          const g = c.getContext('2d');
-          const gr = g.createLinearGradient(0, 0, 1024, 1024);
-          gr.addColorStop(0, bg1); gr.addColorStop(0.5, bg2); gr.addColorStop(1, bg1);
-          g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+      // Hero coating code (fitted safely inside center 60%)
+      g.fillStyle = cfg.labelFg;
+      const codeSize = cfg.code.length >= 4 ? 148 : 186;
+      g.font = `800 ${codeSize}px Manrope, sans-serif`;
+      g.fillText(cfg.code, 512, 470);
 
-          // Subtle technical grid lines
-          g.strokeStyle = 'rgba(255,255,255,0.06)';
-          g.lineWidth = 2;
-          for (let y = 140; y < 880; y += 140) {
-            g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke();
-          }
+      // Thin divider
+      g.fillStyle = cfg.labelAcc;
+      g.fillRect(392, 535, 240, 5);
 
-          // Front label centered at x=512 (repeated nicely)
-          const drawFace = (cx) => {
-            // Red IQ badge
-            g.fillStyle = accent;
-            g.beginPath(); g.roundRect(cx - 58, 175, 116, 116, 22); g.fill();
-            g.fillStyle = '#ffffff';
-            g.font = '900 58px Unbounded, sans-serif';
-            g.textAlign = 'center';
-            g.fillText('iQ', cx, 254);
+      // Subtitle
+      g.fillStyle = cfg.labelFg;
+      g.globalAlpha = 0.86;
+      g.font = '600 32px JetBrains Mono, monospace';
+      g.fillText(cfg.subtitle, 512, 620);
 
-            // Big product code
-            g.fillStyle = ink;
-            g.font = '900 132px Unbounded, sans-serif';
-            g.fillText(code, cx, 470);
+      // Specs line
+      g.globalAlpha = 0.5;
+      g.font = '500 24px JetBrains Mono, monospace';
+      g.fillText(cfg.footer, 512, 860);
+      g.globalAlpha = 1;
 
-            // Divider line
-            g.fillStyle = accent;
-            g.fillRect(cx - 140, 520, 280, 6);
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = 8;
+      tex.flipY = false;
+      tex.needsUpdate = true;
+      return tex;
+    }
 
-            // Subtitle
-            g.fillStyle = ink;
-            g.globalAlpha = 0.85;
-            g.font = '600 32px Manrope, sans-serif';
-            g.fillText(subtitle, cx, 595);
-            g.font = '500 24px "JetBrains Mono", monospace';
-            g.globalAlpha = 0.58;
-            g.fillText('KRASNODAR STUDIO LAB · 50 ML', cx, 660);
-            g.globalAlpha = 1;
-          };
-          drawFace(512);
+    function buildStudioEnv(renderer) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const env = new THREE.Scene();
+      env.background = new THREE.Color(0x0b0d12);
+      const panels = [
+        { pos: [0, 7, 2], rot: [Math.PI / 2, 0, 0], size: [14, 4], color: 0xffffff },
+        { pos: [-7, 2, 4], rot: [0, Math.PI / 3, 0], size: [4, 12], color: 0xffeae6 },
+        { pos: [7, 2, 4], rot: [0, -Math.PI / 3, 0], size: [4, 12], color: 0xdce8ff },
+        { pos: [0, 1, -8], rot: [0, 0, 0], size: [12, 10], color: 0x2a2f3d },
+        { pos: [3, -5, 4], rot: [-Math.PI / 2, 0, 0], size: [10, 4], color: 0x1c202a }
+      ];
+      panels.forEach((p) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(p.size[0], p.size[1]),
+          new THREE.MeshBasicMaterial({ color: p.color, side: THREE.DoubleSide })
+        );
+        m.position.set(...p.pos);
+        m.rotation.set(...p.rot);
+        env.add(m);
+      });
+      const rt = pmrem.fromScene(env, 0.035);
+      pmrem.dispose();
+      return rt.texture;
+    }
 
-          const tex = new THREE.CanvasTexture(c);
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = 8;
-          return tex;
-        }
+    const renderer = new THREE.WebGLRenderer({ canvas: stageEl, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    renderer.outputEncoding = THREE.sRGBEncoding;
 
-        const labelTex = {
-          ceramic: makeBottleLabel('9H', 'CERAMIC HYDROPHOBIC', '#0c0f15', '#1b202b', '#e52822', '#ffffff'),
-          matte: makeBottleLabel('TPU', 'STEALTH MATTE ARMOR', '#1e2127', '#30353e', '#94a3b8', '#f3f4f6'),
-          ppf: makeBottleLabel('PPF', 'OPTICAL GLOSS SHIELD', '#cfd6e0', '#eef2f7', '#e52822', '#0b0d12'),
-          vinyl: makeBottleLabel('CAST', 'CARMINE METALLIC', '#6d0c0a', '#b81915', '#ffffff', '#ffffff'),
-        };
+    const scene = new THREE.Scene();
+    scene.environment = buildStudioEnv(renderer);
 
-        // Sleek Sculpted 3D Detailing Coating Bottle (KILO-grade hero object)
-        const rig = new THREE.Group();
-        coatMesh = new THREE.Group();
-        rig.add(coatMesh);
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.1, 6.2);
 
-        coatMat = new THREE.MeshPhysicalMaterial({
-          map: labelTex.ceramic,
-          color: new THREE.Color('#ffffff'),
-          metalness: 0.35,
-          roughness: 0.14,
-          clearcoat: 1.0,
-          clearcoatRoughness: 0.04,
-          envMapIntensity: 1.65,
-        });
+    scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(4, 5, 6);
+    scene.add(keyLight);
 
-        // Main cylindrical body (rotated Math.PI so u=0.5 faces +Z camera directly)
-        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.76, 2.08, 72, 1, true), coatMat);
-        body.rotation.y = Math.PI;
-        coatMesh.add(body);
+    const rimLight = new THREE.PointLight(COATINGS.ceramic.lightColor, 4.5, 16);
+    rimLight.position.set(-3.4, 2.0, 2.6);
+    scene.add(rimLight);
 
-        // Top & bottom beveled metal shoulders
-        const metalMat = new THREE.MeshPhysicalMaterial({
-          color: 0xd8dee6, metalness: 0.92, roughness: 0.16, clearcoat: 0.8, envMapIntensity: 1.8,
-        });
-        const topShoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.76, 0.28, 72), metalMat);
-        topShoulder.position.y = 1.18;
-        coatMesh.add(topShoulder);
+    const backRim = new THREE.PointLight(0xffffff, 2.4, 14);
+    backRim.position.set(3.2, -1.2, -2.5);
+    scene.add(backRim);
 
-        const bottomCap = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.72, 0.14, 72), metalMat);
-        bottomCap.position.y = -1.11;
-        coatMesh.add(bottomCap);
+    // Bottle rig + crystal optical droplets (smooth glossy spheres, NOT rough rocks)
+    const heroRig = new THREE.Group();
+    scene.add(heroRig);
 
-        // Neck ring accent (IQ red anodized ring)
-        const ringMat = new THREE.MeshPhysicalMaterial({
-          color: 0xe52822, metalness: 0.65, roughness: 0.22, clearcoat: 1.0,
-        });
-        const neckRing = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 0.09, 64), ringMat);
-        neckRing.position.y = 1.35;
-        coatMesh.add(neckRing);
+    let bodyMat = null, labelMat = null, ringMat = null, bottleRoot = null;
+    const labelTexCache = {};
 
-        // Precision Matte-Black Pipette Cap
-        const capMat = new THREE.MeshPhysicalMaterial({
-          color: 0x121418, metalness: 0.25, roughness: 0.38, clearcoat: 0.3,
-        });
-        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.37, 0.42, 48), capMat);
-        cap.position.y = 1.60;
-        coatMesh.add(cap);
+    // Decode local Blender 5.3 GLB cleanly with zero CORS issues
+    const binStr = atob(window.__GLB_B64__);
+    const bytes = new Uint8Array(binStr.length);
+    for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
 
-        window.__labelTex = labelTex;
-        window.__ringMat = ringMat;
+    const loader = new THREE.GLTFLoader();
+    loader.parse(bytes.buffer, '', (gltf) => {
+      bottleRoot = gltf.scene;
+      bottleRoot.position.y = -0.22;
+      bottleRoot.scale.setScalar(1.02);
 
-        // Floating SiO2 Ceramic Drops (fade out cleanly as you scroll into Coatings)
-        const crysGeo = new THREE.OctahedronGeometry(0.13, 1);
-        const crysMat = new THREE.MeshPhysicalMaterial({
-          color: 0xffffff,
-          metalness: 0.15,
-          roughness: 0.04,
-          transmission: 0.78,
-          thickness: 0.7,
-          clearcoat: 1,
-          envMapIntensity: 2.2,
-        });
-        const coords = [
-          [-1.55, 0.72, 0.35, 0.88],
-          [1.52, -0.62, 0.45, 1.05],
-          [-1.25, -0.82, -0.2, 0.65],
-          [1.35, 0.85, -0.25, 0.72],
-        ];
-        coords.forEach(([cx, cy, cz, s]) => {
-          const m = new THREE.Mesh(crysGeo, crysMat);
-          m.position.set(cx, cy, cz);
-          m.scale.setScalar(s);
-          m.userData = { bx: cx, by: cy, bz: cz, baseScale: s, phase: Math.random() * Math.PI * 2 };
-          rig.add(m);
-          crystals.push(m);
-        });
-
-        scene.add(rig);
-
-        // Lighting
-        const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-        keyLight.position.set(3.5, 4.2, 4.5);
-        scene.add(keyLight);
-
-        accentLight = new THREE.PointLight(0xe52822, 6.5, 12);
-        accentLight.position.set(-2.8, -1.2, 2.6);
-        scene.add(accentLight);
-
-        const rimLight = new THREE.PointLight(0x6da6ff, 4.0, 12);
-        rimLight.position.set(2.8, 2.4, -1.8);
-        scene.add(rimLight);
-
-        // Scroll choreography: Hero center -> Coatings right side
-        ScrollTrigger.create({
-          trigger: '#hero',
-          start: 'top top',
-          endTrigger: '#coatings',
-          end: 'center center',
-          scrub: true,
-          onUpdate: (self) => { scrollProgress3D = self.progress; },
-        });
-
-        ScrollTrigger.create({
-          trigger: '#calc',
-          start: 'top 78%',
-          onEnter: () => stage3d.classList.add('is-hidden'),
-          onLeaveBack: () => stage3d.classList.remove('is-hidden'),
-        });
-
-        window.addEventListener('pointermove', (e) => {
-          pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
-          pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
-        });
-
-        window.addEventListener('resize', () => {
-          camera.aspect = window.innerWidth / window.innerHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        const clock = new THREE.Clock();
-        function renderLoop() {
-          requestAnimationFrame(renderLoop);
-          const t = clock.getElapsedTime();
-          pointer.x += (pointer.tx - pointer.x) * 0.06;
-          pointer.y += (pointer.ty - pointer.y) * 0.06;
-
-          const isMobile = window.innerWidth < 1020;
-          const targetX = isMobile ? 0 : scrollProgress3D * 1.48;
-          const targetY = isMobile ? 0.12 - scrollProgress3D * 0.6 : -0.08 + Math.sin(t * 1.1) * 0.06;
-          const targetScale = (isMobile ? 0.56 : 0.86 + scrollProgress3D * 0.06) * spinOffset.scale;
-
-          rig.position.x = targetX + pointer.x * 0.1;
-          rig.position.y = targetY - pointer.y * 0.07;
-          rig.scale.setScalar(targetScale);
-
-          // Hero tilted dynamically -> straightens upright cleanly on scroll (KILO choreography)
-          coatMesh.rotation.z = -0.24 * (1 - scrollProgress3D) + pointer.x * 0.04;
-          coatMesh.rotation.x = 0.08 + Math.sin(t * 0.8) * 0.03 + pointer.y * 0.1;
-          coatMesh.rotation.y = scrollProgress3D * Math.PI * 2.0 + spinOffset.y + Math.sin(t * 0.55) * 0.14 + pointer.x * 0.25;
-
-          // Crystals fade out smoothly before Coatings section so text stays 100% clean
-          const crysVis = Math.max(0, 1 - scrollProgress3D * 1.65);
-          crystals.forEach((m, idx) => {
-            const p = m.userData.phase;
-            const spread = 1 + scrollProgress3D * 0.55;
-            m.position.x = m.userData.bx * spread;
-            m.position.y = m.userData.by + Math.sin(t * 1.3 + p) * 0.12;
-            m.rotation.x = t * 0.5 + idx;
-            m.rotation.y = t * 0.7 + idx;
-            m.scale.setScalar(m.userData.baseScale * crysVis);
-            m.visible = crysVis > 0.02;
+      bottleRoot.traverse((child) => {
+        if (!child.isMesh) return;
+        const n = child.name;
+        if (n.includes('BottleBody')) {
+          bodyMat = new THREE.MeshPhysicalMaterial({
+            color: COATINGS.ceramic.bodyColor,
+            metalness: COATINGS.ceramic.bodyMetal,
+            roughness: COATINGS.ceramic.bodyRough,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.04,
+            envMapIntensity: 1.75
           });
-
-          renderer.render(scene, camera);
+          child.material = bodyMat;
+        } else if (n.includes('BottleLabel')) {
+          labelTexCache.ceramic = makeFrontLabelTexture(COATINGS.ceramic);
+          labelMat = new THREE.MeshPhysicalMaterial({
+            map: labelTexCache.ceramic,
+            metalness: 0.12,
+            roughness: 0.22,
+            clearcoat: 0.65,
+            clearcoatRoughness: 0.14,
+            envMapIntensity: 1.25
+          });
+          child.material = labelMat;
+        } else if (n.includes('AccentRing')) {
+          ringMat = new THREE.MeshPhysicalMaterial({
+            color: COATINGS.ceramic.ringColor,
+            metalness: 0.88,
+            roughness: 0.16,
+            clearcoat: 0.8,
+            envMapIntensity: 1.8
+          });
+          child.material = ringMat;
+        } else if (n.includes('CapKnurl') || n.includes('BaseTrim')) {
+          child.material = new THREE.MeshStandardMaterial({
+            color: 0x161920,
+            metalness: 0.9,
+            roughness: 0.24,
+            envMapIntensity: 1.7
+          });
+        } else if (n.includes('DropperBulb')) {
+          child.material = new THREE.MeshStandardMaterial({
+            color: 0x101217,
+            metalness: 0.08,
+            roughness: 0.52,
+            envMapIntensity: 0.9
+          });
         }
-        renderLoop();
-      } catch (err) {
-        console.warn('3D fallback:', err);
-      }
+      });
 
-      // Hero giant word parallax on scroll
-      gsap.to('#hero-word', {
-        y: -90,
-        scale: 0.92,
-        opacity: 0.12,
+      heroRig.add(bottleRoot);
+    });
+
+    // Subtle smooth optical glass droplets orbiting Hero (disperse on scroll)
+    const dropsGroup = new THREE.Group();
+    const dropGeo = new THREE.SphereGeometry(1, 32, 32);
+    const dropMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      metalness: 0.05,
+      roughness: 0.03,
+      transmission: 0.92,
+      thickness: 0.6,
+      ior: 1.38,
+      clearcoat: 1.0,
+      envMapIntensity: 2.2,
+      transparent: true,
+      opacity: 0.85
+    });
+    const dropConfigs = [
+      { pos: [-1.75, 0.72, 0.45], s: 0.13 },
+      { pos: [1.62, -0.42, 0.65], s: 0.17 },
+      { pos: [-1.25, -0.88, -0.2], s: 0.11 },
+      { pos: [1.38, 0.88, -0.35], s: 0.10 }
+    ];
+    const drops = dropConfigs.map((d) => {
+      const m = new THREE.Mesh(dropGeo, dropMat);
+      m.position.set(...d.pos);
+      m.scale.set(d.s, d.s * 1.12, d.s);
+      m.userData = { base: new THREE.Vector3(...d.pos), phase: Math.random() * 6.28 };
+      dropsGroup.add(m);
+      return m;
+    });
+    scene.add(dropsGroup);
+
+    // Scroll choreography (Hero center -> Coatings right)
+    const isMob = () => window.innerWidth <= 1024;
+    const rigState = {
+      x: 0,
+      y: isMob() ? 0.48 : 0.04,
+      scale: isMob() ? 0.62 : 1.06,
+      rotY: -0.22,
+      rotZ: -0.14,
+      spinOffset: 0,
+      dropFade: 1
+    };
+
+    function setupFlight() {
+      ScrollTrigger.getById('iq-flight')?.kill();
+      if (window.scrollY < 40) {
+        rigState.y = isMob() ? 0.48 : 0.04;
+        rigState.scale = isMob() ? 0.62 : 1.06;
+      }
+      gsap.to(rigState, {
+        x: isMob() ? 0 : 1.56,
+        y: isMob() ? -0.96 : -0.02,
+        scale: isMob() ? 0.64 : 1.12,
+        rotY: -0.12,
+        rotZ: -0.05,
+        dropFade: 0,
         ease: 'none',
         scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      // ============================================================
-      // 2. COATING SELECTOR (360° SPIN + PBR MATERIAL MORPH)
-      // ============================================================
-      const COATINGS = {
-        ceramic: {
-          desc: 'Многослойный состав Krytex усиливает глубину цвета, закрывает микропоры лака и даёт мощный гидрофобный эффект — вода и дорожная химия скатываются с кузова.',
-          specs: ['9H · 2–3 слоя', '1–2 дня', 'до 24 мес.'],
-          color: '#11151d', metalness: 0.45, roughness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.03,
-          light: '#e52822', glow: 'rgba(229, 40, 34, 0.17)',
-        },
-        matte: {
-          desc: 'Полиуретан с глубоким сатиновым финишем переводит заводской глянец в бархатный стелс и одновременно защищает кузов от сколов, пескоструя и реагентов.',
-          specs: ['200 мкм TPU', '4–6 дней', 'до 7 лет'],
-          color: '#252930', metalness: 0.28, roughness: 0.42, clearcoat: 0.18, clearcoatRoughness: 0.45,
-          light: '#8fa4c8', glow: 'rgba(130, 156, 200, 0.16)',
-        },
-        ppf: {
-          desc: 'Оптически прозрачная бронеплёнка с самозатягивающимся верхним слоем: мелкие царапины от моек исчезают сами на солнце или в тёплом боксе.',
-          specs: ['190–210 мкм', '1–5 дней', 'до 8 лет'],
-          color: '#b8c1ce', metalness: 0.85, roughness: 0.06, clearcoat: 1.0, clearcoatRoughness: 0.02,
-          light: '#ffffff', glow: 'rgba(215, 226, 244, 0.16)',
-        },
-        vinyl: {
-          desc: 'Премиальные литые виниловые плёнки для полной смены образа автомобиля с подворотом в проёмы и сохранением родного заводского лака под плёнкой.',
-          specs: ['100 мкм Cast', '4–5 дней', 'до 5 лет'],
-          color: '#a31613', metalness: 0.58, roughness: 0.11, clearcoat: 1.0, clearcoatRoughness: 0.05,
-          light: '#ff3b30', glow: 'rgba(235, 36, 30, 0.24)',
-        },
-      };
-
-      const coatingsSec = document.getElementById('coatings');
-      document.querySelectorAll('.coat-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.coat;
-          const cfg = COATINGS[key];
-          if (!cfg) return;
-          document.querySelectorAll('.coat-btn').forEach((b) => b.classList.toggle('active', b === btn));
-
-          // Update copy with crisp stagger
-          gsap.fromTo('#coat-detail', { y: 8, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.42, ease: 'power3.out' });
-          document.getElementById('coat-desc').textContent = cfg.desc;
-          document.getElementById('coat-spec-1').textContent = cfg.specs[0];
-          document.getElementById('coat-spec-2').textContent = cfg.specs[1];
-          document.getElementById('coat-spec-3').textContent = cfg.specs[2];
-          coatingsSec.style.setProperty('--coat-glow', cfg.glow);
-
-          // 360° impulsive spin + material tween
-          gsap.to(spinOffset, {
-            y: spinOffset.y + Math.PI * 2,
-            duration: 1.15,
-            ease: 'power4.out',
-          });
-          gsap.fromTo(spinOffset, { scale: 0.92 }, { scale: 1, duration: 0.75, ease: 'elastic.out(1, 0.55)' });
-
-          if (coatMat && window.__labelTex) {
-            coatMat.map = window.__labelTex[key];
-            coatMat.needsUpdate = true;
-            gsap.to(coatMat, {
-              metalness: cfg.metalness,
-              roughness: cfg.roughness,
-              clearcoat: cfg.clearcoat,
-              clearcoatRoughness: cfg.clearcoatRoughness,
-              duration: 0.65,
-            });
+          id: 'iq-flight',
+          trigger: '#coatings',
+          start: 'top bottom',
+          end: 'top 14%',
+          scrub: 0.85,
+          onUpdate: (self) => {
+            auraEl.style.setProperty('--ax', (50 + (isMob() ? 0 : 22 * self.progress)).toFixed(1) + '%');
           }
-          if (window.__ringMat) {
-            const rCol = new THREE.Color(cfg.light);
-            gsap.to(window.__ringMat.color, { r: rCol.r, g: rCol.g, b: rCol.b, duration: 0.55 });
-          }
-          if (accentLight) {
-            const lCol = new THREE.Color(cfg.light);
-            gsap.to(accentLight.color, { r: lCol.r, g: lCol.g, b: lCol.b, duration: 0.65 });
-          }
-        });
-      });
-
-      // ============================================================
-      // 3. LIVE PRICE RECALCULATION (ANIMATED ODOMETER)
-      // ============================================================
-      const MULT = { sedan: 1.0, crossover: 1.2, suv: 1.38 };
-      const fmtRub = (v) => Math.round(v / 100) * 100;
-      const valEls = [...document.querySelectorAll('.price-val')];
-      valEls.forEach((el) => { el._current = Number(el.dataset.base); });
-
-      document.querySelectorAll('.seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const m = MULT[btn.dataset.class] || 1;
-          document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          valEls.forEach((el) => {
-            const base = Number(el.dataset.base);
-            const target = base <= 4500 ? fmtRub(base * (1 + (m - 1) * 0.45)) : fmtRub(base * m);
-            const obj = { v: el._current };
-            gsap.to(obj, {
-              v: target,
-              duration: 0.65,
-              ease: 'power3.out',
-              onUpdate: () => {
-                el._current = obj.v;
-                el.textContent = Math.round(obj.v).toLocaleString('ru-RU') + ' ₽';
-              },
-            });
-          });
-        });
-      });
-
-      // ============================================================
-      // 4. GLSL HYDROPHOBIC LIQUID SURFACE SHADER
-      // ============================================================
-      try {
-        const sCanvas = document.getElementById('hydro-shader');
-        const gl = sCanvas.getContext('webgl');
-        if (gl) {
-          const vs = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
-          const fs = `
-            precision highp float;
-            uniform vec2 u_res;
-            uniform float u_time;
-            uniform vec2 u_mouse;
-            float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-            float noise(vec2 p){
-              vec2 i = floor(p), f = fract(p);
-              f = f*f*(3.0-2.0*f);
-              return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
-            }
-            void main(){
-              vec2 uv = gl_FragCoord.xy / u_res.xy;
-              vec2 p = (gl_FragCoord.xy - 0.5*u_res.xy) / min(u_res.x, u_res.y);
-              vec2 m = (u_mouse - 0.5) * 0.7;
-              float t = u_time * 0.42;
-              float n1 = noise(p * 3.4 + vec2(t, -t*0.6) + m);
-              float n2 = noise(p * 7.2 - vec2(t*0.7, t*0.5) + n1 * 1.4);
-              float ripple = sin(length(p - m) * 14.0 - u_time * 2.1 + n2 * 3.2) * 0.5 + 0.5;
-              // Specular hex-box reflections
-              float spec = pow(clamp(n2 * 0.75 + ripple * 0.35, 0.0, 1.0), 4.5);
-              float ridge = smoothstep(0.62, 0.96, n1 * 0.55 + n2 * 0.55);
-              vec3 base = vec3(0.035, 0.04, 0.055);
-              vec3 chrome = vec3(0.86, 0.91, 0.98) * spec * 1.15;
-              vec3 redRim = vec3(0.90, 0.16, 0.13) * pow(ridge, 2.2) * 0.55;
-              vec3 col = base + chrome + redRim;
-              // Water droplets
-              vec2 gv = fract(p * 6.5 + vec2(0.0, t * 0.35)) - 0.5;
-              vec2 id = floor(p * 6.5 + vec2(0.0, t * 0.35));
-              float h = hash(id);
-              if (h > 0.52) {
-                vec2 off = (vec2(hash(id+1.7), hash(id+3.1)) - 0.5) * 0.42;
-                float d = length(gv - off);
-                float r = 0.07 + h * 0.08;
-                float drop = smoothstep(r, r - 0.02, d);
-                float hi = smoothstep(r*0.55, 0.0, length(gv - off - vec2(-0.025, 0.025)));
-                col = mix(col, col * 1.45 + vec3(0.95, 0.97, 1.0) * hi * 0.85, drop * 0.75);
-              }
-              gl_FragColor = vec4(col, 1.0);
-            }
-          `;
-          const compile = (type, src) => {
-            const sh = gl.createShader(type);
-            gl.shaderSource(sh, src);
-            gl.compileShader(sh);
-            return sh;
-          };
-          const prog = gl.createProgram();
-          gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
-          gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
-          gl.linkProgram(prog);
-          gl.useProgram(prog);
-
-          const buf = gl.createBuffer();
-          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-          const loc = gl.getAttribLocation(prog, 'p');
-          gl.enableVertexAttribArray(loc);
-          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-
-          const uRes = gl.getUniformLocation(prog, 'u_res');
-          const uTime = gl.getUniformLocation(prog, 'u_time');
-          const uMouse = gl.getUniformLocation(prog, 'u_mouse');
-          const sm = { x: 0.5, y: 0.5 };
-          sCanvas.parentElement.addEventListener('pointermove', (e) => {
-            const r = sCanvas.getBoundingClientRect();
-            sm.x = (e.clientX - r.left) / r.width;
-            sm.y = 1 - (e.clientY - r.top) / r.height;
-          });
-          const resizeShader = () => {
-            const r = sCanvas.parentElement.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            sCanvas.width = Math.max(1, Math.floor(r.width * dpr));
-            sCanvas.height = Math.max(1, Math.floor(r.height * dpr));
-            gl.viewport(0, 0, sCanvas.width, sCanvas.height);
-          };
-          resizeShader();
-          window.addEventListener('resize', resizeShader);
-          const t0 = performance.now();
-          (function drawShader() {
-            requestAnimationFrame(drawShader);
-            gl.uniform2f(uRes, sCanvas.width, sCanvas.height);
-            gl.uniform1f(uTime, (performance.now() - t0) * 0.001);
-            gl.uniform2f(uMouse, sm.x, sm.y);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-          })();
         }
-      } catch (e) {}
+      });
+    }
+    setupFlight();
 
-      // ============================================================
-      // 5. 3D TILT CARDS + BACKDROP-BLUR MODAL
-      // ============================================================
-      document.querySelectorAll('.case-card').forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-          if (window.innerWidth < 820) return;
-          const r = card.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
-        });
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = '';
-        });
+    gsap.to('#hero-word', {
+      y: -70, opacity: 0.1, scale: 1.04, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+
+    const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    window.addEventListener('pointermove', (e) => {
+      mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      const t = clock.getElapsedTime();
+      mouse.x += (mouse.tx - mouse.x) * 0.06;
+      mouse.y += (mouse.ty - mouse.y) * 0.06;
+
+      heroRig.position.set(rigState.x, rigState.y + Math.sin(t * 1.35) * 0.055, 0);
+      heroRig.scale.setScalar(rigState.scale);
+      heroRig.rotation.y = rigState.rotY + rigState.spinOffset + mouse.x * 0.28 + Math.sin(t * 0.55) * 0.1;
+      heroRig.rotation.x = 0.06 + mouse.y * 0.12;
+      heroRig.rotation.z = rigState.rotZ + Math.cos(t * 0.7) * 0.02;
+
+      dropMat.opacity = Math.max(0, rigState.dropFade * 0.85);
+      dropsGroup.visible = rigState.dropFade > 0.02;
+      drops.forEach((d) => {
+        const b = d.userData.base;
+        const spread = 1 + (1 - rigState.dropFade) * 1.4;
+        d.position.set(b.x * spread, b.y * spread + Math.sin(t * 1.4 + d.userData.phase) * 0.11, b.z);
       });
 
-      const CASES = [
-        { title: 'Mercedes-Maybach S-Class', img: 'assets/photo_10.jpg', desc: 'Восстановительная полировка в два прохода, нанесение двух слоёв керамики Krytex 9H и гидрофобная обработка стёкол.', chips: ['2 дня в боксе', 'Керамика 9H', 'от 24 000 ₽'] },
-        { title: 'Mercedes-AMG G 63', img: 'assets/photo_2.jpg', desc: 'Полная оклейка кузова в матовый полиуретан 200 мкм с разбором навесных элементов и подворотами.', chips: ['5 дней', 'Матовый TPU', 'Гарантия на швы'] },
-        { title: 'Audi RS6 Avant', img: 'assets/photo_7.jpg', desc: 'Защита ударной зоны полиуретановой плёнкой, полный антихром молдингов и консервация оптики.', chips: ['2 дня', 'Зоны риска + Антихром', 'от 32 000 ₽'] },
-        { title: 'BMW X6 M Competition', img: 'assets/photo_5.jpg', desc: 'Детейлинг-мойка, лёгкая коррекция лака и комплексная керамическая защита кузова и дисков.', chips: ['2 дня', 'Кузов + Диски', 'от 21 000 ₽'] },
-        { title: 'Porsche Panamera', img: 'assets/photo_6.jpg', desc: 'Удаление мойки-паутинки, бронирование фар и нанесение финишного гидрофобного состава.', chips: ['1.5 дня', 'Полировка + Фары', 'от 18 500 ₽'] },
-        { title: 'BMW X5 Stealth', img: 'assets/photo_8.jpg', desc: 'Оклейка кузова сатиновой защитной плёнкой с подчёркиванием граней и защитой чёрного пластика.', chips: ['5 дней', 'Сатиновый полиуретан', 'Премиум-уход'] },
-      ];
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    tick();
 
-      const modal = document.getElementById('modal');
-      const mImgWrap = document.getElementById('modal-img-wrap');
-      const mImg = document.getElementById('modal-img');
-      const mTitle = document.getElementById('modal-title');
-      const mDesc = document.getElementById('modal-desc');
-      const mChips = document.getElementById('modal-chips');
-      const mOk = document.getElementById('modal-ok');
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      setupFlight();
+    });
 
-      function openModal({ title, desc, img = '', chips = [] }) {
-        mTitle.textContent = title;
-        mDesc.textContent = desc;
-        mOk.style.display = 'none';
-        if (img) {
-          mImg.src = img;
-          mImg.alt = title;
-          mImgWrap.classList.add('has-img');
-        } else {
-          mImgWrap.classList.remove('has-img');
+    // =========================================================================
+    // 2. COATING SWITCHER (360° SPIN + TEXTURE + MATERIAL + FULL AURA SHIFT)
+    // =========================================================================
+    document.querySelectorAll('.coat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.coat;
+        const cfg = COATINGS[key];
+        document.querySelectorAll('.coat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.documentElement.style.setProperty('--aura', cfg.aura);
+        document.documentElement.style.setProperty('--coat-dot', cfg.dot);
+
+        // Smooth 360° spin impulse
+        gsap.to(rigState, { spinOffset: rigState.spinOffset + Math.PI * 2, duration: 1.05, ease: 'power3.out' });
+
+        if (bodyMat && labelMat && ringMat) {
+          const bc = new THREE.Color(cfg.bodyColor);
+          const rc = new THREE.Color(cfg.ringColor);
+          const lc = new THREE.Color(cfg.lightColor);
+          gsap.to(bodyMat.color, { r: bc.r, g: bc.g, b: bc.b, duration: 0.65 });
+          gsap.to(bodyMat, { metalness: cfg.bodyMetal, roughness: cfg.bodyRough, clearcoat: cfg.clearcoat, duration: 0.65 });
+          gsap.to(ringMat.color, { r: rc.r, g: rc.g, b: rc.b, duration: 0.55 });
+          gsap.to(rimLight.color, { r: lc.r, g: lc.g, b: lc.b, duration: 0.65 });
+          if (!labelTexCache[key]) labelTexCache[key] = makeFrontLabelTexture(cfg);
+          labelMat.map = labelTexCache[key];
+          labelMat.needsUpdate = true;
         }
-        mChips.innerHTML = chips.map((c) => `<span class="modal-chip">${c}</span>`).join('');
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        lenis.stop();
-      }
-      function closeModal() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        lenis.start();
-      }
 
-      document.querySelectorAll('.case-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          const item = CASES[Number(card.dataset.case)];
-          if (item) openModal(item);
-        });
+        document.getElementById('coat-desc').textContent = cfg.desc;
+        document.getElementById('spec-layer').textContent = cfg.layer;
+        document.getElementById('spec-time').textContent = cfg.time;
+        document.getElementById('spec-life').textContent = cfg.life;
       });
-      document.querySelectorAll('[data-open-booking]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          openModal({
-            title: btn.dataset.openBooking,
-            desc: 'Укажите модель автомобиля и удобный способ связи — подготовим расчёт по вашему кузову за 15 минут.',
-            chips: ['Индустриальная, 6', '10:00–20:00', 'Без предоплаты'],
+    });
+
+    // =========================================================================
+    // 3. LIVE TABULAR ODOMETER (STRICT 100 ₽ ROUNDING ON EVERY FRAME)
+    // =========================================================================
+    const MULT = { sedan: 1.0, crossover: 1.2, suv: 1.38 };
+    const fmt = (n) => Math.round(n / 100) * 100;
+    const fmtRub = (n) => fmt(n).toLocaleString('ru-RU') + ' ₽';
+
+    document.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = MULT[btn.dataset.class];
+        document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.price-val').forEach((el) => {
+          const base = Number(el.dataset.base);
+          const target = fmt(base * m);
+          const cur = Number(el.dataset.cur || base);
+          const obj = { v: cur };
+          gsap.to(obj, {
+            v: target, duration: 0.55, ease: 'power2.out',
+            onUpdate: () => { el.textContent = fmtRub(obj.v); },
+            onComplete: () => { el.dataset.cur = target; el.textContent = fmtRub(target); }
           });
         });
       });
-      document.getElementById('modal-close').addEventListener('click', closeModal);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    });
 
-      document.getElementById('modal-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        mOk.style.display = 'block';
-        e.target.reset();
-      });
+    // =========================================================================
+    // 4. COMPACT KILO-STYLE FROSTED MODAL
+    // =========================================================================
+    const CASES = [
+      { title: 'Mercedes-AMG G 63', img: 'assets/photo_2.jpg', desc: 'Полная оклейка кузова в матовый полиуретан 200 мкм с аккуратным подворотом кромок и защитой оптики.', tags: ['5 дней', 'Матовый TPU', 'Гарантия на швы'] },
+      { title: 'Audi RS6 Avant', img: 'assets/photo_7.jpg', desc: 'Восстановительная полировка кузова под контрольным светом и два слоя керамики Krytex 9H.', tags: ['2 дня', 'Krytex 9H', 'Антидождь'] },
+      { title: 'BMW X5 & X6', img: 'assets/photo_4.jpg', desc: 'Бронирование зон риска прозрачным полиуретаном, полный антихром молдингов и консервация дисков.', tags: ['2 дня', 'PPF 190 мкм', 'Антихром'] },
+      { title: 'BMW X6M Competition', img: 'assets/photo_5.jpg', desc: 'Полная оклейка кузова в глянцевую бронеплёнку с гидрофобным самозатягивающимся слоем.', tags: ['4 дня', 'Полная броня', 'Самозаживление'] },
+      { title: 'BMW X5 Stealth', img: 'assets/photo_8.jpg', desc: 'Перевод заводского чёрного глянца в бархатный сатиновый полиуретан с защитой от сколов.', tags: ['5 дней', 'Стелс TPU', 'Антихром'] },
+      { title: 'Студия IQ Detailing', img: 'assets/photo_3.jpg', desc: 'Чистый светлый бокс в центре Краснодара на ул. Индустриальная, 6. Бесплатный осмотр лака перед записью.', tags: ['Ежедневно 10–20', '★ 4.9', 'Индустриальная, 6'] }
+    ];
 
-      // Scroll reveals for light curtain cards
-      gsap.from('.case-card', {
-        y: 36,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.cases-grid', start: 'top 82%' },
-      });
+    const modal = document.getElementById('modal');
+    const modalImgWrap = document.getElementById('modal-img-wrap');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalTags = document.getElementById('modal-tags');
+    const modalOk = document.getElementById('modal-ok');
 
-      window.__pilotReady = true;
-    })();
+    function openModal(opts) {
+      modalTitle.textContent = opts.title;
+      modalDesc.textContent = opts.desc || 'Оставьте модель и контакт — мастер сориентирует по срокам и смете.';
+      modalOk.style.display = 'none';
+      if (opts.img) {
+        modalImg.src = opts.img;
+        modalImg.alt = opts.title;
+        modalImgWrap.classList.add('has-img');
+      } else {
+        modalImgWrap.classList.remove('has-img');
+      }
+      modalTags.innerHTML = (opts.tags || []).map((t) => `<span>${t}</span>`).join('');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((b) => {
+      b.addEventListener('click', () => openModal({ title: b.dataset.openModal }));
+    });
+    document.querySelectorAll('[data-case]').forEach((card) => {
+      card.addEventListener('click', () => openModal(CASES[Number(card.dataset.case)]));
+    });
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    document.getElementById('modal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      modalOk.style.display = 'block';
+    });
   </script>
 </body>
 </html>
