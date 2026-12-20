@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fdf6f3">
+    <meta property="og:title" content="для виолетты">
+    <meta property="og:description" content="маленькая открытка 🤍">
+    <meta property="og:type" content="website">
+    <title>для виолетты</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23df8e9f'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fdf6f3;
+            --bg-blush: #fce7ec;
+            --bg-lavender: #f0e8f7;
+            --envelope-main: #f8d8df;
+            --envelope-flap: #f3c4ce;
+            --envelope-left: #f6ced7;
+            --envelope-right: #f4c8d2;
+            --envelope-bottom: #f9dbe2;
+            --rose-gold: #c97d8e;
+            --rose-gold-dark: #a65c6d;
+            --heading: #7c4d5a;
+            --text-main: #5c434a;
+            --text-muted: #8c6e76;
+            --seal-pink: #df8e9f;
+            --seal-dark: #c46b7f;
+            --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            background: var(--bg-cream);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* фиксированный фон без лагов на iOS Safari */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-blush) 50%, var(--bg-lavender) 100%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .font-serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        /* холст для сердечек и лепестков */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* мягкие декоративные пятна */
+        .bg-blob {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(64px);
+            opacity: 0.45;
+            pointer-events: none;
+            z-index: -1;
+            will-change: transform;
+            animation: floatBlob 14s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            width: 280px;
+            height: 280px;
+            background: #ffd6e0;
+            top: -60px;
+            left: -60px;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: #e2d4f5;
+            bottom: -80px;
+            right: -60px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 220px;
+            height: 220px;
+            background: #ffe8d6;
+            top: 40%;
+            left: 55%;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(24px, -18px, 0) scale(1.08); }
+        }
+
+        /* кнопка возврата в конверт */
+        .replay-btn {
+            position: fixed;
+            top: max(16px, env(safe-area-inset-top));
+            right: max(16px, env(safe-area-inset-right));
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(201, 125, 142, 0.28);
+            color: var(--rose-gold-dark);
+            font-family: inherit;
+            font-size: 0.82rem;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(166, 92, 109, 0.08);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease, background 0.2s ease;
+        }
+
+        .replay-btn.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .replay-btn:hover {
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .replay-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* основная сцена: оба этапа в одной ячейке сетки без скачков layout */
+        .scene {
+            position: relative;
+            z-index: 10;
+            min-height: 100svh;
+            width: 100%;
+            display: grid;
+            place-items: center;
+            padding: max(64px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        }
+
+        .envelope-stage,
+        .letter-card {
+            grid-area: 1 / 1;
+        }
+
+        /* --- этап 1: конверт --- */
+        .envelope-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, transform 0.55s var(--ease-out-soft), visibility 0.5s ease;
+        }
+
+        .envelope-stage.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.92) translateY(16px);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(88vw, 340px);
+            aspect-ratio: 3 / 2;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: transform 0.35s var(--ease-out-soft);
+            user-select: none;
+            outline: none;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.985);
+        }
+
+        .envelope-wrapper:focus-visible {
+            filter: drop-shadow(0 0 0 3px rgba(201, 125, 142, 0.45));
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: var(--envelope-main);
+            border-radius: 14px;
+            box-shadow:
+                0 22px 45px -15px rgba(166, 92, 109, 0.28),
+                0 8px 20px -10px rgba(166, 92, 109, 0.14);
+            z-index: 1;
+        }
+
+        .envelope-letter-peek {
+            position: absolute;
+            left: 7%;
+            right: 7%;
+            top: 8%;
+            bottom: 10%;
+            background: #fffdfb;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(120, 75, 86, 0.08);
+            border: 1px solid rgba(201, 125, 142, 0.15);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 22px;
+            transition: transform 0.65s var(--ease-out-soft) 0.18s;
+        }
+
+        .envelope-peek-text {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--rose-gold);
+        }
+
+        .envelope-wrapper.is-open .envelope-letter-peek {
+            transform: translateY(-58%);
+        }
+
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 14px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .flap-left,
+        .flap-right,
+        .flap-bottom {
+            position: absolute;
+            inset: 0;
+        }
+
+        .flap-left {
+            background: var(--envelope-left);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+        }
+
+        .flap-right {
+            background: var(--envelope-right);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+        }
+
+        .flap-bottom {
+            background: var(--envelope-bottom);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .envelope-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 58%;
+            z-index: 4;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.22s;
+            filter: drop-shadow(0 4px 6px rgba(166, 92, 109, 0.12));
+            pointer-events: none;
+        }
+
+        .flap-top-shape {
+            width: 100%;
+            height: 100%;
+            background: var(--envelope-flap);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top-left-radius: 14px;
+            border-top-right-radius: 14px;
+        }
+
+        .envelope-wrapper.is-open .envelope-flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #ea9fb0, var(--seal-pink) 55%, var(--seal-dark) 100%);
+            box-shadow:
+                0 6px 18px rgba(166, 92, 109, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.45),
+                inset 0 -2px 5px rgba(120, 45, 62, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: transform 0.35s ease, opacity 0.3s ease;
+            animation: sealPulse 2.6s ease-in-out infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.06); }
+        }
+
+        .envelope-wrapper.is-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+            pointer-events: none;
+            animation: none;
+        }
+
+        .envelope-label {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .envelope-label-text {
+            font-size: 1.28rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: #8c5a67;
+        }
+
+        .hint-text {
+            margin: 22px 0 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+            animation: fadeBounce 2.2s ease-in-out infinite;
+        }
+
+        @keyframes fadeBounce {
+            0%, 100% { opacity: 0.65; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-3px); }
+        }
+
+        /* --- этап 2: карточка с письмом --- */
+        .letter-card {
+            position: relative;
+            width: min(92vw, 440px);
+            background: rgba(255, 252, 250, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 26px;
+            padding: 36px 26px 32px;
+            box-shadow:
+                0 24px 60px -18px rgba(166, 92, 109, 0.22),
+                0 8px 24px -10px rgba(166, 92, 109, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(24px) scale(0.96);
+            pointer-events: none;
+            transition: opacity 0.65s ease, transform 0.65s var(--ease-out-soft), visibility 0.65s ease;
+        }
+
+        .letter-card.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .letter-inner-border {
+            position: absolute;
+            inset: 10px;
+            border-radius: 18px;
+            border: 1px solid rgba(201, 125, 142, 0.18);
+            pointer-events: none;
+        }
+
+        .letter-accent {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .letter-accent-line {
+            height: 1px;
+            width: 34px;
+        }
+
+        .letter-accent-line--left {
+            background: linear-gradient(to right, transparent, rgba(212, 140, 154, 0.5));
+        }
+
+        .letter-accent-line--right {
+            background: linear-gradient(to left, transparent, rgba(212, 140, 154, 0.5));
+        }
+
+        .letter-title {
+            margin: 0 0 20px;
+            font-size: clamp(1.9rem, 6vw, 2.3rem);
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.15;
+            color: var(--heading);
+        }
+
+        .letter-body {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            font-size: clamp(0.94rem, 2.8vw, 1rem);
+            line-height: 1.65;
+            text-align: center;
+            font-weight: 300;
+            color: var(--text-main);
+        }
+
+        .letter-body p {
+            margin: 0;
+        }
+
+        .letter-signature {
+            margin: 24px 0;
+            font-style: italic;
+            font-size: 1.55rem;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.02em;
+            color: var(--heading);
+        }
+
+        .letter-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .miss-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #f3bbc7 0%, #e5a3b3 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 22px -8px rgba(201, 125, 142, 0.55);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .miss-btn:hover {
+            filter: brightness(1.03);
+            box-shadow: 0 12px 26px -8px rgba(201, 125, 142, 0.65);
+        }
+
+        .miss-btn:active {
+            transform: scale(0.96);
+        }
+
+        .note-box {
+            margin-top: 16px;
+            min-height: 56px;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            background: rgba(252, 236, 240, 0.72);
+            border: 1px solid rgba(201, 125, 142, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            color: #7a4f5b;
+            transition: opacity 0.24s ease, transform 0.24s ease;
+        }
+
+        .note-box.is-swapping {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+
+        /* мягкое каскадное появление текста внутри письма */
+        .letter-reveal {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.55s ease, transform 0.55s var(--ease-out-soft);
+        }
+
+        .letter-card.is-visible .letter-reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-card.is-visible .letter-reveal:nth-child(2) { transition-delay: 0.06s; }
+        .letter-card.is-visible .letter-reveal:nth-child(3) { transition-delay: 0.12s; }
+        .letter-card.is-visible .letter-reveal:nth-child(4) { transition-delay: 0.18s; }
+        .letter-card.is-visible .letter-reveal:nth-child(5) { transition-delay: 0.24s; }
+        .letter-card.is-visible .letter-reveal:nth-child(6) { transition-delay: 0.3s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bg-blob,
+            .wax-seal,
+            .hint-text {
+                animation: none;
+            }
+
+            .envelope-stage,
+            .letter-card,
+            .letter-reveal,
+            .envelope-flap-top,
+            .envelope-letter-peek {
+                transition-duration: 0.2s;
+                transition-delay: 0s !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blob blob-1" aria-hidden="true"></div>
+    <div class="bg-blob blob-2" aria-hidden="true"></div>
+    <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <button id="replayBtn" class="replay-btn" type="button" aria-label="закрыть и посмотреть заново">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+        </svg>
+        <span>в конверт</span>
+    </button>
+
+    <main class="scene">
+        <!-- этап 1: конверт -->
+        <section id="envelopeStage" class="envelope-stage" aria-hidden="false">
+            <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="открыть конверт для виолетты">
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter-peek">
+                    <span class="font-serif envelope-peek-text">привет, виолетта</span>
+                </div>
+
+                <div class="envelope-front">
+                    <div class="flap-left"></div>
+                    <div class="flap-right"></div>
+                    <div class="flap-bottom"></div>
+                </div>
+
+                <div class="envelope-flap-top">
+                    <div class="flap-top-shape"></div>
+                </div>
+
+                <div class="wax-seal" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff8f9">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <div class="envelope-label">
+                    <span class="font-serif envelope-label-text">для виолетты</span>
+                </div>
+            </div>
+
+            <p class="hint-text">нажми, чтобы открыть</p>
+        </section>
+
+        <!-- этап 2: письмо -->
+        <article id="letterCard" class="letter-card" aria-hidden="true">
+            <div class="letter-inner-border" aria-hidden="true"></div>
+
+            <div class="letter-accent letter-reveal" aria-hidden="true">
+                <span class="letter-accent-line letter-accent-line--left"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#d48c9a" opacity="0.85">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="letter-accent-line letter-accent-line--right"></span>
+            </div>
+
+            <h1 class="font-serif letter-title letter-reveal">привет, виолетта</h1>
+
+            <div class="letter-body letter-reveal">
+                <p>
+                    решил сделать тебе такую небольшую открытку, просто чтобы ты открыла и улыбнулась.
+                </p>
+                <p>
+                    спасибо, что ты такая классная и настоящая. с тобой легко, спокойно и правда хорошо проводить время — даже когда вокруг куча суеты.
+                </p>
+                <p>
+                    желаю тебе хорошего настроения, побольше отдыха и поменьше всяких заморочек. береги себя.
+                </p>
+            </div>
+
+            <p class="font-serif letter-signature letter-reveal">твой краш максим</p>
+
+            <div class="letter-actions letter-reveal">
+                <button id="missBtn" class="miss-btn" type="button">
+                    <span>нажми, если скучаешь</span>
+                    <span aria-hidden="true">🤍</span>
+                </button>
+
+                <div id="noteBox" class="note-box" aria-live="polite">
+                    <span id="noteText">тут пара простых и приятных мелочей</span>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const NOTES = [
+                "у тебя очень классный смех",
+                "не забывай пить воду и нормально отдыхать",
+                "с тобой всегда спокойно и уютно",
+                "ты сегодня отлично выглядишь",
+                "если день так себе — просто напиши мне",
+                "скоро увидимся и обнимемся",
+                "у тебя офигенный вкус и вайб",
+                "ты молодец, у тебя всё получится",
+                "просто напоминание, что я о тебе думаю",
+                "улыбнись прямо сейчас, тебе идёт",
+                "с тобой даже обычные дела становятся лучше"
+            ];
+
+            const PASTEL_COLORS = [
+                "#f4a7b9",
+                "#f9c6d1",
+                "#e2c8f5",
+                "#ffd9c2",
+                "#d88c9e",
+                "#fbe0e6"
+            ];
+
+            const MAX_PARTICLES = 140;
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            const envelopeStage = document.getElementById("envelopeStage");
+            const envelope = document.getElementById("envelope");
+            const letterCard = document.getElementById("letterCard");
+            const replayBtn = document.getElementById("replayBtn");
+            const missBtn = document.getElementById("missBtn");
+            const noteBox = document.getElementById("noteBox");
+            const noteText = document.getElementById("noteText");
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+
+            /* --- перемешанная колода записок (без повторов до конца круга) --- */
+            let noteDeck = [];
+            let lastShownNote = null;
+            let noteSwapTimer = null;
+
+            function refillDeck() {
+                noteDeck = [...NOTES];
+                for (let i = noteDeck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [noteDeck[i], noteDeck[j]] = [noteDeck[j], noteDeck[i]];
+                }
+                if (noteDeck.length > 1 && noteDeck[noteDeck.length - 1] === lastShownNote) {
+                    [noteDeck[0], noteDeck[noteDeck.length - 1]] = [noteDeck[noteDeck.length - 1], noteDeck[0]];
+                }
+            }
+
+            function nextNote() {
+                if (noteDeck.length === 0) refillDeck();
+                lastShownNote = noteDeck.pop();
+                return lastShownNote;
+            }
+
+            /* --- частицы на canvas --- */
+            const particles = [];
+            let rafId = null;
+
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = window.innerWidth * dpr;
+                canvas.height = window.innerHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function spawnParticles(count, originX, originY, upward) {
+                const actualCount = prefersReducedMotion ? Math.min(count, 8) : count;
+
+                for (let i = 0; i < actualCount; i++) {
+                    if (particles.length >= MAX_PARTICLES) particles.shift();
+
+                    const angle = upward
+                        ? -Math.PI / 2 + (Math.random() - 0.5) * 1.4
+                        : Math.random() * Math.PI * 2;
+                    const speed = upward ? 2.8 + Math.random() * 4.5 : 1.5 + Math.random() * 3.5;
+
+                    particles.push({
+                        x: originX + (Math.random() - 0.5) * 40,
+                        y: originY + (Math.random() - 0.5) * 20,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - (upward ? 1.5 : 0.5),
+                        size: 6 + Math.random() * 7,
+                        color: PASTEL_COLORS[Math.floor(Math.random() * PASTEL_COLORS.length)],
+                        alpha: 1,
+                        rotation: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.08,
+                        shape: Math.random() > 0.35 ? "heart" : "petal",
+                        gravity: 0.075 + Math.random() * 0.04,
+                        decay: 0.008 + Math.random() * 0.007
+                    });
+                }
+
+                if (!rafId) animateParticles();
+            }
+
+            function drawHeart(x, y, size, color, alpha, rotation) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.globalAlpha = Math.max(0, alpha);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                const s = size / 2;
+                ctx.moveTo(0, s * 0.6);
+                ctx.bezierCurveTo(-s * 1.2, -s * 0.2, -s * 1.2, -s * 1.2, 0, -s * 0.4);
+                ctx.bezierCurveTo(s * 1.2, -s * 1.2, s * 1.2, -s * 0.2, 0, s * 0.6);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawPetal(x, y, size, color, alpha, rotation) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.globalAlpha = Math.max(0, alpha);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, size * 0.6, size * 0.35, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.99;
+                    p.rotation += p.rotSpeed;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0 || p.y > window.innerHeight + 30) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    if (p.shape === "heart") {
+                        drawHeart(p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+                    } else {
+                        drawPetal(p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+                    }
+                }
+
+                rafId = particles.length > 0 ? requestAnimationFrame(animateParticles) : null;
+            }
+
+            /* --- управление этапами --- */
+            let isOpened = false;
+            let isAnimating = false;
+
+            function openEnvelope() {
+                if (isOpened || isAnimating) return;
+                isAnimating = true;
+                isOpened = true;
+
+                envelope.classList.add("is-open");
+
+                const rect = envelope.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+
+                setTimeout(() => spawnParticles(34, cx, cy, true), 220);
+
+                setTimeout(() => {
+                    envelopeStage.classList.add("is-hidden");
+                    envelopeStage.setAttribute("aria-hidden", "true");
+                    letterCard.classList.add("is-visible");
+                    letterCard.setAttribute("aria-hidden", "false");
+                    replayBtn.classList.add("is-visible");
+                    isAnimating = false;
+                }, prefersReducedMotion ? 200 : 780);
+            }
+
+            function closeEnvelope() {
+                if (!isOpened || isAnimating) return;
+                isAnimating = true;
+
+                letterCard.classList.remove("is-visible");
+                letterCard.setAttribute("aria-hidden", "true");
+                replayBtn.classList.remove("is-visible");
+
+                setTimeout(() => {
+                    envelopeStage.classList.remove("is-hidden");
+                    envelopeStage.setAttribute("aria-hidden", "false");
+                    envelope.classList.remove("is-open");
+                    isOpened = false;
+                    isAnimating = false;
+                }, prefersReducedMotion ? 150 : 380);
+            }
+
+            function showRandomNote() {
+                const text = nextNote();
+
+                if (noteSwapTimer) clearTimeout(noteSwapTimer);
+                noteBox.classList.add("is-swapping");
+
+                noteSwapTimer = setTimeout(() => {
+                    noteText.textContent = text;
+                    noteBox.classList.remove("is-swapping");
+                    noteSwapTimer = null;
+                }, 180);
+
+                const rect = missBtn.getBoundingClientRect();
+                spawnParticles(12, rect.left + rect.width / 2, rect.top, true);
+            }
+
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
+
+            envelope.addEventListener("click", openEnvelope);
+            envelope.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openEnvelope();
+                }
+            });
+
+            replayBtn.addEventListener("click", closeEnvelope);
+            missBtn.addEventListener("click", showRandomNote);
+        })();
+    </script>
+</body>
+</html>
