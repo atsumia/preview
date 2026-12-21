@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кто ты из Cortis?</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #2b1055, #120428 50%, #090115);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(190, 46, 221, 0.15);
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff2a85, #9b51e0);
+      border-radius: 10px;
+      transition: width 0.35s ease;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ff7eb3, #c471ed, #12c2e9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 28px;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 22px;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-counter {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ff7eb3;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .btn:hover, .btn:active {
+      background: rgba(255, 42, 133, 0.25);
+      border-color: #ff2a85;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      text-align: center;
+      background: linear-gradient(90deg, #ff2a85, #8e2de2);
+      border: none;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px;
+      box-shadow: 0 8px 25px rgba(255, 42, 133, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #ff4093, #9e42f5);
+      transform: translateY(-2px);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-photo-wrap {
+      width: 210px;
+      height: 210px;
+      margin: 18px auto 20px;
+      border-radius: 24px;
+      padding: 4px;
+      background: linear-gradient(135deg, #ff2a85, #8e2de2, #00d2ff);
+      box-shadow: 0 12px 35px rgba(142, 45, 226, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      display: block;
+      background: #1b0b33;
+    }
+
+    .result-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255, 42, 133, 0.2);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      color: #ff99c2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .result-name {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 26px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="screen active" id="startScreen">
+      <h1>Кто ты из Cortis?</h1>
+      <p class="subtitle">10 быстрых вопросов, чтобы узнать, чей вайб из группы тебе ближе всего. Погнали?</p>
+      <button class="btn btn-primary" onclick="startQuiz()">Начать тест</button>
+    </div>
+
+    <div class="screen" id="quizScreen">
+      <div class="question-counter" id="questionCounter">Вопрос 1 из 10</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+    </div>
+
+    <div class="screen" id="resultScreen">
+      <div class="result-badge">Твой мэтч</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="result-photo-wrap">
+        <img id="resultPhoto" class="result-photo" alt="Фото участника" onerror="showFallback()">
+        <div id="resultFallback" class="result-fallback"></div>
+      </div>
+      <p class="result-desc" id="resultDesc"></p>
+      <button class="btn btn-primary" onclick="restartQuiz()">Пройти заново</button>
+    </div>
+  </div>
+
+  <script>
+    const members = {
+      Martin: {
+        name: "Мартин (Martin)",
+        initial: "M",
+        photo: "https://ella.janitorai.com/bot-avatars/8bAYEXAgYixiDZ4bE5uNh.webp?width=1200",
+        desc: "Ты — опора любой компании. Спокойный, надёжный, с внутренним стержнем и умением разрулить любой хаос. Люди тянутся к тебе за советом и поддержкой, потому что рядом с тобой всегда уютно и безопасно."
+      },
+      James: {
+        name: "Джеймс (James)",
+        initial: "J",
+        photo: "https://blogger.googleusercontent.com/img/a/AVvXsEgKOne3QZtgMV8O03Gkuhj-xbpvHY7lYAvigQOyoIniI3VktfBvbmui8UoCwKWgctlJ3k1ZB8NYEOAu8vnOlHIX7TZmt07L2v1yfk6n-iakuLO37lY9C0NQWxYrYF4eS1eyPXdQeiyufVIp0YkFJnMtxzSHUq_Jn9sRC3sQrcPzWi69Rfb_tI4ceZlavFHP",
+        desc: "Чистый стиль и лёгкая загадочность. Ты не любишь лишний шум, зато когда появляешься — все обращают внимание. У тебя отличный вкус, свой особенный вайб и талант делать всё красиво и без напряга."
+      },
+      Juhun: {
+        name: "Джухун (Juhun)",
+        initial: "J",
+        photo: "https://cdn1.telesco.pe/file/YVOLFOGyz2r0nn_F8cnkFFJiMcPx9mFOT2Qss6Hqt0rGe9yQfK2prLmToR37_5SGbIqq_fEw3GReTZdONAwFnmMT5voAwZZu3Cvo2WCmqX_-6D2TJ-AmFSj9bOmpdWkinPAWTRd5uUnf2ISr9BuUARspWlYBPy_t31d3E7Rh6zERvu1qXXjhi1gneAS_56KtiTS6AbHYja3-5GvY6pGNBGxBWYUdvMO5FEOAbmyP7Y7zSzGVLR6JvWqtBqTw2zRDIgCIkIFUz2y0anCPRghTAiIJ1K6d92NgEFHqvwc4m3HUteTtcm2qxOKfBNbTit_yk9xEiUlZrSJveWDC89d7iQ.jpg",
+        desc: "Солнце и главный источник энергии! Ты заряжаешь всех вокруг позитивом, обожаешь движ и умеешь поднять настроение за пару секунд. С тобой не бывает скучно — каждый день превращается в мини-приключение."
+      },
+      Seonghyun: {
+        name: "Сонхён (Seonghyun)",
+        initial: "S",
+        photo: "https://0.soompi.io/wp-content/uploads/2026/03/06065538/seonghyeon.jpeg",
+        desc: "Харизма на максимум и лёгкая дерзость. Ты идёшь своим путём, не боишься выделяться и всегда говоришь то, что думаешь. В тебе есть та самая искра, которая притягивает взгляды и запоминается надолго."
+      },
+      Keonho: {
+        name: "Конхо (Keonho)",
+        initial: "K",
+        photo: "https://cdn4.telesco.pe/file/Df6G1raXUccCzmB9jl4_4LmL6J5nqEcBEOgh6IjQVw_aAoY-DcK2ml_Zm89sIz3C8kz3QUJ4FFswwW3ClkXa94sDLORWZMz66utKAq6nYUDFauTooWp-2LVRW-8gY4FRbyqjbb8AtLEhcHLJK-vfVmi-C2fjqLJRly3riH2lGKncnnX3VCfuAaTyU_5yEU_4CrEUWN-AH3RkSMoVwajrdJw568wCO0NM6EN7S4J7qYMCJois_l_GowinY1B1QFpZJabIyIzQpCeczPSG_waOXH0c78oXaSv1ni5_WL95epMyTrDFazaLQum6jCSVVzYupqvRK1A1R9H6WF6-VzBDqA.jpg",
+        desc: "Очаровательный микс нежности и остроумия. Ты тонко чувствуешь настроение людей, умеешь вовремя пошутить и создать идеальную атмосферу. Твой вайб — это комфорт, искренность и лёгкая магия в мелочах."
+      }
+    };
+
+    const questions = [
+      {
+        q: "Пятница вечер. Твой идеальный план?",
+        options: [
+          { text: "Собрать всех вместе, приготовить что-нибудь вкусное и поболтать", member: "Martin" },
+          { text: "Красиво одеться и пойти в атмосферное место с неоном", member: "James" },
+          { text: "Спонтанный движ, смех, музыка на максимум до ночи", member: "Juhun" },
+          { text: "Поехать кататься по ночному городу под любимый плейлист", member: "Seonghyun" },
+          { text: "Уютный вечер с пледом, вкусняшками и любимым сериалом", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Твоя роль в компании друзей?",
+        options: [
+          { text: "Тот, кто всех мирит и следит, чтобы никто не потерялся", member: "Martin" },
+          { text: "Самый стильный, к кому обращаются за советом по луку", member: "James" },
+          { text: "Генератор мемов и главный затейник", member: "Juhun" },
+          { text: "Тот, кто вкидывает смелые идеи и делает вечер незабываемым", member: "Seonghyun" },
+          { text: "Душа компании, с кем легко и приятно молчать или болтать по душам", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Какой стиль одежды тебе ближе?",
+        options: [
+          { text: "Классика, оверсайз-пальто, сдержанные тона", member: "Martin" },
+          { text: "Авангард, многослойность, интересные аксессуары", member: "James" },
+          { text: "Яркие худи, удобные кроссовки и комфорт", member: "Juhun" },
+          { text: "Кожаная куртка, чёрный цвет и немного гранжа", member: "Seonghyun" },
+          { text: "Мягкие свитеры, пастель и уютный кэжуал", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Внезапно отменились все планы на день. Что сделаешь?",
+        options: [
+          { text: "Наконец-то разберу дела и отдохну по-человечески", member: "Martin" },
+          { text: "Займусь собой, послушаю новую музыку или пофоткаюсь", member: "James" },
+          { text: "Сразу напишу друзьям: «Кто свободен? Погнали гулять!»", member: "Juhun" },
+          { text: "Пойду искать приключения или попробую что-то новое", member: "Seonghyun" },
+          { text: "Оставлю телефон подальше и устрою день полного релакса", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Какой напиток закажешь в кофейне?",
+        options: [
+          { text: "Классический американо или фильтр-кофе", member: "Martin" },
+          { text: "Айс-латте с необычным сиропом или матча", member: "James" },
+          { text: "Сладкий раф, милкшейк или что-то яркое", member: "Juhun" },
+          { text: "Двойной эспрессо или холодный колд-брю", member: "Seonghyun" },
+          { text: "Капучино с корицей или какао с маршмеллоу", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Что в людях цепляешь больше всего?",
+        options: [
+          { text: "Надёжность и честность", member: "Martin" },
+          { text: "Индивидуальность и хороший вкус", member: "James" },
+          { text: "Лёгкость на подъём и чувство юмора", member: "Juhun" },
+          { text: "Смелость и уверенность в себе", member: "Seonghyun" },
+          { text: "Доброту и искренность", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Если бы твоя жизнь была треком, какой бы это был жанр?",
+        options: [
+          { text: "Глубокий соул или инди-рок", member: "Martin" },
+          { text: "Стильный синти-поп или альтернатива", member: "James" },
+          { text: "Энергичный поп-хит или фанк", member: "Juhun" },
+          { text: "Дерзкий хип-хоп или рок", member: "Seonghyun" },
+          { text: "Мягкий R&B или лоу-фай", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Как ты реагируешь на стрессовую ситуацию?",
+        options: [
+          { text: "Держу себя в руках и сразу ищу план действий", member: "Martin" },
+          { text: "Сохраняю покерфейс и думаю про себя, как выйти красиво", member: "James" },
+          { text: "Отшучиваюсь, чтобы разрядить обстановку", member: "Juhun" },
+          { text: "Действую быстро и напористо, не люблю ждать", member: "Seonghyun" },
+          { text: "Сначала выдохну, потом спокойно всё разложу по полочкам", member: "Keonho" }
+        ]
+      },
+      {
+        q: "Какое путешествие выберешь?",
+        options: [
+          { text: "Европа с красивой архитектурой и размеренными прогулками", member: "Martin" },
+          { text: "Токио или Сеул — мода, неон, ночные улицы", member: "James" },
+          { text: "Весёлый трип с друзьями к морю и фестивалям", member: "Juhun" },
+          { text: "Активный отдых, горы, скорость и адреналин", member: "Seonghyun" },
+          { text: "Домик у озера с потрясающими видами и тишиной", member: "Keonho" }
+        ]
+      },
+      {
+        q: "На какой комплимент тебе приятнее всего слышать «да, это про тебя»?",
+        options: [
+          { text: "«С тобой так спокойно и надёжно»", member: "Martin" },
+          { text: "«У тебя невероятный стиль и вайб»", member: "James" },
+          { text: "«Ты всегда поднимаешь мне настроение!»", member: "Juhun" },
+          { text: "«Ты такой харизматичный и смелый»", member: "Seonghyun" },
+          { text: "«Ты невероятно тёплый и душевный человек»", member: "Keonho" }
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    let scores = { Martin: 0, James: 0, Juhun: 0, Seonghyun: 0, Keonho: 0 };
+
+    function startQuiz() {
+      document.getElementById('startScreen').classList.remove('active');
+      document.getElementById('quizScreen').classList.add('active');
+      document.getElementById('progressWrap').style.display = 'block';
+      currentQuestion = 0;
+      scores = { Martin: 0, James: 0, Juhun: 0, Seonghyun: 0, Keonho: 0 };
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const qData = questions[currentQuestion];
+      document.getElementById('questionCounter').innerText = `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+      document.getElementById('questionText').innerText = qData.q;
+      document.getElementById('progressBar').style.width = `${((currentQuestion) / questions.length) * 100}%`;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      qData.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.innerText = opt.text;
+        btn.onclick = () => selectOption(opt.member);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(member) {
+      scores[member]++;
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById('progressBar').style.width = '100%';
+        setTimeout(showResult, 250);
+      }
+    }
+
+    function showResult() {
+      document.getElementById('quizScreen').classList.remove('active');
+      document.getElementById('resultScreen').classList.add('active');
+
+      let winner = 'Martin';
+      let maxScore = -1;
+      for (const [key, val] of Object.entries(scores)) {
+        if (val > maxScore) {
+          maxScore = val;
+          winner = key;
+        }
+      }
+
+      const data = members[winner];
+      document.getElementById('resultName').innerText = data.name;
+      document.getElementById('resultDesc').innerText = data.desc;
+      document.getElementById('resultFallback').innerText = data.initial;
+      document.getElementById('resultFallback').style.display = 'none';
+
+      const img = document.getElementById('resultPhoto');
+      img.style.display = 'block';
+      img.src = data.photo;
+    }
+
+    function showFallback() {
+      document.getElementById('resultPhoto').style.display = 'none';
+      document.getElementById('resultFallback').style.display = 'flex';
+    }
+
+    function restartQuiz() {
+      document.getElementById('resultScreen').classList.remove('active');
+      document.getElementById('progressWrap').style.display = 'none';
+      document.getElementById('startScreen').classList.add('active');
+    }
+  </script>
+</body>
+</html>
