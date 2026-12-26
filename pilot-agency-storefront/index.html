@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сайты-инструменты для локального бизнеса — @monoroot</title>
+  <meta name="description" content="Готовые конверсионные сайты для детейлинга, клиник, кухонь, ремонта и глэмпингов. Калькулятор окупаемости, встроенный UTM-мультилендинг, PDF-сметы, 152-ФЗ и заявки в Telegram/MAX без подписки Тильды." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230E1115'/%3E%3Ctext x='14' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%2323A36E'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --muted-bg: #ECEAE2;
+      --ink: #0E1115;
+      --ink-muted: #505763;
+      --line: rgba(14, 17, 21, 0.12);
+      --line-strong: rgba(14, 17, 21, 0.24);
+      --roi: #14533C;
+      --roi-bright: #1D7555;
+      --roi-soft: rgba(20, 83, 60, 0.09);
+      --wrap: 1260px;
+      --px: clamp(16px, 3.6vw, 48px);
+      --disp: 'Unbounded', -apple-system, sans-serif;
+      --sans: 'Inter', -apple-system, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --rad: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.54; overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--px); }
+
+    /* Single-row Swiss header */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 66px;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+    .hdr-in {
+      width: 100%;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 var(--px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .brand-icon {
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: var(--ink);
+      color: #4AD196;
+      font-size: 11px;
+    }
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a { font-size: 13.5px; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
+    .nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+    .btn-roi { background: var(--roi); color: #FFFFFF; border: 1px solid var(--roi); }
+    .btn-roi:hover { background: var(--roi-bright); border-color: var(--roi-bright); }
+    .btn-ink { background: var(--ink); color: #FFFFFF; border: 1px solid var(--ink); }
+    .btn-ink:hover { background: #232933; }
+    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn-outline:hover { border-color: var(--ink); }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 12.5px; }
+
+    /* Hero + Built-in ROI Payback Calculator */
+    .hero { padding: clamp(32px, 5vw, 60px) 0 clamp(44px, 6vw, 72px); border-bottom: 1px solid var(--line); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--roi);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--disp);
+      font-weight: 700;
+      font-size: clamp(28px, 3.7vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--roi); }
+    .hero-lead {
+      font-size: clamp(15.5px, 1.3vw, 17.5px);
+      color: var(--ink-muted);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .mini-proof {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .mp-item strong { display: block; font-family: var(--disp); font-size: 18px; }
+    .mp-item span { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* ROI Calculator Card (Pixel Pulse pattern) */
+    .roi-card {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .roi-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #56D9A0; margin-bottom: 10px; }
+    .roi-card h2 { font-family: var(--disp); font-size: 18px; line-height: 1.25; margin-bottom: 16px; color: #FFFFFF; }
+    .niche-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px; }
+    .n-tab {
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      text-align: left;
+    }
+    .n-tab.active { background: #FFFFFF; color: var(--ink); border-color: #FFFFFF; font-weight: 600; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: rgba(255, 255, 255, 0.8); }
+    .slider-head strong { font-family: var(--mono); color: #FFFFFF; }
+    .roi-range { width: 100%; accent-color: #56D9A0; margin-bottom: 18px; cursor: pointer; }
+    .roi-result {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 8px;
+    }
+    .roi-big { font-family: var(--disp); font-size: 24px; color: #56D9A0; }
+    .roi-sub { font-size: 13px; color: rgba(255, 255, 255, 0.76); }
+
+    /* Sections */
+    section { padding: clamp(48px, 6vw, 82px) 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+    h2 { font-family: var(--disp); font-weight: 700; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.14; letter-spacing: -0.02em; }
+    .sec-sub { font-size: 15px; color: var(--ink-muted); max-width: 500px; }
+
+    /* Product Modules Grid */
+    .mod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .mod-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--rad);
+      padding: 20px;
+    }
+    .mod-num { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--roi); margin-bottom: 8px; }
+    .mod-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .mod-card p { font-size: 13.5px; color: var(--ink-muted); }
+
+    /* Live Business-Problem Case Cards */
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .case-thumb { aspect-ratio: 3 / 2; overflow: hidden; background: var(--ink); }
+    .case-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .case-body { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .case-niche { font-family: var(--mono); font-size: 11px; color: var(--roi); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+    .case-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .case-points { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-muted); }
+    .case-points strong { color: var(--ink); }
+
+    /* Pricing Tiers + WaaS Subscription */
+    .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .tier {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tier.featured { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .tier-badge { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--roi); margin-bottom: 8px; font-weight: 600; }
+    .tier.featured .tier-badge { color: #56D9A0; }
+    .tier h3 { font-family: var(--disp); font-size: 19px; margin-bottom: 8px; }
+    .tier-price { font-family: var(--disp); font-size: 32px; font-weight: 700; margin-bottom: 4px; }
+    .tier-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 16px; }
+    .tier.featured .tier-sub { color: rgba(255, 255, 255, 0.72); }
+    .tier-list { list-style: none; display: grid; gap: 8px; font-size: 13.5px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .tier.featured .tier-list { border-top-color: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.88); }
+
+    /* 24-Hour Free Leak Audit Form */
+    .audit-box {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: clamp(24px, 4vw, 40px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .audit-form { display: grid; gap: 12px; }
+    .audit-form input, .audit-form select {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 14.5px;
+    }
+    .audit-status { padding: 12px 14px; border-radius: 8px; font-size: 13.5px; display: none; }
+    .audit-status.ok { display: block; background: #EAF7F0; border: 1px solid var(--roi); color: #0F4733; }
+    .audit-status.err { display: block; background: #FCECEC; border: 1px solid #C62828; color: #7C1919; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 38px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .foot-in { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .cases-grid, .tiers-grid, .audit-box { grid-template-columns: 1fr; }
+      .mod-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hdr { height: 58px; }
+      .mod-grid, .mini-proof, .niche-tabs { grid-template-columns: 1fr; }
+      .btn-sm { height: 34px; padding: 0 11px; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a href="#top" class="brand">
+        <span class="brand-icon">&lt;/&gt;</span>
+        <span>@monoroot</span>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#inside">Что внутри продукта</a>
+        <a href="#pilots">Живые кейсы</a>
+        <a href="#pricing">Тарифы и WaaS</a>
+        <a href="#audit">Разбор за 24 ч</a>
+      </nav>
+      <a class="btn btn-roi btn-sm" href="#audit">Разбор сайта</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Для авто, клиник, кухонь, ремонта и глэмпингов</div>
+          <h1>Сайты-инструменты, которые <span>окупаются с 1–2 клиентов</span></h1>
+          <p class="hero-lead">
+            Не «красивая визитка» и не конструктор с ежемесячной арендой. Делаю быстрые продуктовые сайты с отраслевым калькулятором, PDF-сметой, UTM-подменой под Директ, 152-ФЗ и заявками прямо в Telegram и MAX. Сначала видите живую рабочую версию — потом решаете.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-roi" href="#audit">Получить разбор и демо за 24 ч</a>
+            <a class="btn btn-outline" href="#pilots">Открыть 3 живых пилота</a>
+          </div>
+          <div class="mini-proof">
+            <div class="mp-item"><strong>&lt; 1.0 сек</strong><span>скорость загрузки на 4G</span></div>
+            <div class="mp-item"><strong>0 ₽/мес</strong><span>без аренды конструктора</span></div>
+            <div class="mp-item"><strong>2–4 дня</strong><span>до запуска на вашем домене</span></div>
+          </div>
+        </div>
+
+        <aside class="roi-card" aria-live="polite">
+          <div class="roi-title">Калькулятор окупаемости сайта</div>
+          <h2>Сколько клиентов нужно, чтобы сайт полностью отбился</h2>
+          <div class="niche-tabs" id="niche-tabs">
+            <button type="button" class="n-tab active" data-min="20000" data-max="250000" data-def="45000" data-unit="заезда в бокс">Детейлинг / Авто</button>
+            <button type="button" class="n-tab" data-min="15000" data-max="180000" data-def="32000" data-unit="пациента">Клиника / Косметология</button>
+            <button type="button" class="n-tab" data-min="120000" data-max="900000" data-def="320000" data-unit="договора">Кухни / Ремонт</button>
+            <button type="button" class="n-tab" data-min="15000" data-max="120000" data-def="36000" data-unit="бронирований">Глэмпинг / Отель</button>
+          </div>
+          <div class="slider-head">
+            <span>Ваш средний чек клиента</span>
+            <strong id="roi-check-val">45 000 ₽</strong>
+          </div>
+          <input type="range" class="roi-range" id="roi-slider" min="20000" max="250000" step="5000" value="45000" aria-label="Средний чек клиента" />
+          <div class="roi-result">
+            <div class="roi-big" id="roi-payback">Окупаемость: с 1 заезда в бокс</div>
+            <div class="roi-sub" id="roi-leak">Медленный или устаревший сайт теряет ~3–5 мобильных заявок в месяц — это около 180 000 ₽ упущенной выручки.</div>
+          </div>
+          <a class="btn btn-roi" style="width: 100%;" href="#audit">Проверить потери моего сайта →</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="inside">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Почему это готовый продукт, а не сырая вёрстка</div>
+            <h2>8 модулей, которые реально приносят и фильтруют заявки</h2>
+          </div>
+          <p class="sec-sub">Собрано на базе анализа 71 реального кейса студий и частных практиков из РФ, США и Европы.</p>
+        </div>
+
+        <div class="mod-grid">
+          <div class="mod-card">
+            <div class="mod-num">01 / КВАЛИФИКАЦИЯ</div>
+            <h3>Отраслевой калькулятор</h3>
+            <p>Зоны кузова, анатомическая схема лица или даты+сауна. Клиент видит реальную цену и не дёргает вопросом «почём?».</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-num">02 / БЕЗ ПОДПИСКИ YAGLA</div>
+            <h3>UTM-мультилендинг</h3>
+            <p>Заголовок и калькулятор сами подстраиваются под запрос из Яндекс Директа — экономия 6 000 ₽/мес и +20–50% к конверсии.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-num">03 / ПРОДАЖА В ЧАТЕ</div>
+            <h3>1-click PDF-смета</h3>
+            <p>Посетитель или менеджер в 1 клик выгружает брендированный PDF-расчёт с датой и сроком действия цены 7 дней.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-num">04 / РФ 2026</div>
+            <h3>Telegram + MAX + звонок</h3>
+            <p>Заявка прилетает структурированной карточкой с UTM и параметрами расчёта + липкая мобильная панель связи.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-num">05 / ПОИСК И ИИ</div>
+            <h3>SEO + GEO (JSON-LD)</h3>
+            <p>Микроразметка LocalBusiness и FAQPage под Яндекс, Google Карты и рекомендации в ChatGPT/Алисе/Perplexity.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-num">06 / БЕЗ ШТРАФОВ</div>
+            <h3>152-ФЗ и ГОСТ-режим</h3>
+            <p>Согласие на обработку данных, политика и 1-клик версия для слабовидящих для медицинских клиник по 323-ФЗ.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-num">07 / СКОРОСТЬ</div>
+            <h3>Чистый код без Тильды</h3>
+            <p>Загрузка быстрее 1 секунды на 4G. Все файлы, домен и простой файл прайса принадлежат вам навсегда.</p>
+          </div>
+          <div class="mod-card">
+            <div class="mod-num">08 / ОФЛАЙН-ТРАФИК</div>
+            <h3>Блок заезда + Метрика</h3>
+            <p>Глубокие ссылки в Яндекс Навигатор/2ГИС и готовые цели Яндекс Метрики на клики, PDF и отправку форм.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilots" style="background: var(--muted-bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Пилотные продуктовые кейсы</div>
+            <h2>Потыкайте живые сайты, а не скриншоты</h2>
+          </div>
+          <p class="sec-sub">У каждого бизнеса свой визуальный мир, фирменные цвета, реальные фото и своя отраслевая механика заработка.</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div class="case-thumb">
+              <img src="assets/case_avtoliga.jpg" alt="Кейс Автолига Самара — детейлинг и локальный окрас" loading="lazy" />
+            </div>
+            <div class="case-body">
+              <div>
+                <div class="case-niche">Детейлинг и ЛКП · Самара</div>
+                <h3>Автолига — замена упавшего сайта</h3>
+                <ul class="case-points">
+                  <li><strong>Проблема:</strong> старый сайт не открывался (без HTTPS), заявки терялись с Карт.</li>
+                  <li><strong>Решение:</strong> SVG-схема зон кузова + фильтр от дешёвых моек + PDF-смета + встроенная UTM-подмена + 3D-разборка 3 слоёв керамики (Blender).</li>
+                </ul>
+              </div>
+              <a class="btn btn-ink btn-sm" href="../avtoliga-smr/index.html" target="_blank" rel="noopener">Открыть живой продукт ↗</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-thumb">
+              <img src="assets/case_aibeauty.jpg" alt="Кейс AiBEAUTY Уфа — клиника косметологии" loading="lazy" />
+            </div>
+            <div class="case-body">
+              <div>
+                <div class="case-niche">Косметология · Уфа</div>
+                <h3>AiBEAUTY — «Лицо — это меню»</h3>
+                <ul class="case-points">
+                  <li><strong>Проблема:</strong> только соцсети, пациенты не знают названия препаратов и боятся скрытых цен.</li>
+                  <li><strong>Решение:</strong> кликабельная схема зон лица → протокол + рассрочка 0% + ГОСТ-режим слабовидящих + 323-ФЗ/152-ФЗ + PDF-план.</li>
+                </ul>
+              </div>
+              <a class="btn btn-ink btn-sm" href="../aibeauty-ufa/index.html" target="_blank" rel="noopener">Открыть живой продукт ↗</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-thumb">
+              <img src="assets/case_utrau.jpg" alt="Кейс Загородный клуб Утрау Казань — глэмпинг и SPA" loading="lazy" />
+            </div>
+            <div class="case-body">
+              <div>
+                <div class="case-niche">Глэмпинг и SPA · Казань</div>
+                <h3>Утрау — прямые брони без −15% OTA</h3>
+                <ul class="case-points">
+                  <li><strong>Проблема:</strong> пустая заглушка вместо сайта, 15% выручки уходит агрегаторам, допуслуги не допродаются.</li>
+                  <li><strong>Решение:</strong> подбор дома по сценарию + калькулятор прямой брони с апселлом сауны/чана + кнопка «Поделиться в TG» + PDF-ваучер.</li>
+                </ul>
+              </div>
+              <a class="btn btn-ink btn-sm" href="../zagorodnyy-klub-utrau-kzn/index.html" target="_blank" rel="noopener">Открыть живой продукт ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Прозрачные условия без скрытых доплат</div>
+            <h2>Выберите формат: выкуп навсегда или 0 ₽ на старте</h2>
+          </div>
+          <p class="sec-sub">Сначала показываю живую рабочую версию под ваш бизнес. Оплата — только после того, как вы сами открыли сайт с телефона и убедились в качестве.</p>
+        </div>
+
+        <div class="tiers-grid">
+          <div class="tier">
+            <div>
+              <div class="tier-badge">Разовый выкуп · Быстрый запуск</div>
+              <h3>Старт под ключ</h3>
+              <div class="tier-price">19 900 ₽</div>
+              <div class="tier-sub">Один раз · Срок 2–3 дня · Без абонплаты</div>
+              <ul class="tier-list">
+                <li>+ Индивидуальный дизайн под ваши реальные фото и цвета</li>
+                <li>+ Мобильная версия и скорость &lt; 1 сек под Директ</li>
+                <li>+ Заявки в Telegram, MAX и звонок + липкая моб-панель</li>
+                <li>+ 152-ФЗ, SEO/GEO JSON-LD, Яндекс Метрика, домен и HTTPS</li>
+                <li>+ Все исходники и файл прайса ваши навсегда</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#audit">Заказать разбор под «Старт»</a>
+          </div>
+
+          <div class="tier featured">
+            <div>
+              <div class="tier-badge">Рекомендуемый · Максимум заявок</div>
+              <h3>Бизнес-Продукт</h3>
+              <div class="tier-price">34 900 ₽</div>
+              <div class="tier-sub">Один раз · Срок 3–5 дней · Полная система</div>
+              <ul class="tier-list">
+                <li>+ Всё из тарифа «Старт под ключ»</li>
+                <li>+ Интерактивный калькулятор / схема-подборщик вашей ниши</li>
+                <li>+ Генератор брендированного PDF-КП / сметы в 1 клик</li>
+                <li>+ Встроенный UTM-мультилендинг под Директ (заменяет Yagla)</li>
+                <li>+ Вебхук заявок в Telegram-бота/CRM + ГОСТ-режим для клиник</li>
+                <li>+ 14 дней бесплатных правок и сопровождения после запуска</li>
+              </ul>
+            </div>
+            <a class="btn btn-roi" href="#audit">Получить демо «Бизнес-Продукта»</a>
+          </div>
+
+          <div class="tier">
+            <div>
+              <div class="tier-badge">Подписка WaaS · 0 ₽ за запуск</div>
+              <h3>Сайт как сервис</h3>
+              <div class="tier-price">4 900 ₽/мес</div>
+              <div class="tier-sub">0 ₽ на старте · От 6 месяцев · Всё включено</div>
+              <ul class="tier-list">
+                <li>+ Полноценный сайт уровня «Бизнес-Продукт» без разового чека</li>
+                <li>+ Хостинг, SSL, мониторинг доступности и бот заявок 24/7</li>
+                <li>+ До 2 часов ежемесячных правок прайса, акций и фото</li>
+                <li>+ Ежемесячный отчёт по заявкам и докрутка конверсии</li>
+                <li>+ После 12 месяцев — возможен выкуп исходников за 0 ₽</li>
+              </ul>
+            </div>
+            <a class="btn btn-ink" href="#audit">Запуститься за 0 ₽ на старте</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit" style="padding-top: 12px;">
+      <div class="wrap">
+        <div class="audit-box">
+          <div>
+            <div class="kicker">Бесплатно за 24 часа</div>
+            <h2>Разберу, где ваш текущий сайт или карточка теряют заявки</h2>
+            <p class="sec-sub" style="margin-top: 10px;">Скиньте ссылку на текущий сайт или Яндекс Карты. Без навязчивых созвонов пришлю короткий разбор 3–5 конкретных утечек конверсии и предложу рабочий прототип под вашу нишу.</p>
+          </div>
+          <form class="audit-form" id="audit-form" novalidate>
+            <input id="a-link" type="text" placeholder="Ссылка на ваш сайт или Яндекс Карты" required />
+            <select id="a-niche">
+              <option value="Детейлинг / Автосервис">Детейлинг / Автосервис</option>
+              <option value="Стоматология / Косметология">Стоматология / Косметология</option>
+              <option value="Кухни / Мебель / Ремонт">Кухни / Мебель / Ремонт</option>
+              <option value="Глэмпинг / База отдыха">Глэмпинг / База отдыха</option>
+              <option value="Другой локальный бизнес">Другой локальный бизнес</option>
+            </select>
+            <input id="a-contact" type="text" placeholder="Ваш Telegram (@username), MAX или телефон" required />
+            <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink-muted);">
+              <input type="checkbox" id="a-consent" checked style="margin-top:3px;accent-color:var(--roi);" />
+              <span>Согласен на обработку контакта для отправки разбора (152-ФЗ).</span>
+            </label>
+            <button type="submit" class="btn btn-roi" style="width: 100%;">Получить разбор за 24 часа</button>
+            <div class="audit-status" id="a-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <div>&lt;/&gt; @monoroot · Продуктовые сайты для локального бизнеса</div>
+      <div>Связь напрямую: <a href="https://t.me/monoroot" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline;">Telegram</a></div>
+    </div>
+  </footer>
+
+  <script src="libs/lenis.min.js"></script>
+  <script src="libs/gsap.min.js"></script>
+  <script src="libs/ScrollTrigger.min.js"></script>
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString("ru-RU") + " ₽";
+    let activeUnit = "заезда в бокс";
+
+    function updateRoi() {
+      const check = Number(document.getElementById("roi-slider").value);
+      document.getElementById("roi-check-val").textContent = fmt(check);
+      const clientsNeeded = Math.max(1, Math.ceil(34900 / check));
+      const leakedMonthly = check * 4;
+      document.getElementById("roi-payback").textContent =
+        clientsNeeded === 1
+          ? `Окупаемость: с 1 ${activeUnit}`
+          : `Окупаемость: с ${clientsNeeded} клиентов`;
+      document.getElementById("roi-leak").textContent =
+        `Старый или медленный сайт теряет ~3–5 мобильных обращений в месяц — это около ${fmt(leakedMonthly)} упущенной выручки ежемесячно.`;
+    }
+
+    document.querySelectorAll("#niche-tabs .n-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#niche-tabs .n-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const sl = document.getElementById("roi-slider");
+        sl.min = tab.dataset.min;
+        sl.max = tab.dataset.max;
+        sl.value = tab.dataset.def;
+        activeUnit = tab.dataset.unit;
+        updateRoi();
+      });
+    });
+
+    document.getElementById("roi-slider").addEventListener("input", updateRoi);
+    updateRoi();
+
+    document.getElementById("audit-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const link = document.getElementById("a-link").value.trim();
+      const niche = document.getElementById("a-niche").value;
+      const contact = document.getElementById("a-contact").value.trim();
+      const ok = document.getElementById("a-consent").checked;
+      const st = document.getElementById("a-status");
+      if (!link || contact.length < 4 || !ok) {
+        st.className = "audit-status err";
+        st.textContent = "Укажите ссылку на сайт/карточку, ваш контакт и согласие 152-ФЗ.";
+        return;
+      }
+      const msg = encodeURIComponent(`Привет! Нужен 24-часовой разбор потерь заявок:\nНиша: ${niche}\nСсылка: ${link}\nКонтакт: ${contact}`);
+      st.className = "audit-status ok";
+      st.innerHTML = `Заявка на разбор готова! Нажмите, чтобы сразу отправить в <a href="https://t.me/monoroot?text=${msg}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Telegram →</a>`;
+    });
+
+    if (typeof Lenis !== "undefined") {
+      const lenis = new Lenis({ duration: 1.0, smoothWheel: true });
+      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+  </script>
+</body>
+</html>

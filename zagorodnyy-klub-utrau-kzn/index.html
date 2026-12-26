@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Утрау — Загородный клуб и зеркальные дома на воде под Казанью</title>
+  <meta name="description" content="Загородный клуб Утрау под Казанью (Зеленодольский р-н): зеркальные дома на воде и на дереве, геокупола, А-фреймы, панорамные сауны и тёплый бассейн. Прямое бронирование без комиссии агрегаторов." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101715'/%3E%3Cpolygon points='32,12 52,50 12,50' fill='none' stroke='%23D28B48' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Prata&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Загородный клуб Утрау",
+    "description": "Зеркальные дома на воде и на высоте 6 метров, геокупола, А-фреймы, бунгало на берегу залива и SPA-комплекс с панорамными саунами под Казанью.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Республика Татарстан",
+      "addressLocality": "Зеленодольский район, Октябрьское сельское поселение",
+      "addressCountry": "RU"
+    },
+    "telephone": "+7-843-212-35-76",
+    "priceRange": "10000-18000 RUB",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "reviewCount": "1190"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Почему бронировать напрямую на сайте Утрау выгоднее, чем на агрегаторах?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "При прямой брони вы не переплачиваете 15% комиссии агрегаторам и сразу можете закрепить время в панорамной сауне, банный чан или завтрак в домик по цене клуба."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Как далеко находится загородный клуб Утрау от Казани?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Клуб расположен в Зеленодольском районе (Октябрьское сельское поселение) — около 35–40 минут на автомобиле от центра Казани по асфальтированному подъезду."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --pine: #101715;
+      --pine-elev: #17211E;
+      --pine-line: rgba(244, 240, 232, 0.14);
+      --sand: #F3EFE7;
+      --sand-elev: #FFFFFF;
+      --sand-alt: #E7E0D3;
+      --ink: #171D1A;
+      --ink-muted: #525B56;
+      --line: rgba(23, 29, 26, 0.13);
+      --line-strong: rgba(23, 29, 26, 0.25);
+      --amber: #B86E2B;
+      --amber-light: #DDA061;
+      --wrap: 1300px;
+      --px: clamp(16px, 3.6vw, 48px);
+      --serif: 'Prata', Georgia, serif;
+      --sans: 'Golos Text', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--sand); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--sand); color: var(--ink); line-height: 1.54; overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--px); }
+
+    /* Adaptive 1-row header (dark over hero -> warm sand on scroll) */
+    .hdr {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 55;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      color: var(--sand);
+      background: linear-gradient(180deg, rgba(16, 23, 21, 0.86) 0%, rgba(16, 23, 21, 0.25) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(243, 239, 231, 0.10);
+      transition: background 0.28s, color 0.28s, border-color 0.28s;
+    }
+    .hdr.on-light {
+      color: var(--ink);
+      background: rgba(243, 239, 231, 0.94);
+      border-bottom-color: var(--line);
+    }
+    .hdr-in {
+      width: 100%;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 var(--px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      font-family: var(--serif);
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .brand-loc {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav a { font-size: 13.5px; opacity: 0.82; white-space: nowrap; transition: opacity 0.18s; }
+    .nav a:hover { opacity: 1; }
+    .hdr-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .hdr-phone { font-family: var(--mono); font-size: 12px; white-space: nowrap; opacity: 0.88; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .btn-amber { background: var(--amber); color: #FFFFFF; border: 1px solid var(--amber); }
+    .btn-amber:hover { background: #9C5A1E; border-color: #9C5A1E; }
+    .btn-light { background: var(--sand); color: var(--pine); border: 1px solid var(--sand); }
+    .btn-light:hover { background: #FFFFFF; }
+    .btn-dark { background: var(--pine); color: var(--sand); border: 1px solid var(--pine); }
+    .btn-dark:hover { background: #21302B; }
+    .btn-ghost-dark { background: transparent; color: var(--sand); border: 1px solid rgba(243, 239, 231, 0.34); }
+    .btn-ghost-dark:hover { border-color: var(--sand); background: rgba(243, 239, 231, 0.08); }
+    .btn-ghost-light { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn-ghost-light:hover { border-color: var(--ink); }
+    .btn-sm { height: 36px; padding: 0 15px; font-size: 12.5px; }
+
+    /* Dark Architectural Hero (Dusk Sauna + Mirror Houses over Water) */
+    .hero {
+      background: var(--pine);
+      color: var(--sand);
+      padding: 100px 0 54px;
+      border-bottom: 1px solid var(--pine-line);
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber-light);
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(34px, 4.8vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+    }
+    .hero-right p {
+      font-size: 15.5px;
+      color: rgba(243, 239, 231, 0.78);
+      margin-bottom: 20px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-plates {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+      height: clamp(320px, 34vw, 460px);
+    }
+    .plate {
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--pine-line);
+      background: var(--pine-elev);
+    }
+    .plate img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--pine-line);
+      padding-top: 18px;
+      gap: 16px;
+    }
+    .h-stat strong { display: block; font-family: var(--serif); font-size: 24px; font-weight: 400; color: #FFFFFF; }
+    .h-stat span { font-family: var(--mono); font-size: 11px; color: rgba(243, 239, 231, 0.65); }
+
+    /* Daylight Sand Sections */
+    section { padding: clamp(48px, 6vw, 84px) 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.08;
+    }
+    .sec-sub { font-size: 15px; color: var(--ink-muted); max-width: 460px; }
+
+    /* Scenario Pathfinder ("Find Your Path") */
+    .path-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .p-chip {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--sand-elev);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: all 0.16s;
+    }
+    .p-chip.active { background: var(--pine); color: var(--sand); border-color: var(--pine); }
+
+    .cabins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .cabin-card {
+      background: var(--sand-elev);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+    .cabin-card.picked { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
+    .cabin-card.hidden { display: none; }
+    .cabin-img { aspect-ratio: 3 / 2; overflow: hidden; background: var(--sand-alt); }
+    .cabin-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .cabin-card:hover .cabin-img img { transform: scale(1.03); }
+    .cabin-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .cabin-meta { font-family: var(--mono); font-size: 11px; color: var(--amber); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .cabin-card h3 { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-bottom: 6px; }
+    .cabin-card p { font-size: 13.5px; color: var(--ink-muted); }
+    .cabin-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--line); gap: 10px; }
+    .cabin-price strong { font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .cabin-price span { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); }
+
+    /* Direct Booking + OTA Savings + Ancillary Upsell Engine */
+    .book-sec { background: var(--sand-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .book-panel {
+      background: var(--sand-elev);
+      border: 1px solid var(--line-strong);
+      padding: 26px;
+      display: grid;
+      gap: 20px;
+    }
+    .b-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .b-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .b-select, .b-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--sand);
+      font-size: 14.5px;
+    }
+    .seg-bar { display: flex; gap: 8px; }
+    .seg-opt {
+      flex: 1;
+      height: 42px;
+      border: 1px solid var(--line-strong);
+      background: var(--sand);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+    .seg-opt.active { background: var(--pine); color: var(--sand); border-color: var(--pine); }
+
+    .upsells { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .up-card {
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      background: var(--sand);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s;
+    }
+    .up-card.active { border-color: var(--amber); background: rgba(184, 110, 43, 0.11); }
+    .up-name { font-weight: 600; font-size: 13.5px; display: block; }
+    .up-sub { font-size: 12px; color: var(--ink-muted); }
+    .up-cost { font-family: var(--mono); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+
+    .voucher-card {
+      background: var(--pine);
+      color: var(--sand);
+      padding: 28px;
+      position: sticky;
+      top: 84px;
+    }
+    .v-kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--amber-light); margin-bottom: 8px; }
+    .v-total { font-family: var(--serif); font-size: clamp(36px, 4vw, 50px); line-height: 1.02; margin-bottom: 6px; color: #FFFFFF; }
+    .v-ota {
+      background: rgba(221, 160, 97, 0.14);
+      border-left: 3px solid var(--amber-light);
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #F6E6D4;
+      margin: 14px 0 18px;
+    }
+    .v-lines {
+      list-style: none;
+      border-top: 1px solid var(--pine-line);
+      border-bottom: 1px solid var(--pine-line);
+      padding: 14px 0;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .v-lines li { display: flex; justify-content: space-between; gap: 12px; }
+    .v-lines span:last-child { font-family: var(--mono); white-space: nowrap; }
+    .v-actions { display: grid; gap: 9px; }
+
+    /* Road Logistics & Contact */
+    .road-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .road-card {
+      background: var(--sand-elev);
+      border: 1px solid var(--line-strong);
+      padding: 26px;
+    }
+    .road-card h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; margin-bottom: 10px; }
+    .road-card p { font-size: 14.5px; color: var(--ink-muted); margin-bottom: 14px; }
+    .form-row { display: grid; gap: 12px; }
+    .status-box { margin-top: 12px; padding: 11px 14px; font-size: 13.5px; display: none; }
+    .status-box.ok { display: block; background: #EAF6EE; border: 1px solid #1E7A4B; color: #124C2E; }
+    .status-box.err { display: block; background: #FCECEC; border: 1px solid #B72626; color: #7C1919; }
+
+    footer {
+      background: var(--pine);
+      color: rgba(243, 239, 231, 0.72);
+      padding: 28px 0 38px;
+      font-size: 13px;
+    }
+    .foot-in { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .mob-bar {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 60;
+      background: var(--pine);
+      border-top: 1px solid var(--pine-line);
+      padding: 8px 12px;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      gap: 8px;
+    }
+    .mob-bar a {
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-top, .hero-plates, .book-grid, .road-grid { grid-template-columns: 1fr; }
+      .hero-plates { height: auto; }
+      .plate { aspect-ratio: 3 / 2; height: auto; }
+      .cabins-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-strip { grid-template-columns: repeat(2, 1fr); }
+      .voucher-card { position: static; }
+      .nav, .brand-loc, .hdr-phone { display: none; }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 62px; }
+      .hdr { height: 58px; }
+      .brand-mark { font-size: 18px; }
+      .btn-sm { height: 34px; padding: 0 12px; font-size: 11.5px; }
+      .cabins-grid, .b-row, .upsells { grid-template-columns: 1fr; }
+      .mob-bar { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr" id="site-hdr">
+    <div class="hdr-in">
+      <a href="#top" class="brand">
+        <span class="brand-mark">УТРАУ</span>
+        <span class="brand-loc">Казань · Загородный клуб</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#cabins">Дома и форматы</a>
+        <a href="#direct-book">Прямой расчёт</a>
+        <a href="#route">Как доехать</a>
+      </nav>
+      <div class="hdr-right">
+        <a class="hdr-phone" href="tel:+78432123576">+7 (843) 212-35-76</a>
+        <a class="btn btn-amber btn-sm" href="#direct-book">Бронь −15%</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero-zone">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <div class="kicker">Республика Татарстан · 40 мин от Казани · 1 190 отзывов (4.7 ★)</div>
+            <h1>Зеркальные дома на воде, геокупола и панорамный SPA</h1>
+          </div>
+          <div class="hero-right">
+            <p>Загородный клуб «Утрау» на острове в сосновом лесу: 7 форматов домов от 10 000 ₽/сутки, панорамные сауны и тёплый бассейн под открытым небом. При прямой брони на сайте — цена без 15% наценки агрегаторов.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-amber" href="#direct-book">Рассчитать отдых напрямую</a>
+              <a class="btn btn-ghost-dark" href="#cabins">Подобрать дом по сценарию</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-plates">
+          <div class="plate">
+            <img src="assets/photo_08.jpg" alt="Панорамная сауна и тёплый бассейн в загородном клубе Утрау под Казанью" width="1024" height="683" fetchpriority="high" />
+          </div>
+          <div class="plate">
+            <img src="assets/photo_06.jpg" alt="Зеркальные дома на воде в загородном клубе Утрау на закате" width="1024" height="683" />
+          </div>
+        </div>
+
+        <div class="hero-strip">
+          <div class="h-stat"><strong>4.7 ★ · 1 190</strong><span>подтверждённых отзывов на Картах</span></div>
+          <div class="h-stat"><strong>−15% напрямую</strong><span>без комиссий агрегаторов</span></div>
+          <div class="h-stat"><strong>7 форматов</strong><span>от А-фрейма до дома на дереве 6 м</span></div>
+          <div class="h-stat"><strong>35–40 мин</strong><span>от центра Казани, Зеленодольский р-н</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cabins">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="color: var(--amber);">Подбор дома под ваш сценарий</div>
+            <h2>Выберите формат отдыха</h2>
+          </div>
+          <p class="sec-sub">Нажмите на сценарий поездки — оставим подходящие дома, а клик «Выбрать для расчёта» сразу перенесёт дом в калькулятор прямой брони.</p>
+        </div>
+
+        <div class="path-chips" id="path-chips" role="tablist">
+          <button type="button" class="p-chip active" data-tag="all">Все форматы (7)</button>
+          <button type="button" class="p-chip" data-tag="water">Вид на воду и SPA</button>
+          <button type="button" class="p-chip" data-tag="couple">Романтика вдвоём</button>
+          <button type="button" class="p-chip" data-tag="family">Семья с детьми</button>
+          <button type="button" class="p-chip" data-tag="forest">Уединение в лесу</button>
+        </div>
+
+        <div class="cabins-grid" id="cabins-grid">
+          <article class="cabin-card picked" data-id="mirror_water" data-tags="water couple">
+            <div class="cabin-img"><img src="assets/photo_06.jpg" alt="Зеркальный дом на воде в Утрау" loading="lazy" /></div>
+            <div class="cabin-body">
+              <div>
+                <div class="cabin-meta">На искусственном острове · SPA рядом</div>
+                <h3>Зеркальный дом на воде</h3>
+                <p>Парящие над водой панорамные дома, пляж с белым песком, две панорамные сауны и открытый бассейн.</p>
+              </div>
+              <div class="cabin-foot">
+                <div class="cabin-price"><strong>18 000 ₽</strong> <span>/ сутки</span></div>
+                <button type="button" class="btn btn-dark btn-sm js-pick-cabin" data-id="mirror_water">Выбран ✓</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cabin-card" data-id="mirror_tree" data-tags="couple forest">
+            <div class="cabin-img"><img src="assets/photo_07.jpg" alt="Зеркальный домик на дереве 6 метров в Утрау" loading="lazy" /></div>
+            <div class="cabin-body">
+              <div>
+                <div class="cabin-meta">Высота 6 м · Умный дом · Мост</div>
+                <h3>Зеркальный домик на дереве</h3>
+                <p>Подвесной панорамный мост, система «умный дом», кровать superking 180×200 и приватная душевая.</p>
+              </div>
+              <div class="cabin-foot">
+                <div class="cabin-price"><strong>18 000 ₽</strong> <span>/ сутки</span></div>
+                <button type="button" class="btn btn-ghost-light btn-sm js-pick-cabin" data-id="mirror_tree">Выбрать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cabin-card" data-id="geodome_max" data-tags="couple family forest">
+            <div class="cabin-img"><img src="assets/photo_05.jpg" alt="Геокупол макси с камином в Утрау" loading="lazy" /></div>
+            <div class="cabin-body">
+              <div>
+                <div class="cabin-meta">Сводчатый купол · Камин · Сосны</div>
+                <h3>Геокупол макси</h3>
+                <p>Просторный купол среди сосен с живым камином, панорамным остеклением и выходом на деревянный настил.</p>
+              </div>
+              <div class="cabin-foot">
+                <div class="cabin-price"><strong>17 000 ₽</strong> <span>/ сутки</span></div>
+                <button type="button" class="btn btn-ghost-light btn-sm js-pick-cabin" data-id="geodome_max">Выбрать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cabin-card" data-id="bungalow_bay" data-tags="water family">
+            <div class="cabin-img"><img src="assets/photo_04.jpg" alt="Бунгало на берегу залива в Утрау" loading="lazy" /></div>
+            <div class="cabin-body">
+              <div>
+                <div class="cabin-meta">2 взрослых + 2 детей · Дровяная печь</div>
+                <h3>Бунгало на берегу залива</h3>
+                <p>Один из самых просторных форматов клуба: панорамные окна на закат, дровяная печь и сетчатый гамак-балкон.</p>
+              </div>
+              <div class="cabin-foot">
+                <div class="cabin-price"><strong>15 000 ₽</strong> <span>/ сутки</span></div>
+                <button type="button" class="btn btn-ghost-light btn-sm js-pick-cabin" data-id="bungalow_bay">Выбрать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cabin-card" data-id="geodome_mini" data-tags="couple forest">
+            <div class="cabin-img"><img src="assets/photo_02.jpg" alt="Геокупол мини в загородном клубе Утрау" loading="lazy" /></div>
+            <div class="cabin-body">
+              <div>
+                <div class="cabin-meta">Уютный формат · Камин</div>
+                <h3>Геокупол мини</h3>
+                <p>Камерный купол в лесном массиве для тихих выходных вдвоём у камина под шум сосен.</p>
+              </div>
+              <div class="cabin-foot">
+                <div class="cabin-price"><strong>15 000 ₽</strong> <span>/ сутки</span></div>
+                <button type="button" class="btn btn-ghost-light btn-sm js-pick-cabin" data-id="geodome_mini">Выбрать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cabin-card" data-id="aframe" data-tags="family forest">
+            <div class="cabin-img"><img src="assets/photo_03.jpg" alt="А-фрейм в сосновом лесу Утрау" loading="lazy" /></div>
+            <div class="cabin-body">
+              <div>
+                <div class="cabin-meta">Архитектурный шалаш · Терраса</div>
+                <h3>А-фрейм</h3>
+                <p>Классическая треугольная архитектура со вторым светом, продуманной планировкой и лесной террасой.</p>
+              </div>
+              <div class="cabin-foot">
+                <div class="cabin-price"><strong>12 000 ₽</strong> <span>/ сутки</span></div>
+                <button type="button" class="btn btn-ghost-light btn-sm js-pick-cabin" data-id="aframe">Выбрать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="book-sec" id="direct-book">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="color: var(--amber);">Прямая бронь без комиссии площадок</div>
+            <h2>Рассчитайте отдых + SPA и баню</h2>
+          </div>
+          <p class="sec-sub">Соберите даты, дом и допуслуги: сразу увидите прямой тариф и сколько экономите по сравнению с агрегаторами. Расчёт можно в один клик переслать в Telegram.</p>
+        </div>
+
+        <div class="book-grid">
+          <div class="book-panel">
+            <div>
+              <label class="b-label" for="sel-cabin">01 / Формат дома</label>
+              <select class="b-select" id="sel-cabin">
+                <option value="mirror_water" data-price="18000">Зеркальный дом на воде — 18 000 ₽/сут</option>
+                <option value="mirror_tree" data-price="18000">Зеркальный домик на дереве 6 м — 18 000 ₽/сут</option>
+                <option value="geodome_max" data-price="17000">Геокупол макси — 17 000 ₽/сут</option>
+                <option value="bungalow_bay" data-price="15000">Бунгало на берегу залива — 15 000 ₽/сут</option>
+                <option value="geodome_mini" data-price="15000">Геокупол мини — 15 000 ₽/сут</option>
+                <option value="aframe" data-price="12000">А-фрейм — 12 000 ₽/сут</option>
+                <option value="bungalow_patio" data-price="10000">Бунгало с зоной патио — 10 000 ₽/сут</option>
+              </select>
+            </div>
+
+            <div class="b-row">
+              <div>
+                <label class="b-label" for="sel-nights">02 / Количество ночей</label>
+                <select class="b-select" id="sel-nights">
+                  <option value="1">1 ночь</option>
+                  <option value="2" selected>2 ночи (уикенд)</option>
+                  <option value="3">3 ночи</option>
+                  <option value="4">4 ночи</option>
+                  <option value="5">5 ночей</option>
+                </select>
+              </div>
+              <div>
+                <span class="b-label">03 / Дни заезда</span>
+                <div class="seg-bar" id="day-seg">
+                  <button type="button" class="seg-opt" data-mult="1.0">Будни</button>
+                  <button type="button" class="seg-opt active" data-mult="1.15">Выходные</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="b-label">04 / Добавить к отдыху (бронируется заранее к заезду)</span>
+              <div class="upsells" id="upsell-grid">
+                <button type="button" class="up-card active" data-id="sauna" data-cost="4500">
+                  <span><span class="up-name">Панорамная сауна + бассейн</span><span class="up-sub">Приватный сеанс 2 часа</span></span>
+                  <span class="up-cost">+4 500 ₽</span>
+                </button>
+                <button type="button" class="up-card" data-id="chan" data-cost="5000">
+                  <span><span class="up-name">Горячий банный чан на дровах</span><span class="up-sub">С пихтой и цитрусами</span></span>
+                  <span class="up-cost">+5 000 ₽</span>
+                </button>
+                <button type="button" class="up-card" data-id="breakfast" data-cost="1800">
+                  <span><span class="up-name">Завтраки в домик (на двоих)</span><span class="up-sub">Подача к удобному часу</span></span>
+                  <span class="up-cost">+1 800 ₽</span>
+                </button>
+                <button type="button" class="up-card" data-id="late" data-cost="3000">
+                  <span><span class="up-name">Поздний выезд до 16:00</span><span class="up-sub">Без спешки в воскресенье</span></span>
+                  <span class="up-cost">+3 000 ₽</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="voucher-card" aria-live="polite">
+            <div class="v-kicker">Прямой тариф клуба Утрау</div>
+            <div class="v-total" id="v-total">45 900 ₽</div>
+            <div class="v-ota" id="v-ota">Выгода прямой брони без 15% комиссии агрегаторов: экономия ~6 885 ₽</div>
+            <ul class="v-lines" id="v-lines"></ul>
+            <div class="v-actions">
+              <a class="btn btn-amber" id="btn-book-scroll" href="#route">Забронировать даты напрямую</a>
+              <a class="btn btn-ghost-dark" id="btn-share-tg" href="https://t.me/share/url" target="_blank" rel="noopener">Поделиться расчётом в Telegram</a>
+              <button type="button" class="btn btn-ghost-dark" id="btn-pdf-voucher">Скачать PDF-ваучер расчёта</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="route">
+      <div class="wrap road-grid">
+        <div class="road-card">
+          <div class="kicker" style="color: var(--amber);">Запрос свободных дат</div>
+          <h3>Закрепить дом без посредников</h3>
+          <p>Администратор клуба проверит выбранный дом и сауну на ваши даты и пришлёт подтверждение в течение 15 минут.</p>
+          <form class="form-row" id="ut-form" novalidate>
+            <input class="b-input" id="ut-date" type="text" placeholder="Желаемые даты (например: 10–12 января)" required />
+            <input class="b-input" id="ut-contact" type="text" placeholder="Телефон или Telegram (@username)" required />
+            <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink-muted);">
+              <input type="checkbox" id="ut-consent" checked style="margin-top:3px;accent-color:var(--amber);" />
+              <span>Согласен на обработку данных для бронирования (152-ФЗ).</span>
+            </label>
+            <button type="submit" class="btn btn-amber" style="width: 100%;">Уточнить даты и забронировать</button>
+            <div class="status-box" id="ut-status" role="status"></div>
+          </form>
+        </div>
+
+        <div class="road-card">
+          <div class="kicker" style="color: var(--amber);">Локация и подъезд</div>
+          <h3>40 минут от центра Казани</h3>
+          <p><strong>Адрес:</strong> Республика Татарстан, Зеленодольский район, Октябрьское сельское поселение.<br />Подъезд расчищен круглый год, охраняемая парковка у входа на территорию клуба.</p>
+          <p><strong>Телефон ресепшена:</strong> <a href="tel:+78432123576" style="font-weight: 600;">+7 (843) 212-35-76</a></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <a class="btn btn-dark btn-sm" href="https://yandex.ru/maps/?text=Загородный%20клуб%20Утрау%20Казань" target="_blank" rel="noopener">Яндекс Навигатор</a>
+            <a class="btn btn-ghost-light btn-sm" href="https://t.me/club_utrau" target="_blank" rel="noopener">Написать в Telegram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <div>Загородный клуб «Утрау» · Татарстан, Зеленодольский р-н · 4.7 ★ (1 190 отзывов)</div>
+      <div>Прямое бронирование · Политика 152-ФЗ</div>
+    </div>
+  </footer>
+
+  <div class="mob-bar" aria-label="Быстрое бронирование">
+    <a style="background: rgba(243,239,231,0.12); color: #fff;" href="tel:+78432123576">Позвонить</a>
+    <a style="background: rgba(243,239,231,0.12); color: #fff;" href="https://t.me/club_utrau" target="_blank" rel="noopener">Telegram</a>
+    <a style="background: var(--amber); color: #fff;" href="#direct-book">Расчёт −15%</a>
+  </div>
+
+  <script src="libs/lenis.min.js"></script>
+  <script src="libs/gsap.min.js"></script>
+  <script src="libs/ScrollTrigger.min.js"></script>
+  <script>
+    const fmt = (n) => Math.round(n).toLocaleString("ru-RU") + " ₽";
+    let dayMult = 1.15;
+    const upsells = new Set(["sauna"]);
+
+    const hdr = document.getElementById("site-hdr");
+    const heroZone = document.getElementById("hero-zone");
+    window.addEventListener("scroll", () => {
+      const pastHero = window.scrollY > (heroZone.offsetHeight - 90);
+      hdr.classList.toggle("on-light", pastHero);
+    }, { passive: true });
+
+    // Scenario Pathfinder
+    document.querySelectorAll("#path-chips .p-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#path-chips .p-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const tag = chip.dataset.tag;
+        document.querySelectorAll("#cabins-grid .cabin-card").forEach((card) => {
+          const ok = tag === "all" || (card.dataset.tags || "").includes(tag);
+          card.classList.toggle("hidden", !ok);
+        });
+      });
+    });
+
+    function recalcStay() {
+      const sel = document.getElementById("sel-cabin");
+      const opt = sel.options[sel.selectedIndex];
+      const cabinName = opt.textContent.split("—")[0].trim();
+      const baseNight = Number(opt.dataset.price);
+      const nights = Number(document.getElementById("sel-nights").value);
+      const stayTotal = Math.round(baseNight * dayMult) * nights;
+
+      const lines = [{ name: `${cabinName} (${nights} ноч.)`, cost: stayTotal }];
+      let addTotal = 0;
+      document.querySelectorAll("#upsell-grid .up-card").forEach((el) => {
+        if (upsells.has(el.dataset.id)) {
+          const c = Number(el.dataset.cost);
+          addTotal += c;
+          lines.push({ name: el.querySelector(".up-name").textContent, cost: c });
+        }
+      });
+
+      const grand = stayTotal + addTotal;
+      const otaSaved = Math.round(grand * 0.15);
+
+      document.getElementById("v-total").textContent = fmt(grand);
+      document.getElementById("v-ota").textContent = `Выгода прямой брони без 15% комиссии агрегаторов: экономия ~${fmt(otaSaved)}`;
+      document.getElementById("v-lines").innerHTML = lines.map((l) => `<li><span>${l.name}</span><span>${fmt(l.cost)}</span></li>`).join("");
+
+      const shareText = encodeURIComponent(`Смотри вариант отдыха в Утрау (Казань):\n${lines.map((l) => "• " + l.name + " — " + fmt(l.cost)).join("\n")}\nПрямая цена клуба: ${fmt(grand)} (экономия ~${fmt(otaSaved)} без агрегаторов)`);
+      document.getElementById("btn-share-tg").href = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${shareText}`;
+
+      return { cabinName, nights, lines, grand, otaSaved };
+    }
+
+    document.querySelectorAll(".js-pick-cabin").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        document.getElementById("sel-cabin").value = id;
+        document.querySelectorAll("#cabins-grid .cabin-card").forEach((c) => {
+          const isMe = c.dataset.id === id;
+          c.classList.toggle("picked", isMe);
+          const b = c.querySelector(".js-pick-cabin");
+          b.textContent = isMe ? "Выбран ✓" : "Выбрать";
+          b.className = isMe ? "btn btn-dark btn-sm js-pick-cabin" : "btn btn-ghost-light btn-sm js-pick-cabin";
+        });
+        recalcStay();
+        document.getElementById("direct-book").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("sel-cabin").addEventListener("change", recalcStay);
+    document.getElementById("sel-nights").addEventListener("change", recalcStay);
+    document.querySelectorAll("#day-seg .seg-opt").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#day-seg .seg-opt").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        dayMult = Number(b.dataset.mult);
+        recalcStay();
+      });
+    });
+    document.querySelectorAll("#upsell-grid .up-card").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.dataset.id;
+        if (upsells.has(id)) { upsells.delete(id); el.classList.remove("active"); }
+        else { upsells.add(id); el.classList.add("active"); }
+        recalcStay();
+      });
+    });
+
+    document.getElementById("btn-pdf-voucher").addEventListener("click", () => {
+      const r = recalcStay();
+      const rows = r.lines.map((l) => `<tr><td style="padding:10px;border-bottom:1px solid #ddd;">${l.name}</td><td style="padding:10px;border-bottom:1px solid #ddd;text-align:right;">${fmt(l.cost)}</td></tr>`).join("");
+      const w = window.open("", "_blank", "width=780,height=840");
+      if (!w) return;
+      w.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Расчёт отдыха — Утрау Казань</title></head><body style="font-family:system-ui,sans-serif;max-width:680px;margin:34px auto;color:#171D1A;padding:0 20px;"><h1 style="margin:0 0 6px;">ЗАГОРОДНЫЙ КЛУБ «УТРАУ» · КАЗАНЬ</h1><div style="color:#555;font-size:13px;margin-bottom:18px;">Зеленодольский р-н · +7 (843) 212-35-76 · Прямое бронирование без комиссии агрегаторов</div><table style="width:100%;border-collapse:collapse;"><tbody>${rows}</tbody></table><div style="text-align:right;font-size:22px;font-weight:700;margin:16px 0;">Итого напрямую: ${fmt(r.grand)}</div><p style="font-size:13px;color:#1E7A4B;">Экономия по сравнению с агрегаторами (~15%): ${fmt(r.otaSaved)}</p><script>window.onload=function(){window.print();};<\/script></body></html>`);
+      w.document.close();
+    });
+
+    document.getElementById("ut-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const dt = document.getElementById("ut-date").value.trim();
+      const ct = document.getElementById("ut-contact").value.trim();
+      const ok = document.getElementById("ut-consent").checked;
+      const box = document.getElementById("ut-status");
+      if (!dt || ct.length < 4 || !ok) {
+        box.className = "status-box err";
+        box.textContent = "Укажите даты, контакт и согласие 152-ФЗ.";
+        return;
+      }
+      const r = recalcStay();
+      const msg = encodeURIComponent(`Здравствуйте! Прямая бронь Утрау:\nДаты: ${dt}\nДом: ${r.cabinName} (${r.nights} ноч.)\nДопы: ${r.lines.slice(1).map((x) => x.name).join(", ") || "нет"}\nОриентир: ${fmt(r.grand)}\nКонтакт: ${ct}`);
+      box.className = "status-box ok";
+      box.innerHTML = `Запрос готов (${fmt(r.grand)}). Отправьте его напрямую администратору в <a href="https://t.me/club_utrau?text=${msg}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Telegram клуба →</a>`;
+    });
+
+    recalcStay();
+    if (typeof Lenis !== "undefined") {
+      const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+  </script>
+</body>
+</html>

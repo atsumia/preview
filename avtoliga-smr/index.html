@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автолига — Локальный окрас, полировка и керамика в Самаре</title>
+  <meta name="description" content="Детейлинг и локальная покраска Автолига в Самаре (ул. Молодёжная, 4А). Локальный окрас от 15 000 ₽, полировка 20 000 ₽, керамика 3 слоя 15 000 ₽ с гарантией 5 лет. Рейтинг 5.0 (84 отзыва)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2313161B'/%3E%3Cpath d='M16 48V24l16-10 16 10v24h-9V30l-7-4.5-7 4.5v18h-9z' fill='%23E06B14'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Автолига",
+    "description": "Детейлинг-студия и центр локального окраса в Самаре: полировка кузова, трёхслойная керамика с гарантией 5 лет, локальная покраска и удаление вмятин без покраски.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Самара",
+      "streetAddress": "Молодёжная улица, 4А",
+      "addressCountry": "RU"
+    },
+    "telephone": "+7-996-721-81-11",
+    "priceRange": "15000-45000 RUB",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5.0",
+      "reviewCount": "84"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Сколько держится трёхслойная керамика в Автолиге?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "В комплекс входят 2 слоя керамического покрытия и 3-й финишный слой жидкого стекла. Гарантия на защиту кузова и фар — 5 лет при соблюдении регламента двухфазной мойки."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Видно ли переход после локального окраса двери?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. В стоимость 17 000 ₽ уже включён компьютерный подбор краски и выкрас перехода под контрольным LED-светом, чтобы сохранить заводскую толщину на соседних зонах."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли приехать просто на обычную мойку кузова?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет, мы не работаем как потоковая экспресс-мойка. Боксы заняты исключительно под полировку, керамику, локальную покраску и удаление вмятин без покраски."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F4F3EE;
+      --surface: #FFFFFF;
+      --surface-alt: #EAE8E0;
+      --ink: #13161B;
+      --ink-muted: #4C535E;
+      --line: rgba(19, 22, 27, 0.13);
+      --line-strong: rgba(19, 22, 27, 0.28);
+      --accent: #D65F0E;
+      --accent-bright: #E5741E;
+      --accent-soft: rgba(214, 95, 14, 0.10);
+      --dark-bg: #111419;
+      --dark-surface: #181D24;
+      --dark-ink: #F2F4F7;
+      --dark-muted: #A4AEBC;
+      --dark-line: rgba(242, 244, 247, 0.12);
+      --ok: #18794E;
+      --err: #C62828;
+      --radius: 4px;
+      --wrap: 1280px;
+      --px: clamp(16px, 3.6vw, 48px);
+      --font-disp: 'Oswald', -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.52; overflow-x: clip; padding-bottom: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--px); }
+
+    /* Single-row architectural header */
+    .hdr {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 68px;
+      background: rgba(244, 243, 238, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+    .hdr-in {
+      width: 100%;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 var(--px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      background: var(--ink);
+      border-radius: 3px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--line-strong);
+      padding-left: 10px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav a {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: color 0.18s;
+    }
+    .nav a:hover { color: var(--ink); }
+    .hdr-act {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .hdr-tel {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-accent { background: var(--accent); color: #FFFFFF; border: 1px solid var(--accent); }
+    .btn-accent:hover { background: #BA500A; border-color: #BA500A; }
+    .btn-ink { background: var(--ink); color: #FFFFFF; border: 1px solid var(--ink); }
+    .btn-ink:hover { background: #262B35; }
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn-outline:hover { border-color: var(--ink); background: rgba(19, 22, 27, 0.04); }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 11px; }
+
+    /* Hero — instant sub-500ms LCP, architectural blueprint grid */
+    .hero {
+      padding: 36px 0 48px;
+      border-bottom: 1px solid var(--line);
+      background-image:
+        linear-gradient(to right, rgba(19, 22, 27, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 22, 27, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+    .utm-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .utm-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .utm-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      background: var(--bg);
+      transition: all 0.16s;
+    }
+    .utm-chip.active, .utm-chip:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--accent); }
+    h1 {
+      font-family: var(--font-disp);
+      font-weight: 700;
+      font-size: clamp(36px, 4.9vw, 64px);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: clamp(15.5px, 1.3vw, 17.5px);
+      color: var(--ink-muted);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+    .proof-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+    }
+    .proof-cell:last-child { border-right: none; }
+    .proof-val {
+      font-family: var(--font-disp);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+    .proof-key {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .hero-media {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .hero-photo-frame {
+      position: relative;
+      background: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .hero-caption strong { color: var(--ink); }
+
+    /* Sections */
+    section { padding: clamp(48px, 6vw, 84px) 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    h2 {
+      font-family: var(--font-disp);
+      font-weight: 600;
+      font-size: clamp(28px, 3.6vw, 46px);
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+    }
+    .sec-note {
+      max-width: 440px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Zone & Class Estimator */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .calc-step-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .seg-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      font-size: 13.5px;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--ink);
+      transition: all 0.16s;
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .car-map-wrap {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .car-svg {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: block;
+    }
+    .zone-shape {
+      fill: #E3E0D6;
+      stroke: #13161B;
+      stroke-width: 1.6;
+      cursor: pointer;
+      transition: fill 0.18s, stroke 0.18s;
+    }
+    .zone-shape:hover { fill: #F5CBA7; }
+    .zone-shape.selected { fill: var(--accent); stroke: #8F3C04; }
+    .zone-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      fill: #13161B;
+      pointer-events: none;
+      font-weight: 600;
+    }
+    .zone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    .z-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .z-chip.active { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .svc-checks {
+      display: grid;
+      gap: 8px;
+    }
+    .svc-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      cursor: pointer;
+      background: var(--bg);
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .svc-item.active { border-color: var(--accent); background: var(--accent-soft); }
+    .svc-item-left { display: flex; gap: 10px; align-items: flex-start; }
+    .svc-box {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .svc-item.active .svc-box { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .svc-title { display: block; font-weight: 600; font-size: 14.5px; line-height: 1.25; }
+    .svc-sub { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 3px; }
+    .svc-price { font-family: var(--font-mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+    /* Summary card (sticky on desktop) */
+    .summary-card {
+      background: var(--ink);
+      color: var(--dark-ink);
+      border-radius: var(--radius);
+      padding: 26px;
+      position: sticky;
+      top: 84px;
+    }
+    .sum-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-bright);
+      margin-bottom: 10px;
+    }
+    .sum-total {
+      font-family: var(--font-disp);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .sum-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--dark-muted);
+      margin-bottom: 18px;
+    }
+    .sum-lines {
+      list-style: none;
+      border-top: 1px solid var(--dark-line);
+      border-bottom: 1px solid var(--dark-line);
+      padding: 14px 0;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+    }
+    .sum-lines li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sum-lines span:last-child { font-family: var(--font-mono); white-space: nowrap; }
+    .filter-notice {
+      font-size: 12.5px;
+      color: #D2DAE4;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--accent-bright);
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+    .sum-actions { display: grid; gap: 10px; }
+    .btn-dark-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      background: transparent;
+    }
+    .btn-dark-ghost:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+
+    /* Scoped Post-LCP Blender 3D Ceramic Lab (dark technical bench) */
+    .lab-sec {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-top: 1px solid var(--dark-line);
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .lab-sec .sec-head { border-bottom-color: var(--dark-line); }
+    .lab-sec .sec-note { color: var(--dark-muted); }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .lab-canvas-wrap {
+      position: relative;
+      background: radial-gradient(75% 70% at 50% 48%, rgba(229, 116, 30, 0.16) 0%, #151921 68%, #101318 100%);
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius);
+      height: 430px;
+      overflow: hidden;
+    }
+    #ceramic-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #ceramic-canvas:active { cursor: grabbing; }
+    .lab-controls {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .lab-controls button { pointer-events: auto; }
+    .lab-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--dark-muted);
+      background: rgba(17, 20, 25, 0.78);
+      padding: 6px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--dark-line);
+    }
+    .layer-list { display: grid; gap: 10px; }
+    .layer-card {
+      padding: 16px 18px;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius);
+      text-align: left;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .layer-card.active, .layer-card:hover {
+      border-color: var(--accent-bright);
+      background: rgba(229, 116, 30, 0.10);
+    }
+    .layer-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .layer-card h3 { font-size: 16px; font-weight: 600; margin: 4px 0; color: #FFFFFF; }
+    .layer-card p { font-size: 13.5px; color: var(--dark-muted); }
+
+    /* Real Works Gallery (strict portrait 3:4 aspect match!) */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .work-img {
+      aspect-ratio: 3 / 4;
+      background: var(--ink);
+      overflow: hidden;
+    }
+    .work-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .work-card:hover .work-img img { transform: scale(1.03); }
+    .work-body { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .work-tag { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .work-title { font-weight: 600; font-size: 15px; line-height: 1.25; }
+    .work-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); padding-top: 8px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; }
+
+    /* Contact, 5-State Form & Navigator Box */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .form-box, .route-box {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: var(--bg);
+      font-size: 15px;
+      transition: border-color 0.16s;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); background: #FFFFFF; }
+    .field-err { font-size: 12px; color: var(--err); margin-top: 4px; display: none; }
+    .field.has-error input { border-color: var(--err); }
+    .field.has-error .field-err { display: block; }
+    .channel-pick { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ch-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--bg);
+    }
+    .ch-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+    .consent-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: 14px 0 18px;
+    }
+    .consent-row input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+    .consent-row button { text-decoration: underline; color: var(--ink); font-size: inherit; }
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 2px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .form-status.ok { display: block; background: #E9F7EF; border: 1px solid #18794E; color: #0F5132; }
+    .form-status.err { display: block; background: #FDECEC; border: 1px solid #C62828; color: #8B1A1A; }
+
+    .route-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+    .route-addr { font-family: var(--font-disp); font-size: 24px; text-transform: uppercase; }
+    .route-list { list-style: none; display: grid; gap: 10px; margin: 16px 0 20px; font-size: 14px; color: var(--ink-muted); }
+    .route-list strong { color: var(--ink); }
+    .route-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .bay-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bay-mini img {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; max-width: 860px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    summary {
+      font-weight: 600;
+      font-size: 15.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::after { content: "+"; font-family: var(--font-mono); font-size: 18px; color: var(--accent); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 14.5px; color: var(--ink-muted); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line-strong);
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .foot-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    /* Sticky mobile bar (US/RU local SMB conversion standard) */
+    .mob-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--ink);
+      border-top: 1px solid var(--dark-line);
+      padding: 8px 12px;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 8px;
+    }
+    .mob-bar a {
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .mob-call { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .mob-tg { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .mob-calc { background: var(--accent); color: #FFFFFF; }
+
+    /* Privacy 152-FZ Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(17, 20, 25, 0.72);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-bg.open { display: grid; }
+    .modal-box {
+      background: var(--surface);
+      color: var(--ink);
+      max-width: 560px;
+      width: 100%;
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+    }
+    .modal-box h3 { font-family: var(--font-disp); font-size: 24px; text-transform: uppercase; margin-bottom: 12px; }
+    .modal-box p { font-size: 14px; color: var(--ink-muted); margin-bottom: 12px; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .calc-shell, .lab-grid, .contact-grid { grid-template-columns: 1fr; }
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+      .summary-card { position: static; }
+      .nav, .brand-tag, .hdr-tel { display: none; }
+      .lab-canvas-wrap { height: 320px; }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 62px; }
+      .hdr { height: 58px; }
+      .brand-name { font-size: 17px; }
+      .btn-sm { height: 34px; padding: 0 11px; font-size: 10.5px; }
+      .proof-strip { grid-template-columns: 1fr; }
+      .proof-cell { border-right: none; border-bottom: 1px solid var(--line); }
+      .proof-cell:last-child { border-bottom: none; }
+      .works-grid { grid-template-columns: 1fr; }
+      .route-btns { grid-template-columns: 1fr; }
+      .mob-bar { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20V9l8-5 8 5v11h-4.2v-8.4L12 9.2l-3.8 2.4V20H4z" fill="#E5741E"/>
+          </svg>
+        </span>
+        <span class="brand-name">Автолига</span>
+        <span class="brand-tag">Самара · Детейлинг и ЛКП</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#estimator">Калькулятор</a>
+        <a href="#ceramic-lab">3 слоя защиты</a>
+        <a href="#works">Работы в боксе</a>
+        <a href="#contacts">Заезд в бокс</a>
+      </nav>
+      <div class="hdr-act">
+        <a class="hdr-tel" href="tel:+79967218111">+7 (996) 721-81-11</a>
+        <a class="btn btn-accent btn-sm" href="#estimator">Расчёт цены</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="utm-bar" role="group" aria-label="Адаптация под запрос из Яндекс Директа">
+            <span class="utm-label">Запрос клиента:</span>
+            <button type="button" class="utm-chip active" data-utm="default">Все услуги</button>
+            <button type="button" class="utm-chip" data-utm="paint">Локальный окрас</button>
+            <button type="button" class="utm-chip" data-utm="polish">Полировка</button>
+            <button type="button" class="utm-chip" data-utm="ceramic">Керамика 5 лет</button>
+          </div>
+
+          <div class="eyebrow" id="hero-eyebrow">Самара · ул. Молодёжная, 4А · Рейтинг 5.0 на Яндекс Картах</div>
+          <h1 id="hero-h1">Локальный окрас, полировка и керамика с гарантией 5 лет</h1>
+          <p class="hero-sub" id="hero-sub">
+            Восстанавливаем заводской глянец без перекраса всего элемента и закрываем ЛКП трёхслойной керамикой. Точная смета и срок по вашему классу авто — за 30 секунд прямо на странице.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-accent" href="#estimator">Рассчитать смету и PDF</a>
+            <a class="btn btn-ink" href="https://t.me/avtoliga_samara" target="_blank" rel="noopener" onclick="trackGoal('click_telegram_hero')">Оценка по фото в Telegram</a>
+            <a class="btn btn-outline" href="tel:+79967218111" onclick="trackGoal('click_phone_hero')">Позвонить мастеру</a>
+          </div>
+
+          <div class="proof-strip">
+            <div class="proof-cell">
+              <div class="proof-val">5.0 ★</div>
+              <div class="proof-key">84 отзыва · Яндекс Карты</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">5 лет</div>
+              <div class="proof-key">Гарантия на 3 слоя керамики</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">от 15 000 ₽</div>
+              <div class="proof-key">Подбор краски уже в цене</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-photo-frame">
+            <img src="assets/photo_05.jpg" alt="BMW 7-Series в матовой защите в боксе Автолига Самара" width="1224" height="1280" fetchpriority="high" />
+          </div>
+          <div class="hero-caption">
+            <span><strong>Бокс на Молодёжной, 4А</strong> · без очередей</span>
+            <span>Оценка по фото за 10 мин</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Калькулятор и фильтр заявок</div>
+            <h2>Соберите смету по зонам кузова</h2>
+          </div>
+          <p class="sec-note">Отметьте класс машины, повреждённые или защищаемые элементы и работы — сразу получите цену, срок в боксе и готовый PDF-расчёт.</p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-panel">
+            <div class="calc-step-title">01 / Класс автомобиля</div>
+            <div class="seg-row" id="class-tabs" role="tablist">
+              <button type="button" class="seg-btn" data-mult="0.9" data-label="Седан / Хэтчбек">Седан / Хэтчбек</button>
+              <button type="button" class="seg-btn" data-mult="1.0" data-label="Кроссовер">Кроссовер</button>
+              <button type="button" class="seg-btn active" data-mult="1.0" data-label="Внедорожник / 4 класс">Внедорожник / 4 класс</button>
+            </div>
+
+            <div class="calc-step-title">02 / Выберите зоны на схеме кузова</div>
+            <div class="car-map-wrap">
+              <svg class="car-svg" viewBox="0 0 460 190" role="img" aria-label="Интерактивная схема зон кузова">
+                <!-- Body chassis silhouette -->
+                <rect x="28" y="24" width="404" height="142" rx="34" fill="#F9F8F4" stroke="#13161B" stroke-width="1.2" stroke-dasharray="4 4"/>
+                <!-- Front bumper -->
+                <path class="zone-shape" data-zone="bumper_f" d="M36 42 Q26 95 36 148 L66 144 L66 46 Z" />
+                <!-- Hood -->
+                <path class="zone-shape selected" data-zone="hood" d="M70 42 L158 38 L158 152 L70 148 Z" />
+                <text class="zone-label" x="98" y="99">КАПОТ</text>
+                <!-- Left Door -->
+                <path class="zone-shape selected" data-zone="door" d="M164 32 L292 32 L292 58 L164 58 Z" />
+                <text class="zone-label" x="208" y="49">ДВЕРЬ Л</text>
+                <!-- Roof / Full body center -->
+                <path class="zone-shape" data-zone="full" d="M166 64 L290 64 L290 126 L166 126 Z" />
+                <text class="zone-label" x="190" y="99">ВЕСЬ КУЗОВ</text>
+                <!-- Right Door -->
+                <path class="zone-shape" data-zone="door_r" d="M164 132 L292 132 L292 158 L164 158 Z" />
+                <text class="zone-label" x="208" y="149">ДВЕРЬ П</text>
+                <!-- Rear Wing / Trunk -->
+                <path class="zone-shape" data-zone="wing" d="M298 38 L384 42 L384 148 L298 152 Z" />
+                <text class="zone-label" x="316" y="99">КРЫЛО</text>
+                <!-- Rear Bumper -->
+                <path class="zone-shape" data-zone="bumper_r" d="M390 46 L422 42 Q432 95 422 148 L390 144 Z" />
+              </svg>
+              <div class="zone-chips" id="zone-chips">
+                <button type="button" class="z-chip active" data-zone="hood">Капот</button>
+                <button type="button" class="z-chip active" data-zone="door">Дверь</button>
+                <button type="button" class="z-chip" data-zone="wing">Крыло / багажник</button>
+                <button type="button" class="z-chip" data-zone="bumper_f">Передний бампер</button>
+                <button type="button" class="z-chip" data-zone="full">Весь кузов целиком</button>
+              </div>
+            </div>
+
+            <div class="calc-step-title">03 / Какие работы нужны</div>
+            <div class="svc-checks" id="svc-list">
+              <button type="button" class="svc-item active" data-id="paint_local" data-price="17000" data-days="1.5">
+                <span class="svc-item-left">
+                  <span class="svc-box">✓</span>
+                  <span>
+                    <span class="svc-title">Локальный окрас детали (дверь / крыло)</span>
+                    <span class="svc-sub">Переход в цвет кузова, компьютерный подбор краски включён</span>
+                  </span>
+                </span>
+                <span class="svc-price">17 000 ₽</span>
+              </button>
+              <button type="button" class="svc-item" data-id="paint_panel" data-price="15000" data-days="2">
+                <span class="svc-item-left">
+                  <span class="svc-box"></span>
+                  <span>
+                    <span class="svc-title">Ремонт и покраска элемента</span>
+                    <span class="svc-sub">Восстановление геометрии детали под заводскую толщину ЛКП</span>
+                  </span>
+                </span>
+                <span class="svc-price">от 15 000 ₽</span>
+              </button>
+              <button type="button" class="svc-item" data-id="polish_full" data-price="20000" data-days="1.5">
+                <span class="svc-item-left">
+                  <span class="svc-box"></span>
+                  <span>
+                    <span class="svc-title">Восстановительная полировка кузова + фар</span>
+                    <span class="svc-sub">Удаляет до 95% царапин и голограмм, возвращает глубину цвета</span>
+                  </span>
+                </span>
+                <span class="svc-price">20 000 ₽</span>
+              </button>
+              <button type="button" class="svc-item active" data-id="ceramic_3" data-price="15000" data-days="1">
+                <span class="svc-item-left">
+                  <span class="svc-box">✓</span>
+                  <span>
+                    <span class="svc-title">Керамическое покрытие 3 слоя (2 керамики + жидкое стекло)</span>
+                    <span class="svc-sub">Мощный гидрофоб, защита кузова и фар от реагентов · гарантия 5 лет</span>
+                  </span>
+                </span>
+                <span class="svc-price">15 000 ₽</span>
+              </button>
+              <button type="button" class="svc-item" data-id="pdr_dent" data-price="3500" data-days="0.5">
+                <span class="svc-item-left">
+                  <span class="svc-box"></span>
+                  <span>
+                    <span class="svc-title">Удаление вмятин без покраски (PDR)</span>
+                    <span class="svc-sub">Выправление парковочных вмятин с сохранением родного окраса</span>
+                  </span>
+                </span>
+                <span class="svc-price">от 3 500 ₽</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="summary-card" aria-live="polite">
+            <div class="sum-kicker">Предварительная смета</div>
+            <div class="sum-total" id="sum-total">32 000 ₽</div>
+            <div class="sum-meta" id="sum-meta">Класс: Внедорожник / 4 класс · Срок в боксе: ~2–3 дня</div>
+            <ul class="sum-lines" id="sum-lines">
+              <li><span>Локальный окрас детали</span><span>17 000 ₽</span></li>
+              <li><span>Керамическое покрытие 3 слоя</span><span>15 000 ₽</span></li>
+            </ul>
+            <div class="filter-notice">
+              Профильный кузовной бокс: берём в работу локальный окрас, полировку, керамику и PDR. Потоковую экспресс-мойку за 500 ₽ не выполняем — это держит чистоту бокса и сроки выдачи.
+            </div>
+            <div class="sum-actions">
+              <a class="btn btn-accent" id="sum-tg-btn" href="#contacts">Закрепить смету и записаться</a>
+              <button type="button" class="btn btn-dark-ghost" id="btn-pdf-quote">Скачать расчёт в PDF (на 7 дней)</button>
+              <button type="button" class="btn btn-dark-ghost" id="btn-copy-quote">Скопировать смету для чата</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-sec" id="ceramic-lab">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Технология 3-слойной защиты</div>
+            <h2>За счёт чего керамика держится 5 лет</h2>
+          </div>
+          <p class="sec-note">Наглядный 3D-разрез кузовной панели: покрутите модель мышью или нажмите «Развести слои», чтобы увидеть структуру покрытия Автолиги.</p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="lab-canvas-wrap">
+            <canvas id="ceramic-canvas" aria-label="3D-модель слоёв керамического покрытия"></canvas>
+            <div class="lab-controls">
+              <span class="lab-hint" id="lab-status">Перетаскивайте для осмотра · Blender 3D</span>
+              <button type="button" class="btn btn-accent btn-sm" id="btn-explode">Развести слои</button>
+            </div>
+          </div>
+
+          <div class="layer-list" id="layer-list">
+            <button type="button" class="layer-card active" data-layer="3">
+              <div class="layer-num">Слой 03 · Финишный щит</div>
+              <h3>Жидкое стекло — гидрофобный слой</h3>
+              <p>Вода и дорожная грязь скатываются каплями, кузов и фары меньше затираются на зимних мойках.</p>
+            </button>
+            <button type="button" class="layer-card" data-layer="2">
+              <div class="layer-num">Слой 01–02 · База 9H</div>
+              <h3>Два слоя защитной керамики</h3>
+              <p>Химическая сшивка с лаком: защита от реагентов, птичьего помёта, ультрафиолета и мелкой паутинки.</p>
+            </button>
+            <button type="button" class="layer-card" data-layer="1">
+              <div class="layer-num">Подготовка ЛКП</div>
+              <h3>Восстановительная полировка под LED</h3>
+              <p>Снимаем до 95% царапин и окислов до нанесения составов — под керамикой фиксируется чистый зеркальный лак.</p>
+            </button>
+            <button type="button" class="layer-card" data-layer="0">
+              <div class="layer-num">Заводская основа</div>
+              <h3>Металл и заводской окрас без перекраса</h3>
+              <p>При локальном окрасе и PDR сохраняем родную толщину покрытия на неповреждённых плоскостях.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Реальные машины из нашего бокса</div>
+            <h2>Работы на Молодёжной, 4А</h2>
+          </div>
+          <p class="sec-note">Никаких стоковых рендеров — только живые машины клиентов под контрольным LED-светом нашей студии в Самаре.</p>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card">
+            <div class="work-img">
+              <img src="assets/photo_02.jpg" alt="BMW 5-Series после полировки и керамики в Автолиге" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-tag">Полировка + Керамика 3 слоя</div>
+                <div class="work-title">BMW 5-Series G30 — глубокий чёрный глянец</div>
+              </div>
+              <div class="work-meta"><span>Срок: 2 дня</span><strong>35 000 ₽</strong></div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-img">
+              <img src="assets/photo_07.jpg" alt="Белый BMW X6 после восстановления ЛКП в Автолиге" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-tag">Локальный окрас + Защита</div>
+                <div class="work-title">BMW X6 — локальный ремонт и керамика фар</div>
+              </div>
+              <div class="work-meta"><span>Срок: 2 дня</span><strong>32 000 ₽</strong></div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-img">
+              <img src="assets/photo_03.jpg" alt="Jeep Grand Cherokee под LED-светом в Автолиге" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-tag">4 класс · Комплекс</div>
+                <div class="work-title">Jeep Grand Cherokee — восстановительная полировка</div>
+              </div>
+              <div class="work-meta"><span>Срок: 1.5 дня</span><strong>20 000 ₽</strong></div>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-img">
+              <img src="assets/photo_01.jpg" alt="Мастер Автолиги работает с кузовом автомобиля" loading="lazy" />
+            </div>
+            <div class="work-body">
+              <div>
+                <div class="work-tag">Точечный ремонт и PDR</div>
+                <div class="work-title">Работа мастера — контроль стыков и кромок</div>
+              </div>
+              <div class="work-meta"><span>Осмотр: 15 мин</span><strong>от 3 500 ₽</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 12px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Частые вопросы перед записью</div>
+            <h2>Без скрытых доплат и сюрпризов</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Сколько точно времени займёт локальный окрас или керамика?</summary>
+            <p>Локальный окрас 1 детали занимает 1–2 дня с учётом подбора краски и полимеризации лака. Восстановительная полировка + 3 слоя керамики — 2 дня. Точную дату выдачи фиксируем до сдачи ключей.</p>
+          </details>
+          <details>
+            <summary>Как быстро получить точную цену по моей царапине или вмятине?</summary>
+            <p>Пришлите 2–3 фото повреждения в Telegram или MAX — мастер посмотрит масштаб и назовёт точную вилку за 10 минут без необходимости ехать через весь город.</p>
+          </details>
+          <details>
+            <summary>Как работает гарантия 5 лет на трёхслойную керамику?</summary>
+            <p>Наносим 2 слоя базовой керамики и 3-й слой жидкого стекла с соблюдением температуры и сушки в чистом боксе. Даём понятную памятку по мойке, чтобы гидрофоб и глянец работали весь срок.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" style="padding-top: 20px;">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">Запись и схема проезда</div>
+            <h2>Запишитесь в бокс или постройте маршрут</h2>
+          </div>
+          <p class="sec-note">Заявка сразу прикрепляет выбранный класс авто, зоны кузова и расчёт — менеджеру не придётся переспрашивать базовые вещи.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="form-box">
+            <form id="lead-form" novalidate>
+              <div class="field" id="f-car">
+                <label for="in-car">Марка и модель авто</label>
+                <input id="in-car" name="car" type="text" placeholder="Например: BMW X5, Toyota Camry, Geely Monjaro" required />
+                <div class="field-err">Укажите марку и модель, чтобы мастер точно прикинул время в боксе.</div>
+              </div>
+              <div class="field" id="f-phone">
+                <label for="in-phone">Телефон или ник в мессенджере</label>
+                <input id="in-phone" name="contact" type="text" placeholder="+7 (999) 000-00-00 или @username" required />
+                <div class="field-err">Оставьте номер телефона или ник, куда прислать расчёт и свободное окно.</div>
+              </div>
+              <div class="field">
+                <label>Куда удобнее получить ответ и расчёт</label>
+                <div class="channel-pick" id="ch-pick">
+                  <button type="button" class="ch-btn active" data-ch="Telegram">Telegram</button>
+                  <button type="button" class="ch-btn" data-ch="MAX">MAX</button>
+                  <button type="button" class="ch-btn" data-ch="Звонок">Звонок</button>
+                </div>
+              </div>
+              <label class="consent-row">
+                <input type="checkbox" id="in-consent" checked />
+                <span>Согласен на обработку данных по <button type="button" id="open-privacy">152-ФЗ (политика конфиденциальности)</button>.</span>
+              </label>
+              <button type="submit" class="btn btn-accent" style="width: 100%;" id="submit-btn">Отправить расчёт мастеру</button>
+              <div class="form-status" id="form-status" role="status"></div>
+            </form>
+          </div>
+
+          <div class="route-box">
+            <div class="route-head">
+              <div class="route-addr">Самара, ул. Молодёжная, 4А</div>
+              <a class="hdr-tel" href="tel:+79967218111">+7 (996) 721-81-11</a>
+            </div>
+            <ul class="route-list">
+              <li><strong>Заезд в бокс:</strong> закрытая тёплая территория с удобным разворотом и парковкой перед воротами.</li>
+              <li><strong>Оценка на месте:</strong> бесплатный осмотр ЛКП под контрольным LED-светом за 15 минут.</li>
+              <li><strong>Прямая связь:</strong> без колл-центров — отвечает мастер приёмки в Telegram, MAX или по телефону.</li>
+            </ul>
+            <div class="route-btns">
+              <a class="btn btn-ink" href="https://yandex.ru/maps/?text=Самара%2C%20Молодёжная%20улица%2C%204А" target="_blank" rel="noopener" onclick="trackGoal('click_navigator')">Яндекс Навигатор</a>
+              <a class="btn btn-outline" href="https://t.me/avtoliga_samara" target="_blank" rel="noopener" onclick="trackGoal('click_telegram_contacts')">Написать в Telegram</a>
+            </div>
+            <div class="bay-mini">
+              <img src="assets/photo_04.jpg" alt="Бокс Автолига Самара — зона полировки и защиты ЛКП" loading="lazy" />
+              <img src="assets/photo_06.jpg" alt="Детейлинг подкапотного пространства BMW в Автолиге" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <div>Автолига · Самара, ул. Молодёжная, 4А · 5.0 ★ на Яндекс Картах</div>
+      <div><button type="button" id="open-privacy-foot" style="text-decoration: underline;">Политика обработки данных (152-ФЗ)</button></div>
+    </div>
+  </footer>
+
+  <div class="mob-bar" aria-label="Быстрые действия">
+    <a class="mob-call" href="tel:+79967218111" onclick="trackGoal('mob_call')">Позвонить</a>
+    <a class="mob-tg" href="https://t.me/avtoliga_samara" target="_blank" rel="noopener" onclick="trackGoal('mob_tg')">Telegram</a>
+    <a class="mob-calc" href="#estimator">Расчёт PDF</a>
+  </div>
+
+  <div class="modal-bg" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="priv-title">
+    <div class="modal-box">
+      <h3 id="priv-title">Политика обработки персональных данных (152-ФЗ)</h3>
+      <p>Передавая контактные данные через форму записи «Автолига» (Самара, ул. Молодёжная, 4А), вы даёте согласие на их обработку исключительно для расчёта стоимости работ, согласования времени заезда в бокс и обратной связи в выбранном мессенджере.</p>
+      <p>Данные не передаются третьим лицам и не используются для спам-рассылок. Отозвать согласие можно в любой момент по телефону +7 (996) 721-81-11.</p>
+      <button type="button" class="btn btn-ink btn-sm" id="close-privacy">Понятно, закрыть</button>
+    </div>
+  </div>
+
+  <script src="libs/lenis.min.js"></script>
+  <script src="libs/gsap.min.js"></script>
+  <script src="libs/ScrollTrigger.min.js"></script>
+  <script src="libs/three.min.js"></script>
+  <script src="libs/GLTFLoader.js"></script>
+  <script src="assets/model-b64.js"></script>
+  <script>
+    const SITE_CONFIG = {
+      businessName: "Автолига",
+      city: "Самара",
+      address: "Самара, ул. Молодёжная, 4А",
+      phone: "+7 (996) 721-81-11",
+      telegram: "https://t.me/avtoliga_samara",
+      webhookUrl: "",
+      metrikaId: null
+    };
+
+    function trackGoal(name, params) {
+      window.__GOALS_LOG__ = window.__GOALS_LOG__ || [];
+      window.__GOALS_LOG__.push({ goal: name, params: params || {}, ts: Date.now() });
+      if (SITE_CONFIG.metrikaId && typeof window.ym === "function") {
+        window.ym(SITE_CONFIG.metrikaId, "reachGoal", name, params || {});
+      }
+    }
+
+    // 1. Built-in Dynamic UTM Headline Substitution (Zero-Subscription Yagla)
+    const UTM_PRESETS = {
+      default: {
+        eyebrow: "Самара · ул. Молодёжная, 4А · Рейтинг 5.0 на Яндекс Картах",
+        h1: "Локальный окрас, полировка и керамика с гарантией 5 лет",
+        sub: "Восстанавливаем заводской глянец без перекраса всего элемента и закрываем ЛКП трёхслойной керамикой. Точная смета и срок по вашему классу авто — за 30 секунд прямо на странице."
+      },
+      paint: {
+        eyebrow: "Подбор краски в цвет · Локальный ремонт ЛКП в Самаре",
+        h1: "Локальный окрас двери и деталей в заводской цвет от 15 000 ₽",
+        sub: "Делаем переход в цвет без разнотона и лишней шпаклёвки. Компьютерный подбор краски уже включён в цену — срок выдачи авто от 1 дня."
+      },
+      polish: {
+        eyebrow: "Восстановительная полировка кузова и фар · Самара",
+        h1: "Убираем до 95% царапин и голограмм под контрольным светом",
+        sub: "Многоступенчатая полировка кузова и оптики с сохранением толщины заводского лака. Комплекс на 4 класс авто — 20 000 ₽ под ключ."
+      },
+      ceramic: {
+        eyebrow: "Керамическая защита ЛКП · Гарантия 5 лет · Самара",
+        h1: "Трёхслойная керамика + жидкое стекло с гарантией 5 лет",
+        sub: "Два базовых слоя керамики и гидрофобный финиш защищают лак от реагентов, веток и выгорания. Фиксированная цена комплекса — 15 000 ₽."
+      }
+    };
+
+    function applyUtmPreset(key) {
+      const p = UTM_PRESETS[key] || UTM_PRESETS.default;
+      document.getElementById("hero-eyebrow").textContent = p.eyebrow;
+      document.getElementById("hero-h1").textContent = p.h1;
+      document.getElementById("hero-sub").textContent = p.sub;
+      document.querySelectorAll(".utm-chip").forEach((b) => b.classList.toggle("active", b.dataset.utm === key));
+    }
+
+    document.querySelectorAll(".utm-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyUtmPreset(btn.dataset.utm);
+        trackGoal("utm_preview_switch", { preset: btn.dataset.utm });
+      });
+    });
+
+    (function initUtmFromUrl() {
+      const q = new URLSearchParams(window.location.search);
+      const raw = (q.get("service") || q.get("utm_term") || "").toLowerCase();
+      if (raw.includes("paint") || raw.includes("окрас") || raw.includes("покрас")) applyUtmPreset("paint");
+      else if (raw.includes("polish") || raw.includes("полиров")) applyUtmPreset("polish");
+      else if (raw.includes("ceram") || raw.includes("керамик")) applyUtmPreset("ceramic");
+    })();
+
+    // 2. Interactive Car Zone & Class Estimator + 1-Click PDF Quote
+    const ZONE_NAMES = {
+      hood: "Капот",
+      door: "Дверь",
+      door_r: "Правая дверь",
+      wing: "Крыло / багажник",
+      bumper_f: "Передний бампер",
+      bumper_r: "Задний бампер",
+      full: "Весь кузов целиком"
+    };
+
+    const state = {
+      carClass: "Внедорожник / 4 класс",
+      classMult: 1.0,
+      zones: new Set(["hood", "door"]),
+      services: new Set(["paint_local", "ceramic_3"]),
+      channel: "Telegram"
+    };
+
+    function formatRub(n) {
+      return Math.round(n).toLocaleString("ru-RU") + " ₽";
+    }
+
+    function computeEstimate() {
+      const lines = [];
+      let total = 0;
+      let days = 0;
+      const zoneCount = Math.max(1, state.zones.size);
+      const isFull = state.zones.has("full");
+
+      document.querySelectorAll("#svc-list .svc-item").forEach((el) => {
+        const id = el.dataset.id;
+        if (!state.services.has(id)) return;
+        const base = Number(el.dataset.price);
+        let cost = base * state.classMult;
+        if ((id === "paint_local" || id === "paint_panel") && !isFull && zoneCount > 1) {
+          cost = base * (1 + (zoneCount - 1) * 0.65) * state.classMult;
+        }
+        if (id === "pdr_dent") {
+          cost = base * Math.min(zoneCount, 3);
+        }
+        const title = el.querySelector(".svc-title").textContent;
+        lines.push({ title, cost: Math.round(cost / 500) * 500 });
+        total += Math.round(cost / 500) * 500;
+        days += Number(el.dataset.days);
+      });
+
+      if (!lines.length) {
+        lines.push({ title: "Выберите хотя бы одну услугу", cost: 0 });
+      }
+      return {
+        lines,
+        total,
+        daysText: days <= 0.5 ? "2–4 часа" : days <= 1.5 ? "1–2 дня" : days <= 3 ? "2–3 дня" : "3–4 дня",
+        zonesText: Array.from(state.zones).map((z) => ZONE_NAMES[z] || z).join(", ") || "Не выбраны"
+      };
+    }
+
+    function renderEstimate() {
+      const est = computeEstimate();
+      document.getElementById("sum-total").textContent = formatRub(est.total);
+      document.getElementById("sum-meta").textContent = `Класс: ${state.carClass} · Зоны: ${est.zonesText} · Срок: ${est.daysText}`;
+      const ul = document.getElementById("sum-lines");
+      ul.innerHTML = est.lines
+        .map((l) => `<li><span>${l.title}</span><span>${l.cost ? formatRub(l.cost) : "—"}</span></li>`)
+        .join("");
+      return est;
+    }
+
+    document.querySelectorAll("#class-tabs .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#class-tabs .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.carClass = btn.dataset.label;
+        state.classMult = Number(btn.dataset.mult);
+        renderEstimate();
+      });
+    });
+
+    function toggleZone(z) {
+      if (state.zones.has(z)) {
+        if (state.zones.size > 1) state.zones.delete(z);
+      } else {
+        state.zones.add(z);
+      }
+      document.querySelectorAll(".zone-shape").forEach((el) => el.classList.toggle("selected", state.zones.has(el.dataset.zone)));
+      document.querySelectorAll("#zone-chips .z-chip").forEach((el) => el.classList.toggle("active", state.zones.has(el.dataset.zone)));
+      renderEstimate();
+    }
+
+    document.querySelectorAll(".zone-shape, #zone-chips .z-chip").forEach((el) => {
+      el.addEventListener("click", () => toggleZone(el.dataset.zone));
+    });
+
+    document.querySelectorAll("#svc-list .svc-item").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.dataset.id;
+        if (state.services.has(id)) {
+          state.services.delete(id);
+          el.classList.remove("active");
+          el.querySelector(".svc-box").textContent = "";
+        } else {
+          state.services.add(id);
+          el.classList.add("active");
+          el.querySelector(".svc-box").textContent = "✓";
+        }
+        renderEstimate();
+      });
+    });
+
+    document.getElementById("btn-copy-quote").addEventListener("click", () => {
+      const est = computeEstimate();
+      const text = `Автолига (Самара) — расчёт:\nКласс: ${state.carClass}\nЗоны: ${est.zonesText}\nРаботы: ${est.lines.map((l) => `${l.title} (${formatRub(l.cost)})`).join("; ")}\nИтого ориентир: ${formatRub(est.total)} · Срок: ${est.daysText}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const btn = document.getElementById("btn-copy-quote");
+      btn.textContent = "Смета скопирована ✓";
+      setTimeout(() => { btn.textContent = "Скопировать смету для чата"; }, 2200);
+      trackGoal("copy_quote");
+    });
+
+    document.getElementById("btn-pdf-quote").addEventListener("click", () => {
+      const est = computeEstimate();
+      const today = new Date();
+      const valid = new Date(today.getTime() + 7 * 86400000);
+      const qNo = "AL-" + String(today.getFullYear()).slice(-2) + String(today.getMonth() + 1).padStart(2, "0") + String(today.getDate()).padStart(2, "0");
+      const rows = est.lines.map((l) => `<tr><td style="padding:10px 8px;border-bottom:1px solid #ddd;">${l.title}</td><td style="padding:10px 8px;border-bottom:1px solid #ddd;text-align:right;font-family:monospace;">${formatRub(l.cost)}</td></tr>`).join("");
+      const win = window.open("", "_blank", "width=820,height=900");
+      if (!win) {
+        document.getElementById("btn-pdf-quote").textContent = "Смета готова (разрешите всплывающие окна)";
+        return;
+      }
+      win.document.write(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Смета ${qNo} — Автолига Самара</title></head><body style="font-family:system-ui,sans-serif;max-width:720px;margin:36px auto;color:#13161B;padding:0 20px;"><div style="display:flex;justify-content:space-between;border-bottom:3px solid #D65F0E;padding-bottom:14px;"><div><h1 style="margin:0;font-size:26px;">АВТОЛИГА · САМАРА</h1><div style="color:#555;font-size:13px;">ул. Молодёжная, 4А · +7 (996) 721-81-11 · 5.0 ★ Яндекс Карты</div></div><div style="text-align:right;font-family:monospace;font-size:13px;"><div>Расчёт № ${qNo}</div><div>Дата: ${today.toLocaleDateString("ru-RU")}</div><div>Цена актуальна до: ${valid.toLocaleDateString("ru-RU")}</div></div></div><p style="margin:18px 0 6px;"><strong>Класс авто:</strong> ${state.carClass} · <strong>Зоны:</strong> ${est.zonesText} · <strong>Срок:</strong> ${est.daysText}</p><table style="width:100%;border-collapse:collapse;margin:16px 0;"><thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid #13161B;">Услуга</th><th style="text-align:right;padding:8px;border-bottom:2px solid #13161B;">Стоимость</th></tr></thead><tbody>${rows}</tbody></table><div style="text-align:right;font-size:22px;font-weight:700;margin:16px 0;">Итого ориентир: ${formatRub(est.total)}</div><p style="font-size:12.5px;color:#555;border-top:1px solid #ddd;padding-top:12px;">Финальная смета подтверждается мастером по фото повреждения или после 15-минутного осмотра в боксе. На 3-слойную керамику действует гарантия 5 лет.</p><script>window.onload=function(){window.print();};<\/script></body></html>`);
+      win.document.close();
+      trackGoal("download_pdf_quote", { total: est.total });
+    });
+
+    renderEstimate();
+
+    // 3. 5-State Lead Form + 152-FZ Modal
+    document.querySelectorAll("#ch-pick .ch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#ch-pick .ch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.channel = btn.dataset.ch;
+      });
+    });
+
+    const privModal = document.getElementById("privacy-modal");
+    ["open-privacy", "open-privacy-foot"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", () => privModal.classList.add("open"));
+    });
+    document.getElementById("close-privacy").addEventListener("click", () => privModal.classList.remove("open"));
+    privModal.addEventListener("click", (e) => { if (e.target === privModal) privModal.classList.remove("open"); });
+
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const car = document.getElementById("in-car").value.trim();
+      const contact = document.getElementById("in-phone").value.trim();
+      const consent = document.getElementById("in-consent").checked;
+      const fCar = document.getElementById("f-car");
+      const fPhone = document.getElementById("f-phone");
+      const status = document.getElementById("form-status");
+      fCar.classList.toggle("has-error", !car);
+      fPhone.classList.toggle("has-error", contact.length < 4);
+      if (!car || contact.length < 4 || !consent) {
+        status.className = "form-status err";
+        status.textContent = !consent ? "Подтвердите согласие на обработку данных (152-ФЗ)." : "Заполните марку авто и контакт для ответа.";
+        return;
+      }
+
+      const est = computeEstimate();
+      const btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      btn.textContent = "Формируем заявку...";
+
+      const payload = {
+        slug: "avtoliga-smr",
+        car,
+        contact,
+        channel: state.channel,
+        carClass: state.carClass,
+        zones: est.zonesText,
+        services: est.lines.map((l) => l.title),
+        estimateRub: est.total,
+        utm: window.location.search || "direct"
+      };
+
+      try {
+        if (SITE_CONFIG.webhookUrl) {
+          await fetch(SITE_CONFIG.webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+        const tgMsg = encodeURIComponent(`Здравствуйте! Расчёт с сайта Автолига:\nАвто: ${car} (${state.carClass})\nЗоны: ${est.zonesText}\nУслуги: ${payload.services.join(", ")}\nОриентир: ${formatRub(est.total)}\nКонтакт (${state.channel}): ${contact}`);
+        status.className = "form-status ok";
+        status.innerHTML = `Заявка сформирована (${formatRub(est.total)}). Чтобы мастер ответил быстрее, отправьте готовую карточку сразу в <a href="${SITE_CONFIG.telegram}?text=${tgMsg}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700;">Telegram мастера →</a>`;
+        trackGoal("lead_submit", { total: est.total, channel: state.channel });
+      } catch (_err) {
+        status.className = "form-status err";
+        status.textContent = "Не удалось отправить автоматически — позвоните +7 (996) 721-81-11 или напишите в Telegram.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Отправить расчёт мастеру";
+      }
+    });
+
+    // 4. Smooth Scroll (Lenis) + Post-LCP Async Blender 3D Ceramic Layers
+    if (typeof Lenis !== "undefined") {
+      const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+      function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    }
+
+    function initCeramic3D() {
+      const canvas = document.getElementById("ceramic-canvas");
+      if (!canvas || typeof THREE === "undefined" || !window.__MODEL_B64__) return;
+      const wrap = canvas.parentElement;
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, wrap.clientWidth / wrap.clientHeight, 0.1, 40);
+      camera.position.set(0.35, 1.55, 3.35);
+      camera.lookAt(0, 0.02, 0);
+
+      // High-contrast studio PMREM reflections
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x0b0e14);
+      const stripGeo = new THREE.PlaneGeometry(6, 0.7);
+      const stripMat1 = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+      const stripMat2 = new THREE.MeshBasicMaterial({ color: 0xffa04d, side: THREE.DoubleSide });
+      const s1 = new THREE.Mesh(stripGeo, stripMat1); s1.position.set(0, 3.2, 1.5); s1.rotation.x = Math.PI / 2.4; envScene.add(s1);
+      const s2 = new THREE.Mesh(stripGeo, stripMat2); s2.position.set(-2.8, 1.4, 2.2); s2.lookAt(0, 0, 0); envScene.add(s2);
+      const s3 = new THREE.Mesh(stripGeo, stripMat1); s3.position.set(3.2, 1.8, -1.5); s3.lookAt(0, 0, 0); envScene.add(s3);
+      scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+      pmrem.dispose();
+
+      scene.add(new THREE.AmbientLight(0xdbe5f5, 0.55));
+      const key = new THREE.DirectionalLight(0xffffff, 1.9);
+      key.position.set(3.5, 5.2, 3.2);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xff8a2b, 1.45);
+      rim.position.set(-3.5, 2.2, -2.5);
+      scene.add(rim);
+
+      const group = new THREE.Group();
+      scene.add(group);
+      const layerMeshes = [];
+      let exploded = true;
+      let targetExplode = 1;
+      let rotY = -0.32;
+      let rotX = 0.14;
+      let dragging = false;
+      let prevX = 0;
+
+      const binStr = atob(window.__MODEL_B64__);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+
+      const loader = new THREE.GLTFLoader();
+      loader.parse(bytes.buffer, "", (gltf) => {
+        const root = gltf.scene;
+        const mapOrder = { Layer_Metal: 0, Layer_Paint: 1, Layer_Ceramic: 2, Layer_Glass: 3 };
+        root.traverse((obj) => {
+          if (obj.isMesh) {
+            const idx = mapOrder[obj.name];
+            if (idx !== undefined) {
+              layerMeshes.push({ mesh: obj, idx, baseY: obj.position.y });
+            } else if (obj.name.startsWith("HydroDrop")) {
+              layerMeshes.push({ mesh: obj, idx: 3, baseY: obj.position.y });
+            }
+            if (obj.material) {
+              obj.material.envMapIntensity = 1.6;
+              obj.material.needsUpdate = true;
+            }
+          }
+        });
+        group.add(root);
+        window.__3D_READY__ = true;
+      });
+
+      const btnExp = document.getElementById("btn-explode");
+      btnExp.textContent = "Собрать слои";
+      btnExp.addEventListener("click", () => {
+        exploded = !exploded;
+        targetExplode = exploded ? 1 : 0;
+        btnExp.textContent = exploded ? "Собрать слои" : "Развести слои";
+      });
+
+      document.querySelectorAll("#layer-list .layer-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll("#layer-list .layer-card").forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+          exploded = true;
+          targetExplode = 1;
+          btnExp.textContent = "Собрать слои";
+          rotY = -0.2 + (Number(card.dataset.layer) - 1.5) * 0.25;
+        });
+      });
+
+      canvas.addEventListener("pointerdown", (e) => { dragging = true; prevX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        rotY += (e.clientX - prevX) * 0.008;
+        prevX = e.clientX;
+      });
+
+      let curExp = 1;
+      function animate() {
+        requestAnimationFrame(animate);
+        curExp += (targetExplode - curExp) * 0.08;
+        if (!dragging) rotY += 0.0028;
+        group.rotation.y = rotY;
+        group.rotation.x = rotX;
+        for (const item of layerMeshes) {
+          const offset = (item.idx - 1.5) * 0.22 * curExp;
+          item.mesh.position.y = item.baseY + offset;
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        const w = wrap.clientWidth, h = wrap.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      });
+    }
+
+    // Hydrate 3D cleanly after initial hero paint so LCP is never blocked
+    setTimeout(initCeramic3D, 80);
+  </script>
+</body>
+</html>

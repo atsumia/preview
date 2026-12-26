@@ -1,0 +1,23 @@
+{
+  "slug": "aibeauty-ufa",
+  "businessName": "AiBEAUTY",
+  "city": "Уфа",
+  "address": "Республика Башкортостан, Уфа, улица Карла Маркса, 46/1",
+  "phoneDisplay": "+7 (937) 311-71-11",
+  "phoneHref": "+79373117111",
+  "telegramUrl": "https://t.me/aibeauty_clinic",
+  "rating": "5.0",
+  "reviewsCount": 48,
+  "webhookUrl": "",
+  "metrikaId": null,
+  "protocols": [
+    { "id": "mesoeye", "zone": "eyes", "name": "MESOEYE C71, 1 мл", "price": 18000, "duration": "40 мин", "origin": "Filorga (Франция)", "desc": "Коррекция тёмных кругов, отёчности и мелкой сетки морщин в периорбитальной зоне." },
+    { "id": "novacutan_master", "zone": "lifting", "name": "NOVACUTAN Master, 2 мл", "price": 22500, "duration": "45 мин", "origin": "Fijie (Франция)", "desc": "Выраженный лифтинг, уплотнение тканей и коррекция возрастных изменений овала." },
+    { "id": "novacutan_biopro", "zone": "lifting", "name": "NOVACUTAN BioPRO, 2 мл", "price": 20000, "duration": "45 мин", "origin": "Fijie (Франция)", "desc": "Биоремоделирование: восполняет утраченные объёмы и улучшает качество кожи без эффекта маски." },
+    { "id": "novacutan_bright", "zone": "tone", "name": "NOVACUTAN Bright, 2 мл", "price": 19000, "duration": "45 мин", "origin": "Fijie (Франция)", "desc": "Осветление пигментных пятен и следов постакне, ровный сияющий тон и увлажнение." },
+    { "id": "profhilo", "zone": "collagen", "name": "PROFHILO, 2 мл", "price": 26500, "duration": "40 мин", "origin": "IBSA (Италия)", "desc": "Длительная стимуляция собственного коллагена и эластина по 5 биоэстетическим точкам." },
+    { "id": "mesoxanthin", "zone": "tone", "name": "MESO-XANTHIN F199, 1,5 мл", "price": 18000, "duration": "45 мин", "origin": "ABG Lab", "desc": "Антиоксидантная защита и глубокое восстановление кожи после фотоповреждений." },
+    { "id": "mesowharton", "zone": "collagen", "name": "MESO-WHARTON P199, 1,5 мл", "price": 18000, "duration": "45 мин", "origin": "ABG Lab", "desc": "Клеточное обновление, уплотнение дермы и мягкий безоперационный лифтинг." },
+    { "id": "profhilo_body", "zone": "body", "name": "Profhilo Body Kit", "price": 60000, "duration": "60 мин", "origin": "IBSA (Италия)", "desc": "Комплексный протокол для тела (шея, декольте, кисти, живот): инъекции + патчи и крем домой." }
+  ]
+}
